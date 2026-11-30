@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>旅遊AI 跨裝置助理｜行程・餐廳・地圖・AI 知識庫</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">旅</div>
+      <span>旅遊AI 跨裝置助理</span>
+    </div>
+
+    <div id="tripSwitcher" class="trip-switcher"></div>
+
+    <div class="topbar-actions">
+      <div class="search-box">
+        <input id="globalSearch" type="search" placeholder="搜尋景點、餐廳、筆記..." />
+      </div>
+      <button id="btnExport" class="btn" title="匯出完整資料以同步到 GitHub 或 Google Drive">💾 匯出資料</button>
+      <label class="btn" title="匯入 JSON 備份">
+        📂 匯入
+        <input id="importFile" type="file" accept=".json" hidden />
+      </label>
+      <button id="btnSettings" class="btn btn-primary">⚙️ AI 設定</button>
+    </div>
+  </header>
+
+  <main class="app-layout">
+    <section class="main-workspace">
+      <div id="tripHero" class="trip-hero"></div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-tab="itinerary">📅 行程規劃與備選</button>
+        <button class="nav-tab" data-tab="restaurants">🍜 餐廳美食圖鑑</button>
+        <button class="nav-tab" data-tab="map">🗺️ 互動地圖導航</button>
+        <button class="nav-tab" data-tab="notes">🧠 AI 累計知識庫</button>
+      </nav>
+
+      <div id="tabContent"></div>
+    </section>
+
+    <aside class="ai-panel" aria-label="AI 旅遊助理">
+      <div class="ai-panel-header">
+        <h2>✨ AI 旅遊助理</h2>
+        <span id="aiStatusBadge" style="font-size:12px; opacity:0.85;">未設定 Key</span>
+      </div>
+
+      <div class="ai-quick-links">
+        <div class="ai-quick-links-title">🔗 一鍵帶入目前行程開啟外部 AI（免 API Key）</div>
+        <div class="ai-link-row">
+          <button id="openGeminiWeb" class="btn btn-sm btn-primary">開啟 Gemini（自動複製問題）</button>
+          <button id="openChatGPT" class="btn btn-sm">開啟 ChatGPT 問這趟</button>
+          <button id="openPerplexity" class="btn btn-sm">Perplexity 查最新情報</button>
+        </div>
+      </div>
+
+      <div id="aiMessages" class="ai-messages"></div>
+
+      <div class="ai-prompts">
+        <button class="prompt-chip" data-prompt="請幫我檢查這趟行程的交通動線順不順，有沒有需要提前預約或注意的公休日？">檢查動線與公休</button>
+        <button class="prompt-chip" data-prompt="請根據目前行程，推薦 3 個順路的新景點或最新人氣餐廳備案，並附上 Google 地圖搜尋關鍵字。">推薦順路新備案</button>
+        <button class="prompt-chip" data-prompt="請幫我整理這趟旅遊的行前打包清單、當地換匯與叫車 App 建議。">行前打包與交通</button>
+      </div>
+
+      <div class="ai-input-area">
+        <textarea id="aiInput" placeholder="輸入想問 AI 的問題（會自動帶入目前行程資料）..."></textarea>
+        <button id="btnSendAI" class="btn btn-primary">送出</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>⚙️ Gemini AI 與跨裝置設定</h3>
+      <div class="form-group">
+        <label for="geminiKeyInput">Gemini API Key（僅儲存在您本機瀏覽器，不會上傳 GitHub）</label>
+        <input id="geminiKeyInput" type="password" placeholder="AIza..." />
+      </div>
+      <div class="form-group">
+        <label for="geminiModelInput">Gemini 模型</label>
+        <select id="geminiModelInput">
+          <option value="gemini-2.5-flash">gemini-2.5-flash（快速推薦）</option>
+          <option value="gemini-2.5-pro">gemini-2.5-pro（深度規劃）</option>
+        </select>
+      </div>
+      <div style="font-size:12.5px; color:var(--ink-secondary); margin-bottom:14px;">
+        提示：若沒有設定 API Key，仍可使用右側「一鍵開啟 Gemini / ChatGPT / Perplexity」連結，系統會自動幫您帶入行程上下文。
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn" onclick="closeModal('settingsModal')">取消</button>
+        <button id="btnSaveSettings" class="btn btn-primary">儲存設定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Trip Modal -->
+  <div id="addTripModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>➕ 新增未來行程</h3>
+      <div class="form-group">
+        <label>行程名稱</label>
+        <input id="newTripTitle" type="text" placeholder="例如：2027 日本東京五天四夜" />
+      </div>
+      <div class="form-group">
+        <label>目的地</label>
+        <input id="newTripDest" type="text" placeholder="例如：東京 (Tokyo, Japan)" />
+      </div>
+      <div class="form-group">
+        <label>日期區間</label>
+        <input id="newTripDates" type="text" placeholder="例如：2027/05/01 – 2027/05/05" />
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn" onclick="closeModal('addTripModal')">取消</button>
+        <button id="btnCreateTrip" class="btn btn-primary">建立行程</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Note / Candidate Modal -->
+  <div id="addItemModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="addItemModalTitle">➕ 新增資料</h3>
+      <div class="form-group">
+        <label id="addItemNameLabel">名稱 / 標題</label>
+        <input id="addItemName" type="text" />
+      </div>
+      <div class="form-group" id="addItemSubGroup">
+        <label id="addItemSubLabel">分類 / 來源</label>
+        <input id="addItemSub" type="text" placeholder="例如：備選景點 / AI 查詢" />
+      </div>
+      <div class="form-group">
+        <label>詳細內容 / 備註</label>
+        <textarea id="addItemNotes" rows="4"></textarea>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn" onclick="closeModal('addItemModal')">取消</button>
+        <button id="btnSaveAddItem" class="btn btn-primary">儲存並累計</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="data/trips-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

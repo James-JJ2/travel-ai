@@ -1,0 +1,8 @@
+富國島/
+曼谷/
+*.pdf
+*.pptx
+*.docx
+.DS_Store
+Thumbs.db
+__pycache__/
