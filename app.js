@@ -872,32 +872,53 @@ function openGeminiSingle(promptText) {
 
 function openAskModal(initialPrompt) {
   const trip = getCurrentTrip();
+  const baseTopic = initialPrompt || trip.title;
   const presets = [
-    `${initialPrompt}`,
-    `${trip.destination} 這個點最新營業時間、票價與公休日？`,
-    `這附近有什麼順路必吃餐廳、咖啡廳或適合坐下來休息的地方？`,
-    `從飯店出發怎麼搭車／叫 Grab 最順？大約多久？`,
-    `有哪些容易踩雷的注意事項或必帶物品？`
+    { label: `📌 ${baseTopic}`, text: baseTopic, defaultOn: true },
+    { label: "🕒 最新營業時間、票價與公休日？", text: "最新營業時間、票價與公休日？", defaultOn: false },
+    { label: "🍜 附近順路必吃餐廳、咖啡廳或休息點？", text: "這附近有什麼順路必吃餐廳、咖啡廳或適合坐下來休息的地方？", defaultOn: false },
+    { label: "🚕 從飯店搭車／叫 Grab 怎麼去最順？", text: "從飯店出發怎麼搭車／叫 Grab 最順？大約多久？", defaultOn: false },
+    { label: "⚠️ 容易踩雷的注意事項或必帶物品？", text: "有哪些容易踩雷的注意事項或必帶物品？", defaultOn: false }
   ];
 
-  document.getElementById("askModalTitle").textContent = `✨ 向 AI 提問 — ${trip.destination}`;
-  document.getElementById("askModalInput").value = initialPrompt || "";
+  const selectedSet = new Set(presets.filter((p) => p.defaultOn).map((p) => p.text));
 
+  const syncPromptBox = () => {
+    const box = document.getElementById("askModalInput");
+    const chosen = presets.filter((p) => selectedSet.has(p.text)).map((p) => p.text);
+    if (chosen.length === 0) {
+      box.value = "";
+    } else if (chosen.length === 1) {
+      box.value = chosen[0];
+    } else {
+      box.value = `關於「${trip.destination}」：\n` + chosen.map((c, i) => `${i + 1}. ${c}`).join("\n");
+    }
+  };
+
+  document.getElementById("askModalTitle").textContent = `✨ 向 AI 提問 — ${trip.destination}（可複選問題）`;
   const chipsEl = document.getElementById("askPresetChips");
   chipsEl.innerHTML = "";
-  presets.forEach((p, idx) => {
+
+  presets.forEach((p) => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "ask-preset-chip";
-    btn.textContent = idx === 0 ? "📌 預設主題問題" : p.replace(trip.destination + " ", "");
+    btn.className = `ask-preset-chip ${selectedSet.has(p.text) ? "active" : ""}`;
+    btn.textContent = p.label;
     btn.onclick = () => {
-      const box = document.getElementById("askModalInput");
-      box.value = p;
-      box.focus();
+      if (selectedSet.has(p.text)) {
+        selectedSet.delete(p.text);
+        btn.classList.remove("active");
+      } else {
+        selectedSet.add(p.text);
+        btn.classList.add("active");
+      }
+      syncPromptBox();
+      document.getElementById("askModalInput").focus();
     };
     chipsEl.appendChild(btn);
   });
 
+  syncPromptBox();
   openModal("askModal");
   setTimeout(() => document.getElementById("askModalInput").focus(), 60);
 }

@@ -1116,10 +1116,12 @@ a:hover {
   transition: all 0.15s;
 }
 
-.ask-preset-chip:hover {
+.ask-preset-chip:hover,
+.ask-preset-chip.active {
   background: #0F6E6E;
   color: #fff;
   border-color: #0F6E6E;
+  font-weight: 600;
 }
 
 .ask-modal-footer {
