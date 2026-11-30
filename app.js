@@ -10,6 +10,7 @@ let selectedDay = "all";
 let navHistory = [];
 let searchQuery = "";
 let leafletMap = null;
+let dayMaps = [];
 let addModalMode = "note"; // "note" | "candidate"
 let chatHistory = [];
 let nearbyState = {
@@ -385,29 +386,38 @@ function renderItinerary(container) {
               <button class="btn btn-sm" onclick="askAIAbout('Day ${d.day} (${escAttr(d.title)}) 的時間安排與交通建議')">✨ 問 AI 這天</button>
             </div>
           </div>
-          <div class="timeline">
-            ${items
-              .map(
-                (it) => `
-              <div class="timeline-item timeline-item--${esc(it.type || "spot")}">
-                <div class="item-time">${esc(it.time || "--:--")}</div>
-                <div>
-                  <div class="item-head">
-                    <span class="item-name">${esc(it.name)}</span>
-                    <span class="type-tag type-${esc(it.type || "spot")}">${typeLabel(it.type)}</span>
+          <div class="day-body">
+            <div class="timeline">
+              ${items
+                .map(
+                  (it, idx) => `
+                <div class="timeline-item timeline-item--${esc(it.type || "spot")}">
+                  <div class="item-time"><span style="display:inline-block; background:var(--ink-primary); color:#fff; width:18px; height:18px; border-radius:50%; text-align:center; line-height:18px; font-size:11px; margin-right:4px;">${idx + 1}</span>${esc(it.time || "--:--")}</div>
+                  <div>
+                    <div class="item-head">
+                      <span class="item-name">${esc(it.name)}</span>
+                      <span class="type-tag type-${esc(it.type || "spot")}">${typeLabel(it.type)}</span>
+                    </div>
+                    ${it.transit ? `<div class="item-transit">🚌 ${esc(it.transit)}</div>` : ""}
+                    ${it.notes ? `<div class="item-notes">${esc(it.notes)}</div>` : ""}
+                    <div class="item-actions">
+                      <a class="btn btn-sm" href="${mapsUrl(it.mapQuery || it.name)}" target="_blank" rel="noopener">📍 Google 地圖</a>
+                      <button class="btn btn-sm" onclick="askAIAbout('${escAttr(trip.destination + " " + it.name)} 最新營業資訊、必看/必點推薦與注意事項')">✨ 問內建 AI</button>
+                      <a class="btn btn-sm" href="${chatgptUrl(trip.destination + "「" + it.name + "」最新評價、營業時間與必吃必玩推薦？")}" target="_blank" rel="noopener">💬 ChatGPT</a>
+                      <button class="btn btn-sm" onclick="openGeminiSingle('${escAttr(trip.destination + "「" + it.name + "」最新評價、營業時間與必吃必玩推薦？")}')">♊ Gemini</button>
+                    </div>
                   </div>
-                  ${it.transit ? `<div class="item-transit">🚌 ${esc(it.transit)}</div>` : ""}
-                  ${it.notes ? `<div class="item-notes">${esc(it.notes)}</div>` : ""}
-                  <div class="item-actions">
-                    <a class="btn btn-sm" href="${mapsUrl(it.mapQuery || it.name)}" target="_blank" rel="noopener">📍 Google 地圖</a>
-                    <button class="btn btn-sm" onclick="askAIAbout('${escAttr(trip.destination + " " + it.name)} 最新營業資訊、必看/必點推薦與注意事項')">✨ 問內建 AI</button>
-                    <a class="btn btn-sm" href="${chatgptUrl(trip.destination + "「" + it.name + "」最新評價、營業時間與必吃必玩推薦？")}" target="_blank" rel="noopener">💬 ChatGPT</a>
-                    <button class="btn btn-sm" onclick="openGeminiSingle('${escAttr(trip.destination + "「" + it.name + "」最新評價、營業時間與必吃必玩推薦？")}')">♊ Gemini</button>
-                  </div>
-                </div>
-              </div>`
-              )
-              .join("")}
+                </div>`
+                )
+                .join("")}
+            </div>
+            <div class="day-mini-map-box">
+              <div id="dayMap-${d.day}" class="day-mini-map"></div>
+              <div class="day-mini-map-caption">
+                <span>🗺️ Day ${d.day} 動線圖（1 → ${items.length}）</span>
+                ${routeUrl ? `<a href="${routeUrl}" target="_blank" rel="noopener" style="font-weight:700;">導航全線 ↗</a>` : ""}
+              </div>
+            </div>
           </div>
         </div>
       `;
@@ -443,6 +453,56 @@ function renderItinerary(container) {
   `;
 
   container.innerHTML = filterHtml + (daysHtml || '<div class="day-card">找不到符合搜尋條件的行程。</div>') + candidatesHtml;
+  setTimeout(() => initDayMiniMaps(filteredDays, trip), 30);
+}
+
+function initDayMiniMaps(filteredDays, trip) {
+  dayMaps.forEach((m) => {
+    try { m.remove(); } catch {}
+  });
+  dayMaps = [];
+  if (typeof L === "undefined") return;
+
+  filteredDays.forEach((d) => {
+    const el = document.getElementById(`dayMap-${d.day}`);
+    if (!el) return;
+    const pts = (d.items || []).filter((it) => it.lat && it.lng);
+    if (pts.length === 0) {
+      el.innerHTML = '<div style="padding:20px; font-size:12.5px; color:var(--ink-muted);">此日尚無座標資料</div>';
+      return;
+    }
+
+    const m = L.map(el, { zoomControl: true, scrollWheelZoom: false }).setView([pts[0].lat, pts[0].lng], 12);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OSM"
+    }).addTo(m);
+
+    const latlngs = [];
+    (d.items || []).forEach((it, idx) => {
+      if (!it.lat || !it.lng) return;
+      latlngs.push([it.lat, it.lng]);
+      const bg = it.type === "food" ? "#C86D28" : it.type === "hotel" ? "#1E3A5F" : it.type === "transport" ? "#4E5E63" : "#0F6E6E";
+      const icon = L.divIcon({
+        className: "",
+        html: `<div class="map-num-pin" style="background:${bg};">${idx + 1}</div>`,
+        iconSize: [24, 24],
+        iconAnchor: [12, 12]
+      });
+      L.marker([it.lat, it.lng], { icon })
+        .addTo(m)
+        .bindPopup(`<strong>${idx + 1}. ${esc(it.name)}</strong><br/><span style="font-size:12px;">${esc(it.time || "")}</span><br/><a href="${mapsUrl(it.mapQuery || it.name)}" target="_blank" rel="noopener">📍 Google 地圖</a>`);
+    });
+
+    if (latlngs.length >= 2) {
+      L.polyline(latlngs, { color: "#0F6E6E", weight: 3, dashArray: "6, 6", opacity: 0.85 }).addTo(m);
+    }
+    if (latlngs.length === 1) {
+      m.setView(latlngs[0], 14);
+    } else {
+      m.fitBounds(latlngs, { padding: [24, 24], maxZoom: 14 });
+    }
+    dayMaps.push(m);
+  });
 }
 
 function renderRestaurants(container) {
