@@ -573,9 +573,11 @@ function initDayMiniMaps(filteredDays, trip) {
     }).addTo(m);
 
     const latlngs = [];
+    const validPts = [];
     (d.items || []).forEach((it, idx) => {
       if (!it.lat || !it.lng) return;
       latlngs.push([it.lat, it.lng]);
+      validPts.push({ it, idx });
       const bg = it.type === "food" ? "#C86D28" : it.type === "hotel" ? "#1E3A5F" : it.type === "transport" ? "#4E5E63" : "#0F6E6E";
       const icon = L.divIcon({
         className: "",
@@ -583,13 +585,41 @@ function initDayMiniMaps(filteredDays, trip) {
         iconSize: [24, 24],
         iconAnchor: [12, 12]
       });
+      const shortName = it.name.split(" (")[0].split("（")[0].slice(0, 14);
       L.marker([it.lat, it.lng], { icon })
         .addTo(m)
-        .bindPopup(`<strong>${idx + 1}. ${esc(it.name)}</strong><br/><span style="font-size:12px;">${esc(it.time || "")}</span><br/><a href="${mapsUrl(it.mapQuery || it.name)}" target="_blank" rel="noopener">📍 Google 地圖</a>`);
+        .bindTooltip(shortName, {
+          permanent: true,
+          direction: idx % 2 === 0 ? "right" : "left",
+          offset: [idx % 2 === 0 ? 10 : -10, 0],
+          className: "map-pin-label"
+        })
+        .bindPopup(`<strong>${idx + 1}. ${esc(it.name)}</strong><br/><span style="font-size:12px;">${esc(it.time || "")} · ${esc(it.transit || "")}</span><br/><a href="${mapsUrl(it.mapQuery || it.name)}" target="_blank" rel="noopener">📍 Google 地圖</a>`);
     });
 
-    if (latlngs.length >= 2) {
-      L.polyline(latlngs, { color: "#0F6E6E", weight: 3, dashArray: "6, 6", opacity: 0.85 }).addTo(m);
+    for (let i = 0; i < validPts.length - 1; i++) {
+      const a = validPts[i];
+      const b = validPts[i + 1];
+      const segColor = b.it.transit && b.it.transit.includes("纜車") ? "#C83E3E" : "#0F6E6E";
+      L.polyline([[a.it.lat, a.it.lng], [b.it.lat, b.it.lng]], {
+        color: segColor,
+        weight: 3,
+        dashArray: "6, 6",
+        opacity: 0.9
+      }).addTo(m);
+
+      if (b.it.transit && (a.it.lat !== b.it.lat || a.it.lng !== b.it.lng)) {
+        const midLat = (a.it.lat + b.it.lat) / 2;
+        const midLng = (a.it.lng + b.it.lng) / 2;
+        const tLabel = b.it.transit.replace("約 ", "").slice(0, 12);
+        L.marker([midLat, midLng], {
+          interactive: false,
+          icon: L.divIcon({
+            className: "",
+            html: `<div class="map-transit-label">${a.idx + 1}→${b.idx + 1} ${esc(tLabel)}</div>`
+          })
+        }).addTo(m);
+      }
     }
     if (latlngs.length === 1) {
       m.setView(latlngs[0], 14);
