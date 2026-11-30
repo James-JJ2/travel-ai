@@ -117,9 +117,24 @@ function saveDB() {
 function loadSettings() {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      return {
+        provider: "gemini",
+        apiKey: "",
+        model: "gemini-2.5-flash",
+        claudeKey: "",
+        claudeModel: "claude-sonnet-4-5",
+        ...JSON.parse(raw)
+      };
+    }
   } catch {}
-  return { apiKey: "", model: "gemini-2.5-flash" };
+  return {
+    provider: "gemini",
+    apiKey: "",
+    model: "gemini-2.5-flash",
+    claudeKey: "",
+    claudeModel: "claude-sonnet-4-5"
+  };
 }
 
 function saveSettings() {
@@ -155,14 +170,20 @@ function bindEvents() {
   document.getElementById("importAnyFile").addEventListener("change", handleAnyFileSelect);
 
   document.getElementById("btnSettings").addEventListener("click", () => {
+    document.getElementById("aiProviderInput").value = settings.provider || "gemini";
     document.getElementById("geminiKeyInput").value = settings.apiKey || "";
     document.getElementById("geminiModelInput").value = settings.model || "gemini-2.5-flash";
+    document.getElementById("claudeKeyInput").value = settings.claudeKey || "";
+    document.getElementById("claudeModelInput").value = settings.claudeModel || "claude-sonnet-4-5";
     openModal("settingsModal");
   });
 
   document.getElementById("btnSaveSettings").addEventListener("click", () => {
+    settings.provider = document.getElementById("aiProviderInput").value;
     settings.apiKey = document.getElementById("geminiKeyInput").value.trim();
     settings.model = document.getElementById("geminiModelInput").value;
+    settings.claudeKey = document.getElementById("claudeKeyInput").value.trim();
+    settings.claudeModel = document.getElementById("claudeModelInput").value;
     saveSettings();
     updateAIStatusBadge();
     closeModal("settingsModal");
@@ -801,7 +822,11 @@ function renderNotesTab(container) {
 // ---- AI Assistant ----
 function updateAIStatusBadge() {
   const badge = document.getElementById("aiStatusBadge");
-  badge.textContent = settings.apiKey ? `✅ ${settings.model}` : "外部連結就緒（未設 API Key）";
+  if (settings.provider === "claude") {
+    badge.textContent = settings.claudeKey ? `🟠 ${settings.claudeModel}` : "Claude 未設 Key（外部可用）";
+  } else {
+    badge.textContent = settings.apiKey ? `♊ ${settings.model}` : "外部連結就緒（未設 Key）";
+  }
 }
 
 function renderWelcomeAI() {
@@ -849,42 +874,74 @@ async function sendAIMessage() {
   const question = input.value.trim();
   if (!question) return;
 
-  if (!settings.apiKey) {
-    showToast("尚未設定 Gemini API Key，已為您複製問題並開啟 Gemini 網頁版！");
-    const trip = getCurrentTrip();
-    openGeminiWithPrompt(`關於「${trip.title}」：\n${question}\n\n參考行程：\n${summarizeTripForPrompt(trip)}`);
+  const useClaude = settings.provider === "claude";
+  const activeKey = useClaude ? settings.claudeKey : settings.apiKey;
+  const trip = getCurrentTrip();
+
+  if (!activeKey) {
+    const fullPrompt = `關於「${trip.title}」：\n${question}\n\n參考行程：\n${summarizeTripForPrompt(trip)}`;
+    if (useClaude) {
+      showToast("尚未設定 Claude API Key，已為您帶入問題並開啟 Claude 網頁版！");
+      window.open(claudeUrl(fullPrompt), "_blank");
+    } else {
+      showToast("尚未設定 Gemini API Key，已為您帶入問題並開啟 Google AI！");
+      openGeminiWithPrompt(fullPrompt);
+    }
     return;
   }
 
   input.value = "";
   chatHistory.push({ role: "user", text: question });
-  chatHistory.push({ role: "assistant", text: "思考與查詢中..." });
+  chatHistory.push({ role: "assistant", text: useClaude ? "Claude 思考中..." : "Gemini 思考中..." });
   renderChatMessages();
 
-  const trip = getCurrentTrip();
   const systemPrompt = `你是使用者的專屬繁體中文旅遊助理。請根據以下行程資料回答問題，若需要補充最新資訊請明確說明。\n\n${summarizeTripForPrompt(trip)}`;
 
   try {
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(settings.model || "gemini-2.5-flash")}:generateContent?key=${encodeURIComponent(settings.apiKey)}`,
-      {
+    let reply = "";
+    if (useClaude) {
+      const res = await fetch("https://api.anthropic.com/v1/messages", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-api-key": settings.claudeKey,
+          "anthropic-version": "2023-06-01",
+          "anthropic-dangerous-direct-browser-access": "true"
+        },
         body: JSON.stringify({
-          contents: [
-            {
-              role: "user",
-              parts: [{ text: `${systemPrompt}\n\n使用者問題：${question}` }]
-            }
-          ]
+          model: settings.claudeModel || "claude-sonnet-4-5",
+          max_tokens: 1500,
+          system: systemPrompt,
+          messages: [{ role: "user", content: question }]
         })
-      }
-    );
-    const data = await res.json();
-    const reply =
-      data?.candidates?.[0]?.content?.parts?.[0]?.text ||
-      data?.error?.message ||
-      "無法取得 AI 回應，請檢查 API Key 或網路連線。";
+      });
+      const data = await res.json();
+      reply =
+        data?.content?.[0]?.text ||
+        data?.error?.message ||
+        "無法取得 Claude 回應，請檢查 Claude API Key 或網路連線。";
+    } else {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(settings.model || "gemini-2.5-flash")}:generateContent?key=${encodeURIComponent(settings.apiKey)}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [
+              {
+                role: "user",
+                parts: [{ text: `${systemPrompt}\n\n使用者問題：${question}` }]
+              }
+            ]
+          })
+        }
+      );
+      const data = await res.json();
+      reply =
+        data?.candidates?.[0]?.content?.parts?.[0]?.text ||
+        data?.error?.message ||
+        "無法取得 Gemini 回應，請檢查 API Key 或網路連線。";
+    }
     chatHistory[chatHistory.length - 1].text = reply;
   } catch (err) {
     chatHistory[chatHistory.length - 1].text = `連線失敗：${err.message}`;

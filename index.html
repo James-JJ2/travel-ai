@@ -83,9 +83,16 @@
   <!-- Settings Modal -->
   <div id="settingsModal" class="modal-backdrop">
     <div class="modal">
-      <h3>⚙️ Gemini AI 與跨裝置設定</h3>
+      <h3>⚙️ 內建 AI 設定（支援 Gemini 與 Claude）</h3>
       <div class="form-group">
-        <label for="geminiKeyInput">Gemini API Key（僅儲存在您本機瀏覽器，不會上傳 GitHub）</label>
+        <label for="aiProviderInput">預設內建對話 AI 引擎</label>
+        <select id="aiProviderInput">
+          <option value="gemini">♊ Google Gemini</option>
+          <option value="claude">🟠 Anthropic Claude</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="geminiKeyInput">Gemini API Key（僅存本機瀏覽器）</label>
         <input id="geminiKeyInput" type="password" placeholder="AIza..." />
       </div>
       <div class="form-group">
@@ -95,8 +102,19 @@
           <option value="gemini-2.5-pro">gemini-2.5-pro（深度規劃）</option>
         </select>
       </div>
+      <div class="form-group">
+        <label for="claudeKeyInput">Claude API Key（僅存本機瀏覽器）</label>
+        <input id="claudeKeyInput" type="password" placeholder="sk-ant-..." />
+      </div>
+      <div class="form-group">
+        <label for="claudeModelInput">Claude 模型</label>
+        <select id="claudeModelInput">
+          <option value="claude-sonnet-4-5">claude-sonnet-4-5（均衡推薦）</option>
+          <option value="claude-3-5-haiku-latest">claude-3-5-haiku-latest（極速省額度）</option>
+        </select>
+      </div>
       <div style="font-size:12.5px; color:var(--ink-secondary); margin-bottom:14px;">
-        提示：若沒有設定 API Key，仍可使用右側「一鍵開啟 Gemini / Claude / Perplexity」連結，系統會自動幫您帶入行程上下文。
+        提示：若沒有設定 API Key，仍可使用「一鍵開啟 Gemini / Claude / Perplexity」連結，系統會自動帶入行程與問題。
       </div>
       <div style="display:flex; justify-content:flex-end; gap:8px;">
         <button class="btn" onclick="closeModal('settingsModal')">取消</button>
