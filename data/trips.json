@@ -8,7 +8,10 @@
       "subtitle": "星宇直飛・野生動物園・奇幻樂園・香島跨海纜車",
       "destination": "富國島 (Phu Quoc, Vietnam)",
       "dates": "2026/12/23 (三) – 2026/12/28 (一)",
-      "center": [10.227, 103.963],
+      "center": [
+        10.227,
+        103.963
+      ],
       "zoom": 11,
       "flights": [
         {
@@ -90,7 +93,11 @@
               "notes": "出關可用 Grab 或綠色 Xanh SM 電動計程車。",
               "lat": 10.1698,
               "lng": 103.9931,
-              "mapQuery": "Phu Quoc International Airport"
+              "mapQuery": "Phu Quoc International Airport",
+              "priceTier": "mid",
+              "tags": [
+                "人氣推薦"
+              ]
             },
             {
               "time": "18:50",
@@ -127,7 +134,11 @@
               "notes": "建議先排遊獵巴士（看犀牛、獅子、老虎），再逛步行區與餵食長頸鹿、大象。",
               "lat": 10.3401,
               "lng": 103.8777,
-              "mapQuery": "Vinpearl Safari Phu Quoc"
+              "mapQuery": "Vinpearl Safari Phu Quoc",
+              "priceTier": "mid",
+              "tags": [
+                "人氣推薦"
+              ]
             },
             {
               "time": "11:45",
@@ -147,7 +158,12 @@
               "notes": "越南版迪士尼：童話城堡、巨型海龜水族館（美人魚表演）、水上樂園。",
               "lat": 10.3359,
               "lng": 103.8633,
-              "mapQuery": "VinWonders Phu Quoc"
+              "mapQuery": "VinWonders Phu Quoc",
+              "priceTier": "mid",
+              "tags": [
+                "人氣推薦",
+                "有冷氣"
+              ]
             },
             {
               "time": "18:00",
@@ -174,7 +190,11 @@
               "notes": "威尼斯彩色街屋與運河、貢多拉遊船，白天拍照、晚上水舞秀。",
               "lat": 10.3264,
               "lng": 103.8617,
-              "mapQuery": "Grand World Phu Quoc"
+              "mapQuery": "Grand World Phu Quoc",
+              "priceTier": "free",
+              "tags": [
+                "人氣推薦"
+              ]
             },
             {
               "time": "12:00",
@@ -194,7 +214,11 @@
               "notes": "數萬根竹子搭成的巨型竹建築，中午陽光直射進室內拍拱頂光影最美。",
               "lat": 10.3272,
               "lng": 103.8612,
-              "mapQuery": "Bamboo Legend Grand World Phu Quoc"
+              "mapQuery": "Bamboo Legend Grand World Phu Quoc",
+              "priceTier": "mid",
+              "tags": [
+                "人氣推薦"
+              ]
             },
             {
               "time": "18:00",
@@ -203,7 +227,7 @@
               "transit": "步行約 8 分",
               "notes": "烤海鮮、串燒邊走邊吃，晚上觀賞水舞聲光秀；21:00 搭車南下入住長灘飯店。",
               "lat": 10.3248,
-              "lng": 103.8630,
+              "lng": 103.863,
               "mapQuery": "Grand World Night Market Phu Quoc"
             }
           ]
@@ -221,7 +245,11 @@
               "notes": "金氏世界紀錄最長跨海三索纜車（7,899.9m），單程約 15–20 分鐘。",
               "lat": 10.0252,
               "lng": 104.0063,
-              "mapQuery": "Hon Thom Cable Car An Thoi Station"
+              "mapQuery": "Hon Thom Cable Car An Thoi Station",
+              "priceTier": "mid",
+              "tags": [
+                "人氣推薦"
+              ]
             },
             {
               "time": "09:45",
@@ -231,7 +259,11 @@
               "notes": "帶泳衣、毛巾、防水袋；15:30 前排隊搭回程纜車。",
               "lat": 9.9562,
               "lng": 104.0177,
-              "mapQuery": "Sun World Hon Thom Nature Park"
+              "mapQuery": "Sun World Hon Thom Nature Park",
+              "priceTier": "free",
+              "tags": [
+                "人氣推薦"
+              ]
             },
             {
               "time": "15:30",
@@ -241,7 +273,11 @@
               "notes": "16:00 後陽光柔和適合拍南歐彩色街屋與鐘樓。",
               "lat": 10.0268,
               "lng": 104.0048,
-              "mapQuery": "Sunset Town Phu Quoc"
+              "mapQuery": "Sunset Town Phu Quoc",
+              "priceTier": "free",
+              "tags": [
+                "人氣推薦"
+              ]
             },
             {
               "time": "17:00",
@@ -251,7 +287,11 @@
               "notes": "12 月日落約 17:40，建議 17:00 前卡位看夕陽落於兩橋之間。",
               "lat": 10.0247,
               "lng": 104.0029,
-              "mapQuery": "Kiss Bridge Phu Quoc"
+              "mapQuery": "Kiss Bridge Phu Quoc",
+              "priceTier": "mid",
+              "tags": [
+                "人氣推薦"
+              ]
             },
             {
               "time": "18:30",
@@ -278,7 +318,11 @@
               "notes": "參觀巨大傳統發酵木桶；注意多數航空公司限制魚露上機。",
               "lat": 10.2194,
               "lng": 103.9628,
-              "mapQuery": "Khai Hoan Fish Sauce Phu Quoc"
+              "mapQuery": "Khai Hoan Fish Sauce Phu Quoc",
+              "priceTier": "free",
+              "tags": [
+                "人氣推薦"
+              ]
             },
             {
               "time": "12:30",
@@ -298,7 +342,11 @@
               "notes": "富國島最大寺院，背山面海；需穿過膝有袖服裝（現場可借披巾）。",
               "lat": 10.1066,
               "lng": 104.0315,
-              "mapQuery": "Ho Quoc Pagoda Phu Quoc"
+              "mapQuery": "Ho Quoc Pagoda Phu Quoc",
+              "priceTier": "free",
+              "tags": [
+                "人氣推薦"
+              ]
             },
             {
               "time": "17:00",
@@ -308,7 +356,11 @@
               "notes": "陽東河口礁岩小廟與燈塔，看夕陽首選。",
               "lat": 10.2173,
               "lng": 103.9547,
-              "mapQuery": "Dinh Cau Rock Temple Phu Quoc"
+              "mapQuery": "Dinh Cau Rock Temple Phu Quoc",
+              "priceTier": "free",
+              "tags": [
+                "人氣推薦"
+              ]
             },
             {
               "time": "18:00",
@@ -334,8 +386,12 @@
               "transit": "退房，車程約 10 分",
               "notes": "試吃購買真空包裝黑/白/紅胡椒粒（適合託運）。",
               "lat": 10.1755,
-              "lng": 103.9870,
-              "mapQuery": "Phu Quoc Pepper Farm"
+              "lng": 103.987,
+              "mapQuery": "Phu Quoc Pepper Farm",
+              "priceTier": "free",
+              "tags": [
+                "人氣推薦"
+              ]
             },
             {
               "time": "12:30",
@@ -386,7 +442,12 @@
           "notes": "活海鮮秤重計價，點餐前先確認價格。",
           "lat": 10.2117,
           "lng": 103.9585,
-          "mapQuery": "Xin Chao Seafood Restaurant Phu Quoc"
+          "mapQuery": "Xin Chao Seafood Restaurant Phu Quoc",
+          "priceTier": "mid",
+          "tags": [
+            "人氣推薦",
+            "有冷氣"
+          ]
         },
         {
           "name": "長頸鹿餐廳",
@@ -399,7 +460,12 @@
           "notes": "11:30 前入座較不擠。",
           "lat": 10.3415,
           "lng": 103.8791,
-          "mapQuery": "Giraffe Restaurant Vinpearl Safari Phu Quoc"
+          "mapQuery": "Giraffe Restaurant Vinpearl Safari Phu Quoc",
+          "priceTier": "mid",
+          "tags": [
+            "人氣推薦",
+            "有冷氣"
+          ]
         },
         {
           "name": "琥珀沙灘俱樂部",
@@ -412,7 +478,12 @@
           "notes": "17:30 前到可以看北島夕陽。",
           "lat": 10.3512,
           "lng": 103.8495,
-          "mapQuery": "Amber Sands Beach Club Crowne Plaza Phu Quoc"
+          "mapQuery": "Amber Sands Beach Club Crowne Plaza Phu Quoc",
+          "priceTier": "mid",
+          "tags": [
+            "人氣推薦",
+            "有冷氣"
+          ]
         },
         {
           "name": "建西攪拌米線（大世界店）",
@@ -425,7 +496,12 @@
           "notes": "一碗約 5–10 萬越南盾，需自己調沾醬。",
           "lat": 10.3257,
           "lng": 103.8602,
-          "mapQuery": "Bun Quay Kien Xay Grand World Phu Quoc"
+          "mapQuery": "Bun Quay Kien Xay Grand World Phu Quoc",
+          "priceTier": "low",
+          "tags": [
+            "人氣推薦",
+            "有冷氣"
+          ]
         },
         {
           "name": "大世界夜市美食街",
@@ -437,8 +513,13 @@
           "signature": "烤海鮮、串燒、越式小吃",
           "notes": "海鮮攤先問清楚單價與重量。",
           "lat": 10.3248,
-          "lng": 103.8630,
-          "mapQuery": "Grand World Night Market Phu Quoc"
+          "lng": 103.863,
+          "mapQuery": "Grand World Night Market Phu Quoc",
+          "priceTier": "low",
+          "tags": [
+            "人氣推薦",
+            "深夜營業"
+          ]
         },
         {
           "name": "Sun Bavaria 德式啤酒餐廳",
@@ -451,7 +532,13 @@
           "notes": "坐戶外區可觀賞 21:00 海上表演。",
           "lat": 10.0256,
           "lng": 104.0038,
-          "mapQuery": "Sun Bavaria Restaurant Sunset Town Phu Quoc"
+          "mapQuery": "Sun Bavaria Restaurant Sunset Town Phu Quoc",
+          "priceTier": "mid",
+          "tags": [
+            "人氣推薦",
+            "有冷氣",
+            "深夜營業"
+          ]
         },
         {
           "name": "Ra Khơi 海鮮餐廳",
@@ -464,7 +551,11 @@
           "notes": "陽東老字號，價目表清楚不怕被坑。",
           "lat": 10.2113,
           "lng": 103.9652,
-          "mapQuery": "Ra Khoi Restaurant Phu Quoc"
+          "mapQuery": "Ra Khoi Restaurant Phu Quoc",
+          "priceTier": "mid",
+          "tags": [
+            "有冷氣"
+          ]
         },
         {
           "name": "陽東夜市（白藤夜市）",
@@ -477,7 +568,12 @@
           "notes": "可順便買腰果、珍珠伴手禮，記得殺價。",
           "lat": 10.2156,
           "lng": 103.9574,
-          "mapQuery": "Phu Quoc Night Market"
+          "mapQuery": "Phu Quoc Night Market",
+          "priceTier": "low",
+          "tags": [
+            "人氣推薦",
+            "深夜營業"
+          ]
         },
         {
           "name": "Crab House 螃蟹屋",
@@ -490,7 +586,12 @@
           "notes": "距離機場約 20 分鐘，適合最後一天午餐。",
           "lat": 10.2145,
           "lng": 103.9598,
-          "mapQuery": "Si's Crab House Phu Quoc"
+          "mapQuery": "Si's Crab House Phu Quoc",
+          "priceTier": "mid",
+          "tags": [
+            "人氣推薦",
+            "有冷氣"
+          ]
         }
       ],
       "aiNotes": [
@@ -501,6 +602,81 @@
           "source": "越南富國島六天五夜圖鑑.pdf",
           "content": "1. 免簽：台灣護照直飛進出富國島並只停留島上可享 30 天免簽（護照效期需 6 個月以上）。\n2. 換匯：100,000 VND ≈ NT$125；餐廳飯店多可刷卡，夜市備現金。\n3. 交通：使用 Grab 或綠色 Xanh SM 電動計程車。北島到長灘約 40–45 分鐘，到南島安泰約 60 分鐘。\n4. 伴手禮：胡椒粒、腰果、珍珠、Sim 果酒；魚露多數航空限制上機，買前先向星宇確認。\n5. 天氣：12 月為乾季，白天約 25–31°C，帶夏裝、泳衣、防曬與薄外套。"
         }
+      ],
+      "restSpots": [
+        {
+          "name": "竹之傳奇室內陰涼休憩區 (Bamboo Legend)",
+          "category": "遮陽建築／拍照休息",
+          "priceTier": "free",
+          "hours": "全天開放",
+          "notes": "挑高全竹造建築，正午太陽大時進來躲太陽、吹風休息最舒服。",
+          "tags": [
+            "人氣推薦",
+            "適合休息"
+          ],
+          "lat": 10.3272,
+          "lng": 103.8612,
+          "mapQuery": "Bamboo Legend Grand World Phu Quoc"
+        },
+        {
+          "name": "富國大世界運河旁咖啡廳區 (Grand World Cafés)",
+          "category": "咖啡廳／冷氣休息",
+          "priceTier": "low",
+          "hours": "08:00–23:00",
+          "notes": "威尼斯運河兩岸有多家越式咖啡與手搖飲店，有冷氣可坐著看貢多拉船。",
+          "tags": [
+            "有冷氣",
+            "適合休息",
+            "深夜營業"
+          ],
+          "lat": 10.326,
+          "lng": 103.8615,
+          "mapQuery": "Cafe Grand World Phu Quoc"
+        },
+        {
+          "name": "地中海日落小鎮海景咖啡館 (Sunset Town Cafés)",
+          "category": "海景咖啡／看夕陽休息",
+          "priceTier": "low",
+          "hours": "09:00–22:00",
+          "notes": "下午逛完香島纜車回到小鎮，適合找家面海咖啡館坐著等 17:40 夕陽。",
+          "tags": [
+            "人氣推薦",
+            "適合休息"
+          ],
+          "lat": 10.0264,
+          "lng": 104.0042,
+          "mapQuery": "Sunset Town Cafe Phu Quoc"
+        },
+        {
+          "name": "珍珠奇幻樂園海龜水族館冷氣區",
+          "category": "室內冷氣／水族館",
+          "priceTier": "mid",
+          "hours": "10:00–19:00",
+          "notes": "下午最熱時段進海龜水族館吹冷氣、坐著看美人魚秀兼休息。",
+          "tags": [
+            "人氣推薦",
+            "有冷氣",
+            "適合休息"
+          ],
+          "lat": 10.3364,
+          "lng": 103.864,
+          "mapQuery": "The Sea Shell VinWonders Phu Quoc"
+        },
+        {
+          "name": "陽東市區越式按摩 / SPA 館",
+          "category": "按摩放鬆",
+          "priceTier": "mid",
+          "hours": "10:00–22:30",
+          "notes": "逛完陽東夜市或吃海鮮前後，可找評分高的足部/全身按摩坐下來放鬆。",
+          "tags": [
+            "適合休息",
+            "有冷氣",
+            "深夜營業"
+          ],
+          "lat": 10.213,
+          "lng": 103.9605,
+          "mapQuery": "Spa Massage Duong Dong Phu Quoc"
+        }
       ]
     },
     {
@@ -509,7 +685,10 @@
       "subtitle": "春節自由行・MRT 藍線移動・15 家精選美食圖鑑",
       "destination": "曼谷 (Bangkok, Thailand)",
       "dates": "2027/02/08 (一) – 2027/02/13 (六)",
-      "center": [13.7367, 100.5331],
+      "center": [
+        13.7367,
+        100.5331
+      ],
       "zoom": 13,
       "flights": [
         {
@@ -552,7 +731,7 @@
               "type": "transport",
               "transit": "約 40–50 分鐘",
               "notes": "機場快線 ARL 至 Makkasan 站，走連通道轉 MRT 碧武里站 (Phetchaburi) 搭 4 站至倫披尼站。",
-              "lat": 13.6900,
+              "lat": 13.69,
               "lng": 100.7501,
               "mapQuery": "Suvarnabhumi Airport"
             },
@@ -574,7 +753,11 @@
               "notes": "曼谷市中心綠肺，傍晚散步很舒服。",
               "lat": 13.7314,
               "lng": 100.5414,
-              "mapQuery": "Lumphini Park Bangkok"
+              "mapQuery": "Lumphini Park Bangkok",
+              "priceTier": "free",
+              "tags": [
+                "人氣推薦"
+              ]
             },
             {
               "time": "18:30",
@@ -601,7 +784,11 @@
               "notes": "注意服裝規定（勿穿無袖、短褲/短裙）。",
               "lat": 13.7465,
               "lng": 100.4933,
-              "mapQuery": "Wat Pho Bangkok"
+              "mapQuery": "Wat Pho Bangkok",
+              "priceTier": "free",
+              "tags": [
+                "人氣推薦"
+              ]
             },
             {
               "time": "11:15",
@@ -609,9 +796,13 @@
               "type": "spot",
               "transit": "步行約 10 分",
               "notes": "曼谷經典地標，建議上午參觀較涼爽。",
-              "lat": 13.7500,
+              "lat": 13.75,
               "lng": 100.4913,
-              "mapQuery": "The Grand Palace Bangkok"
+              "mapQuery": "The Grand Palace Bangkok",
+              "priceTier": "mid",
+              "tags": [
+                "人氣推薦"
+              ]
             },
             {
               "time": "13:30",
@@ -648,7 +839,11 @@
               "notes": "G 樓有 After You 蜜糖吐司雪花冰、Bankara 拉麵。",
               "lat": 13.7466,
               "lng": 100.5347,
-              "mapQuery": "Siam Paragon Bangkok"
+              "mapQuery": "Siam Paragon Bangkok",
+              "priceTier": "mid",
+              "tags": [
+                "人氣推薦"
+              ]
             },
             {
               "time": "12:00",
@@ -668,7 +863,12 @@
               "notes": "請提前預約（如 Let's Relax / Health Land 等）。",
               "lat": 13.7458,
               "lng": 100.5372,
-              "mapQuery": "Siam Square Bangkok"
+              "mapQuery": "Siam Square Bangkok",
+              "priceTier": "mid",
+              "tags": [
+                "人氣推薦",
+                "有冷氣"
+              ]
             },
             {
               "time": "18:00",
@@ -742,7 +942,12 @@
               "notes": "號稱「泰奶界的愛馬仕」，金箔泰奶與冰沙必喝。",
               "lat": 13.7448,
               "lng": 100.5405,
-              "mapQuery": "Gaysorn Village Bangkok"
+              "mapQuery": "Gaysorn Village Bangkok",
+              "priceTier": "mid",
+              "tags": [
+                "人氣推薦",
+                "有冷氣"
+              ]
             },
             {
               "time": "18:45",
@@ -769,7 +974,11 @@
               "notes": "採買泰國伴手禮，需留意 10:30 前回飯店退房。",
               "lat": 13.7473,
               "lng": 100.5404,
-              "mapQuery": "Big C Supercenter Ratchadamri"
+              "mapQuery": "Big C Supercenter Ratchadamri",
+              "priceTier": "mid",
+              "tags": [
+                "人氣推薦"
+              ]
             },
             {
               "time": "10:30",
@@ -777,7 +986,7 @@
               "type": "transport",
               "transit": "MRT 至碧武里轉 ARL 約 40 分",
               "notes": "建議 11:30 抵達機場報到與退稅；18:40 抵達桃園。",
-              "lat": 13.6900,
+              "lat": 13.69,
               "lng": 100.7501,
               "mapQuery": "Suvarnabhumi Airport"
             }
@@ -822,7 +1031,13 @@
           "notes": "建議提前訂位，價位中高。",
           "lat": 13.7336,
           "lng": 100.5471,
-          "mapQuery": "Saneh Jaan Bangkok"
+          "mapQuery": "Saneh Jaan Bangkok",
+          "priceTier": "mid",
+          "tags": [
+            "人氣推薦",
+            "有冷氣",
+            "米其林"
+          ]
         },
         {
           "name": "吃菜吃魚泰式家常菜",
@@ -835,7 +1050,12 @@
           "notes": "環境舒適，適合多人分享。",
           "lat": 13.7466,
           "lng": 100.5393,
-          "mapQuery": "Kub Kao Kub Pla CentralWorld"
+          "mapQuery": "Kub Kao Kub Pla CentralWorld",
+          "priceTier": "mid",
+          "tags": [
+            "人氣推薦",
+            "有冷氣"
+          ]
         },
         {
           "name": "頌丹努亞青木瓜沙拉",
@@ -848,7 +1068,12 @@
           "notes": "翻桌率快，Day 1 或 Day 3 都方便吃。",
           "lat": 13.7466,
           "lng": 100.5393,
-          "mapQuery": "Som Tam Nua CentralWorld"
+          "mapQuery": "Som Tam Nua CentralWorld",
+          "priceTier": "mid",
+          "tags": [
+            "人氣推薦",
+            "有冷氣"
+          ]
         },
         {
           "name": "娜拉精緻泰式料理",
@@ -861,7 +1086,11 @@
           "notes": "不想排夜市或媽媽麵時的優質備選。",
           "lat": 13.7466,
           "lng": 100.5347,
-          "mapQuery": "Nara Thai Cuisine Siam Paragon"
+          "mapQuery": "Nara Thai Cuisine Siam Paragon",
+          "priceTier": "low",
+          "tags": [
+            "人氣推薦"
+          ]
         },
         {
           "name": "考山清邁咖哩金麵",
@@ -874,7 +1103,12 @@
           "notes": "日系木質文青風，超高評價。",
           "lat": 13.7263,
           "lng": 100.5355,
-          "mapQuery": "Khao-So-i Soi Convent Silom"
+          "mapQuery": "Khao-So-i Soi Convent Silom",
+          "priceTier": "mid",
+          "tags": [
+            "人氣推薦",
+            "有冷氣"
+          ]
         },
         {
           "name": "鬼門泰式炒河粉",
@@ -887,7 +1121,12 @@
           "notes": "超人氣名店常排隊。",
           "lat": 13.7267,
           "lng": 100.5105,
-          "mapQuery": "Thipsamai ICONSIAM"
+          "mapQuery": "Thipsamai ICONSIAM",
+          "priceTier": "mid",
+          "tags": [
+            "人氣推薦",
+            "有冷氣"
+          ]
         },
         {
           "name": "番から東京豚骨拉麵",
@@ -900,7 +1139,12 @@
           "notes": "想換非泰式口味時的備選。",
           "lat": 13.7466,
           "lng": 100.5347,
-          "mapQuery": "Bankara Ramen Siam Paragon"
+          "mapQuery": "Bankara Ramen Siam Paragon",
+          "priceTier": "mid",
+          "tags": [
+            "人氣推薦",
+            "有冷氣"
+          ]
         },
         {
           "name": "After You 蜜糖吐司雪花冰",
@@ -913,7 +1157,11 @@
           "notes": "逛街下午茶首選。",
           "lat": 13.7466,
           "lng": 100.5347,
-          "mapQuery": "After You Dessert Cafe Siam Paragon"
+          "mapQuery": "After You Dessert Cafe Siam Paragon",
+          "priceTier": "mid",
+          "tags": [
+            "有冷氣"
+          ]
         },
         {
           "name": "卡倫皇家金箔泰奶",
@@ -926,7 +1174,11 @@
           "notes": "可自選甜度，也有瓶裝冷萃茶。",
           "lat": 13.7448,
           "lng": 100.5405,
-          "mapQuery": "Karun Thai Tea Gaysorn"
+          "mapQuery": "Karun Thai Tea Gaysorn",
+          "priceTier": "low",
+          "tags": [
+            "有冷氣"
+          ]
         },
         {
           "name": "龐茶皇家泰奶刨冰",
@@ -939,7 +1191,13 @@
           "notes": "份量大適合多人分食。",
           "lat": 13.7267,
           "lng": 100.5105,
-          "mapQuery": "Pang Cha ICONSIAM"
+          "mapQuery": "Pang Cha ICONSIAM",
+          "priceTier": "mid",
+          "tags": [
+            "人氣推薦",
+            "有冷氣",
+            "米其林"
+          ]
         },
         {
           "name": "GAGA 創意黑糖手搖飲",
@@ -952,7 +1210,11 @@
           "notes": "逛街解渴必買。",
           "lat": 13.7466,
           "lng": 100.5393,
-          "mapQuery": "GAGA Attitude In A Cup CentralWorld"
+          "mapQuery": "GAGA Attitude In A Cup CentralWorld",
+          "priceTier": "low",
+          "tags": [
+            "有冷氣"
+          ]
         },
         {
           "name": "朱拉潔歐媽媽麵海鮮鍋",
@@ -965,7 +1227,14 @@
           "notes": "強烈建議先下載 QueQ App 線上抽號碼牌！",
           "lat": 13.7429,
           "lng": 100.5226,
-          "mapQuery": "Jeh O Chula Bangkok"
+          "mapQuery": "Jeh O Chula Bangkok",
+          "priceTier": "mid",
+          "tags": [
+            "人氣推薦",
+            "有冷氣",
+            "深夜營業",
+            "米其林"
+          ]
         },
         {
           "name": "波羅蒜酥炸雞",
@@ -978,7 +1247,13 @@
           "notes": "需搭 Grab 前往。",
           "lat": 13.7305,
           "lng": 100.5495,
-          "mapQuery": "Polo Fried Chicken Bangkok"
+          "mapQuery": "Polo Fried Chicken Bangkok",
+          "priceTier": "mid",
+          "tags": [
+            "人氣推薦",
+            "有冷氣",
+            "米其林"
+          ]
         },
         {
           "name": "喬德夜市拉差達新址",
@@ -991,7 +1266,12 @@
           "notes": "Rama 9 舊址已遷至此新址。",
           "lat": 13.7656,
           "lng": 100.5701,
-          "mapQuery": "JODD FAIRS Ratchada"
+          "mapQuery": "JODD FAIRS Ratchada",
+          "priceTier": "low",
+          "tags": [
+            "人氣推薦",
+            "深夜營業"
+          ]
         },
         {
           "name": "紅大哥水門粉紅海南雞飯",
@@ -1002,9 +1282,13 @@
           "location": "Phetchaburi Rd 水門本店",
           "signature": "白斬海南雞飯、冬瓜排骨湯",
           "notes": "不建議專程前往：近期部分評價反映本店環境衛生問題。",
-          "lat": 13.7510,
+          "lat": 13.751,
           "lng": 100.5401,
-          "mapQuery": "Go-Ang Pratunam Chicken Rice"
+          "mapQuery": "Go-Ang Pratunam Chicken Rice",
+          "priceTier": "low",
+          "tags": [
+            "有冷氣"
+          ]
         }
       ],
       "aiNotes": [
@@ -1014,6 +1298,112 @@
           "date": "2026-11-12",
           "source": "曼谷六天五夜行程建議表.docx",
           "content": "1. 農曆新年（2/6–2/8）非泰國全國假日，但華人社區常慶祝，Day 1 部分店家可能休息，出發前再確認。\n2. 2/21–22 萬佛節 (Makha Bucha) 禁酒日不在本趟行程內。\n3. ICONSIAM、Harmonique、Gaysorn、Polo 炸雞不在捷運站旁，需搭河船或 Grab。\n4. Jeh O Chula 務必使用 QueQ App 抽號碼牌；Saneh Jaan 與 Nara 建議提前訂位。"
+        }
+      ],
+      "restSpots": [
+        {
+          "name": "倫披尼公園湖畔樹蔭長椅 (Lumphini Park)",
+          "category": "免費公園／散步休息",
+          "priceTier": "free",
+          "hours": "04:30–21:00",
+          "notes": "Aetas 飯店正對面，大樹成蔭、有湖景長椅，早晨與傍晚坐著吹風極舒適。",
+          "tags": [
+            "人氣推薦",
+            "適合休息"
+          ],
+          "lat": 13.7314,
+          "lng": 100.5414,
+          "mapQuery": "Lumphini Park Bangkok"
+        },
+        {
+          "name": "曼谷一號商場 (One Bangkok) 室內空調休憩區",
+          "category": "大型商場／冷氣座位",
+          "priceTier": "free",
+          "hours": "10:00–22:00",
+          "notes": "最新旗艦商場，冷氣強、公共座椅與咖啡廳極多，離飯店步行 8 分鐘。",
+          "tags": [
+            "人氣推薦",
+            "有冷氣",
+            "適合休息"
+          ],
+          "lat": 13.7277,
+          "lng": 100.5476,
+          "mapQuery": "One Bangkok"
+        },
+        {
+          "name": "暹羅百麗宮 (Siam Paragon) G 樓咖啡與美食休憩區",
+          "category": "百貨冷氣／甜點咖啡",
+          "priceTier": "low",
+          "hours": "10:00–22:00",
+          "notes": "逛街走累時進 G 樓吹冷氣吃 After You 或買杯飲料坐著休息。",
+          "tags": [
+            "人氣推薦",
+            "有冷氣",
+            "適合休息"
+          ],
+          "lat": 13.7466,
+          "lng": 100.5347,
+          "mapQuery": "Siam Paragon Bangkok"
+        },
+        {
+          "name": "暹羅商圈 Let's Relax 泰式按摩",
+          "category": "按摩放鬆／冷氣茶點",
+          "priceTier": "mid",
+          "hours": "10:00–24:00",
+          "notes": "Day 3 逛街後最佳休息站，按摩完還有免費芒果糯米飯；建議提前預約。",
+          "tags": [
+            "人氣推薦",
+            "有冷氣",
+            "適合休息",
+            "深夜營業"
+          ],
+          "lat": 13.7458,
+          "lng": 100.5372,
+          "mapQuery": "Let's Relax Spa Siam Square"
+        },
+        {
+          "name": "暹羅天地 (ICONSIAM) G 樓河岸與室內休憩區",
+          "category": "河岸商場／室內冷氣",
+          "priceTier": "free",
+          "hours": "10:00–22:00",
+          "notes": "參觀完大皇宮、臥佛寺搭船過來吹冷氣，河畔區與星巴克景觀極佳。",
+          "tags": [
+            "人氣推薦",
+            "有冷氣",
+            "適合休息"
+          ],
+          "lat": 13.7267,
+          "lng": 100.5105,
+          "mapQuery": "ICONSIAM Bangkok"
+        },
+        {
+          "name": "火箭早午餐咖啡 (Rocket Coffeebar Sathon 12)",
+          "category": "文青咖啡廳",
+          "priceTier": "mid",
+          "hours": "07:00–17:00",
+          "notes": "是隆巷弄質感咖啡館，早午餐與精品咖啡水準高，適合坐著聊天放空。",
+          "tags": [
+            "人氣推薦",
+            "有冷氣",
+            "適合休息"
+          ],
+          "lat": 13.7235,
+          "lng": 100.5262,
+          "mapQuery": "Rocket Coffeebar Sathon Soi 12"
+        },
+        {
+          "name": "蓋頌貴婦百貨 (Gaysorn Village) 休憩座與 Karun 泰奶",
+          "category": "精品百貨／安靜冷氣",
+          "priceTier": "low",
+          "hours": "10:00–20:00",
+          "notes": "比 CentralWorld 人少安靜，冷氣舒適，可買 Karun 泰奶坐著休息。",
+          "tags": [
+            "有冷氣",
+            "適合休息"
+          ],
+          "lat": 13.7448,
+          "lng": 100.5405,
+          "mapQuery": "Gaysorn Village Bangkok"
         }
       ]
     }

@@ -707,6 +707,97 @@ a:hover {
   display: block;
 }
 
+/* Nearby Resources Explorer */
+.nearby-filter-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.nearby-anchor-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.nearby-anchor-bar select {
+  flex: 1;
+  min-width: 220px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  background: var(--bg-canvas);
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 9px;
+}
+
+.filter-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  min-width: 78px;
+}
+
+.multi-chip {
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+  color: var(--ink-secondary);
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 12.5px;
+  transition: all 0.15s;
+}
+
+.multi-chip:hover {
+  border-color: var(--accent-teal);
+  color: var(--accent-teal);
+}
+
+.multi-chip.active {
+  background: var(--accent-teal);
+  border-color: var(--accent-teal);
+  color: #fff;
+  font-weight: 600;
+}
+
+.distance-badge {
+  background: #E8EEF5;
+  color: var(--accent-navy);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.price-badge {
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.type-rest {
+  background: #E7F3EC;
+  color: #1D6B42;
+}
+
 @media (max-width: 1080px) {
   .app-layout {
     grid-template-columns: 1fr;

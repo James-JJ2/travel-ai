@@ -10,6 +10,17 @@ let searchQuery = "";
 let leafletMap = null;
 let addModalMode = "note"; // "note" | "candidate"
 let chatHistory = [];
+let nearbyState = {
+  anchorIndex: "0",
+  gpsLat: null,
+  gpsLng: null,
+  useGps: false,
+  categories: ["food", "spot", "rest"], // 預設多選：餐廳、景點、坐下來休息
+  maxKm: "all", // "all" | 1 | 3 | 5 | 10
+  prices: [], // 空陣列=不限；可複選 "free", "low", "mid", "high"
+  tags: [], // 可複選 "人氣推薦", "適合休息", "有冷氣", "深夜營業", "米其林"
+  sortBy: "distance" // "distance" | "rating" | "price"
+};
 
 // ---- Init ----
 document.addEventListener("DOMContentLoaded", () => {
@@ -211,6 +222,7 @@ function renderTripHero() {
 function renderTabContent() {
   const container = document.getElementById("tabContent");
   if (currentTab === "itinerary") renderItinerary(container);
+  else if (currentTab === "nearby") renderNearbyTab(container);
   else if (currentTab === "restaurants") renderRestaurants(container);
   else if (currentTab === "map") renderMapTab(container);
   else if (currentTab === "notes") renderNotesTab(container);
@@ -767,7 +779,338 @@ function typeLabel(t) {
   if (t === "food") return "美食";
   if (t === "hotel") return "住宿";
   if (t === "transport") return "交通";
+  if (t === "rest") return "休息";
   return "景點";
+}
+
+// ---- Nearby Resources Explorer (複合式複選過濾) ----
+function collectAllPlaces(trip) {
+  const list = [];
+  const seen = new Set();
+  const pushUnique = (obj) => {
+    if (!obj.lat || !obj.lng) return;
+    const key = `${obj.kind}:${obj.name}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    list.push(obj);
+  };
+
+  (trip.hotels || []).forEach((h) =>
+    pushUnique({
+      kind: "hotel",
+      name: h.name,
+      sub: h.nights || "住宿飯店",
+      notes: h.notes || h.address || "",
+      priceTier: "high",
+      tags: ["有冷氣", "適合休息"],
+      ratingScore: 4.5,
+      lat: h.lat,
+      lng: h.lng,
+      mapQuery: h.mapQuery || h.name
+    })
+  );
+
+  (trip.restaurants || []).forEach((r) =>
+    pushUnique({
+      kind: "food",
+      name: r.name,
+      sub: `${r.rating || "精選美食"} · ${r.hours || ""}`,
+      notes: `${r.signature ? "必點：" + r.signature + "。" : ""}${r.notes || ""}`,
+      priceTier: r.priceTier || "mid",
+      tags: r.tags || ["人氣推薦"],
+      ratingScore: parseRating(r.rating),
+      lat: r.lat,
+      lng: r.lng,
+      mapQuery: r.mapQuery || r.englishName || r.name
+    })
+  );
+
+  (trip.restSpots || []).forEach((rs) =>
+    pushUnique({
+      kind: "rest",
+      name: rs.name,
+      sub: `${rs.category || "休息地點"} · ${rs.hours || ""}`,
+      notes: rs.notes || "",
+      priceTier: rs.priceTier || "free",
+      tags: rs.tags || ["適合休息"],
+      ratingScore: 4.6,
+      lat: rs.lat,
+      lng: rs.lng,
+      mapQuery: rs.mapQuery || rs.name
+    })
+  );
+
+  (trip.days || []).forEach((d) => {
+    (d.items || []).forEach((it) => {
+      if (it.type === "spot") {
+        pushUnique({
+          kind: "spot",
+          name: it.name,
+          sub: `Day ${d.day} 景點 · ${it.time || ""}`,
+          notes: it.notes || "",
+          priceTier: it.priceTier || "mid",
+          tags: it.tags || ["人氣推薦"],
+          ratingScore: 4.5,
+          lat: it.lat,
+          lng: it.lng,
+          mapQuery: it.mapQuery || it.name
+        });
+      }
+    });
+  });
+
+  return list;
+}
+
+function renderNearbyTab(container) {
+  const trip = getCurrentTrip();
+  const allPlaces = collectAllPlaces(trip);
+
+  // 決定中心座標
+  let anchorLat = trip.center?.[0] || 13.7367;
+  let anchorLng = trip.center?.[1] || 100.5331;
+  let anchorName = "行程預設中心";
+
+  if (nearbyState.useGps && nearbyState.gpsLat != null) {
+    anchorLat = nearbyState.gpsLat;
+    anchorLng = nearbyState.gpsLng;
+    anchorName = "我的目前 GPS 位置";
+  } else if (allPlaces.length > 0) {
+    const idx = Math.min(Number(nearbyState.anchorIndex) || 0, allPlaces.length - 1);
+    anchorLat = allPlaces[idx].lat;
+    anchorLng = allPlaces[idx].lng;
+    anchorName = allPlaces[idx].name;
+  }
+
+  // 計算距離與複合篩選
+  const priceOrder = { free: 0, low: 1, mid: 2, high: 3 };
+  const results = allPlaces
+    .map((p) => ({
+      ...p,
+      distKm: haversineKm(anchorLat, anchorLng, p.lat, p.lng)
+    }))
+    .filter((p) => {
+      if (nearbyState.categories.length > 0 && !nearbyState.categories.includes(p.kind)) return false;
+      if (nearbyState.maxKm !== "all" && p.distKm > Number(nearbyState.maxKm)) return false;
+      if (nearbyState.prices.length > 0 && !nearbyState.prices.includes(p.priceTier)) return false;
+      if (nearbyState.tags.length > 0 && !nearbyState.tags.every((t) => (p.tags || []).includes(t))) return false;
+      if (!matchesSearch(p.name, p.sub, p.notes, ...(p.tags || []))) return false;
+      return true;
+    })
+    .sort((a, b) => {
+      if (nearbyState.sortBy === "rating") return b.ratingScore - a.ratingScore || a.distKm - b.distKm;
+      if (nearbyState.sortBy === "price") return (priceOrder[a.priceTier] ?? 2) - (priceOrder[b.priceTier] ?? 2) || a.distKm - b.distKm;
+      return a.distKm - b.distKm;
+    });
+
+  const anchorOptions = allPlaces
+    .map((p, i) => `<option value="${i}" ${!nearbyState.useGps && String(i) === String(nearbyState.anchorIndex) ? "selected" : ""}>📌 以「${esc(p.name)}」為中心</option>`)
+    .join("");
+
+  const catOptions = [
+    ["food", "🍜 餐廳美食"],
+    ["spot", "🏛️ 旅遊景點"],
+    ["rest", "☕ 坐下來休息"],
+    ["hotel", "🏨 住宿飯店"]
+  ];
+  const distOptions = [
+    ["all", "不限距離"],
+    ["1", "1 km 內（步行）"],
+    ["3", "3 km 內"],
+    ["5", "5 km 內"],
+    ["10", "10 km 內"]
+  ];
+  const priceOptions = [
+    ["free", "🆓 免費"],
+    ["low", "$ 平價"],
+    ["mid", "$$ 中價"],
+    ["high", "$$$ 高價"]
+  ];
+  const tagOptions = ["人氣推薦", "適合休息", "有冷氣", "深夜營業", "米其林"];
+
+  const liveMapCafeUrl = `https://www.google.com/maps/search/cafe+rest/@${anchorLat},${anchorLng},15z`;
+  const liveMapFoodUrl = `https://www.google.com/maps/search/restaurant/@${anchorLat},${anchorLng},15z`;
+
+  container.innerHTML = `
+    <div class="nearby-filter-panel">
+      <div class="nearby-anchor-bar">
+        <button class="btn btn-sm ${nearbyState.useGps ? "btn-primary" : ""}" onclick="useCurrentGPS()">📍 使用目前 GPS 定位</button>
+        <select onchange="setNearbyAnchor(this.value)">${anchorOptions}</select>
+        <a class="btn btn-sm" href="${liveMapCafeUrl}" target="_blank" rel="noopener">☕ 地圖找附近咖啡廳</a>
+        <a class="btn btn-sm" href="${liveMapFoodUrl}" target="_blank" rel="noopener">🍽️ 地圖找附近餐廳</a>
+      </div>
+
+      <div class="filter-row">
+        <span class="filter-label">種類（複選）</span>
+        ${catOptions
+          .map(
+            ([val, label]) =>
+              `<button class="multi-chip ${nearbyState.categories.includes(val) ? "active" : ""}" onclick="toggleNearbyMulti('categories', '${val}')">${label}</button>`
+          )
+          .join("")}
+      </div>
+
+      <div class="filter-row">
+        <span class="filter-label">距離範圍</span>
+        ${distOptions
+          .map(
+            ([val, label]) =>
+              `<button class="multi-chip ${String(nearbyState.maxKm) === val ? "active" : ""}" onclick="setNearbyDistance('${val}')">${label}</button>`
+          )
+          .join("")}
+      </div>
+
+      <div class="filter-row">
+        <span class="filter-label">價格（複選）</span>
+        ${priceOptions
+          .map(
+            ([val, label]) =>
+              `<button class="multi-chip ${nearbyState.prices.includes(val) ? "active" : ""}" onclick="toggleNearbyMulti('prices', '${val}')">${label}</button>`
+          )
+          .join("")}
+      </div>
+
+      <div class="filter-row">
+        <span class="filter-label">特色（複選）</span>
+        ${tagOptions
+          .map(
+            (t) =>
+              `<button class="multi-chip ${nearbyState.tags.includes(t) ? "active" : ""}" onclick="toggleNearbyMulti('tags', '${t}')">${t}</button>`
+          )
+          .join("")}
+      </div>
+
+      <div class="filter-row" style="margin-bottom:0; justify-content:space-between; padding-top:6px; border-top:1px dashed var(--border-hairline);">
+        <div style="font-size:13px; color:var(--ink-secondary);">
+          基準點：<strong>${esc(anchorName)}</strong> ・ 共篩選出 <strong>${results.length}</strong> 筆資源
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <span style="font-size:12.5px; color:var(--ink-muted);">排序：</span>
+          <select onchange="setNearbySort(this.value)" style="border:1px solid var(--border-hairline); border-radius:6px; padding:3px 8px; font-size:12.5px;">
+            <option value="distance" ${nearbyState.sortBy === "distance" ? "selected" : ""}>距離最近優先</option>
+            <option value="rating" ${nearbyState.sortBy === "rating" ? "selected" : ""}>人氣評分優先</option>
+            <option value="price" ${nearbyState.sortBy === "price" ? "selected" : ""}>價格由低到高</option>
+          </select>
+          <button class="btn btn-sm" onclick="resetNearbyFilters()">清除條件</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+      ${
+        results.length
+          ? results
+              .map(
+                (p) => `
+          <div class="info-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                <div style="display:flex; gap:5px; align-items:center;">
+                  <span class="type-tag type-${esc(p.kind)}">${typeLabel(p.kind)}</span>
+                  <span class="price-badge">${priceLabel(p.priceTier)}</span>
+                </div>
+                <span class="distance-badge">距 ${formatDist(p.distKm)}</span>
+              </div>
+              <h3 style="margin-top:8px;">${esc(p.name)}</h3>
+              <div class="en-name">${esc(p.sub)}</div>
+              <div class="info-meta" style="margin-top:6px;">${esc(p.notes)}</div>
+              <div style="margin-top:6px; display:flex; gap:4px; flex-wrap:wrap;">
+                ${(p.tags || []).map((t) => `<span style="font-size:11px; background:var(--bg-subtle); padding:1px 6px; border-radius:4px; color:var(--ink-secondary);">#${esc(t)}</span>`).join("")}
+              </div>
+            </div>
+            <div class="item-actions">
+              <a class="btn btn-sm btn-primary" href="${mapsUrl(p.mapQuery)}" target="_blank" rel="noopener">📍 導航前往</a>
+              <button class="btn btn-sm" onclick="askAIAbout('${escAttr(trip.destination + " " + p.name)} 目前營業狀態、評價與推薦重點？')">✨ 問 AI</button>
+              <a class="btn btn-sm" href="${chatgptUrl(trip.destination + "「" + p.name + "」評價與攻略")}" target="_blank" rel="noopener">💬 ChatGPT</a>
+            </div>
+          </div>`
+              )
+              .join("")
+          : '<div class="day-card" style="grid-column:1/-1;">沒有符合目前複合篩選條件的地點，請嘗試放寬距離或取消部分勾選條件。</div>'
+      }
+    </div>
+  `;
+}
+
+function toggleNearbyMulti(field, val) {
+  const arr = nearbyState[field];
+  const idx = arr.indexOf(val);
+  if (idx >= 0) arr.splice(idx, 1);
+  else arr.push(val);
+  renderTabContent();
+}
+
+function setNearbyDistance(val) {
+  nearbyState.maxKm = val;
+  renderTabContent();
+}
+
+function setNearbySort(val) {
+  nearbyState.sortBy = val;
+  renderTabContent();
+}
+
+function setNearbyAnchor(val) {
+  nearbyState.useGps = false;
+  nearbyState.anchorIndex = val;
+  renderTabContent();
+}
+
+function resetNearbyFilters() {
+  nearbyState.categories = ["food", "spot", "rest"];
+  nearbyState.maxKm = "all";
+  nearbyState.prices = [];
+  nearbyState.tags = [];
+  nearbyState.sortBy = "distance";
+  renderTabContent();
+}
+
+function useCurrentGPS() {
+  if (!navigator.geolocation) {
+    return showToast("此瀏覽器不支援 GPS 定位，請改選行程地點作為中心。");
+  }
+  showToast("正在取得目前 GPS 位置...");
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      nearbyState.gpsLat = pos.coords.latitude;
+      nearbyState.gpsLng = pos.coords.longitude;
+      nearbyState.useGps = true;
+      renderTabContent();
+      showToast("已切換為目前 GPS 定位！");
+    },
+    (err) => {
+      showToast("無法取得 GPS 定位（請確認瀏覽器定位權限），將維持使用選定地點。");
+      console.warn(err);
+    },
+    { enableHighAccuracy: true, timeout: 8000 }
+  );
+}
+
+function haversineKm(lat1, lon1, lat2, lon2) {
+  const R = 6371;
+  const dLat = ((lat2 - lat1) * Math.PI) / 180;
+  const dLon = ((lon2 - lon1) * Math.PI) / 180;
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos((lat1 * Math.PI) / 180) * Math.cos((lat2 * Math.PI) / 180) * Math.sin(dLon / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function formatDist(km) {
+  if (km < 1) return `${Math.round(km * 1000)} m`;
+  return `${km.toFixed(1)} km`;
+}
+
+function priceLabel(tier) {
+  if (tier === "free") return "🆓 免費";
+  if (tier === "low") return "$ 平價";
+  if (tier === "high") return "$$$ 高價";
+  return "$$ 中價";
+}
+
+function parseRating(str) {
+  const m = String(str || "").match(/(\d\.\d)/);
+  return m ? parseFloat(m[1]) : 4.4;
 }
 
 function matchesSearch(...fields) {
