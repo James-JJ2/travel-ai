@@ -920,6 +920,50 @@ a:hover {
 .info-card--hotel { background: #F8FAFE; border-top: 3px solid #24599A; }
 .note-card { background: #F9F7FD; border-left: 4px solid #5B3EA6; }
 
+.ask-preset-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ask-preset-chip {
+  border: 1px solid #C2E4E2;
+  background: #ECF7F6;
+  color: #0B5555;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.ask-preset-chip:hover {
+  background: #0F6E6E;
+  color: #fff;
+  border-color: #0F6E6E;
+}
+
+.ask-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mic-listening {
+  background: #D93025 !important;
+  border-color: #D93025 !important;
+  color: #fff !important;
+  animation: pulseMic 1.1s infinite;
+}
+
+@keyframes pulseMic {
+  0% { opacity: 1; }
+  50% { opacity: 0.72; }
+  100% { opacity: 1; }
+}
+
 .home-tile:hover {
   border-color: var(--accent-teal);
   transform: translateY(-2px);

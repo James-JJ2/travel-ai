@@ -73,7 +73,8 @@
       </div>
 
       <div class="ai-input-area">
-        <textarea id="aiInput" placeholder="輸入想問 AI 的問題（會自動帶入目前行程資料）..."></textarea>
+        <button id="btnSidebarMic" class="btn" title="語音輸入問題（繁體中文）">🎤</button>
+        <textarea id="aiInput" placeholder="輸入或點擊 🎤 語音提問（會自動帶入目前行程資料）..."></textarea>
         <button id="btnSendAI" class="btn btn-primary">送出</button>
       </div>
     </aside>
@@ -178,6 +179,29 @@
       <div style="display:flex; justify-content:flex-end; gap:8px;">
         <button class="btn" onclick="closeModal('importModal')">取消</button>
         <button id="btnConfirmImport" class="btn btn-primary">確認匯入目前行程</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ask AI Modal (預擬問題 + 文字編輯 + 麥克風語音輸入 + 送出) -->
+  <div id="askModal" class="modal-backdrop">
+    <div class="modal" style="max-width:580px;">
+      <h3 id="askModalTitle">✨ 向 AI 提問</h3>
+      <div style="font-size:12.5px; color:var(--ink-secondary); margin-bottom:8px;">
+        點選下方「預設問題」快速帶入，或直接輸入／點擊「🎤 語音說話」補充您的問題：
+      </div>
+      <div id="askPresetChips" class="ask-preset-chips"></div>
+      <div class="form-group" style="margin-top:10px;">
+        <textarea id="askModalInput" rows="4" placeholder="請輸入您想問的問題，或點下方麥克風直接用說的..."></textarea>
+      </div>
+      <div class="ask-modal-footer">
+        <button id="btnAskMic" class="btn btn-amber" type="button">🎤 語音說話輸入</button>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-left:auto;">
+          <button class="btn" type="button" onclick="closeModal('askModal')">取消</button>
+          <button id="btnAskSendBuiltin" class="btn btn-primary" type="button">✨ 問內建 AI</button>
+          <button id="btnAskSendGemini" class="btn" type="button" style="background:#EDF3FC; border-color:#C3D7F2; color:#1D4B86;">♊ 送出到 Gemini</button>
+          <button id="btnAskSendChatGPT" class="btn" type="button" style="background:#ECF7F0; border-color:#BEE3CD; color:#195E3A;">💬 送出到 ChatGPT</button>
+        </div>
       </div>
     </div>
   </div>

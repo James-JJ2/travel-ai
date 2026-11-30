@@ -206,6 +206,33 @@ function bindEvents() {
       sendAIMessage();
     }
   });
+
+  document.getElementById("btnSidebarMic").addEventListener("click", () => {
+    toggleVoiceInput("aiInput", "btnSidebarMic", "🎤");
+  });
+  document.getElementById("btnAskMic").addEventListener("click", () => {
+    toggleVoiceInput("askModalInput", "btnAskMic", "🎤 語音說話輸入");
+  });
+  document.getElementById("btnAskSendBuiltin").addEventListener("click", () => {
+    const q = document.getElementById("askModalInput").value.trim();
+    if (!q) return showToast("請先輸入或說出您的問題");
+    closeModal("askModal");
+    document.getElementById("aiInput").value = q;
+    sendAIMessage();
+  });
+  document.getElementById("btnAskSendGemini").addEventListener("click", () => {
+    const q = document.getElementById("askModalInput").value.trim();
+    if (!q) return showToast("請先輸入或說出您的問題");
+    closeModal("askModal");
+    const trip = getCurrentTrip();
+    openGeminiWithPrompt(`關於「${trip.title}」：\n${q}`);
+  });
+  document.getElementById("btnAskSendChatGPT").addEventListener("click", () => {
+    const q = document.getElementById("askModalInput").value.trim();
+    if (!q) return showToast("請先輸入或說出您的問題");
+    closeModal("askModal");
+    window.open(chatgptUrl(q), "_blank");
+  });
 }
 
 // ---- Render ----
@@ -766,14 +793,98 @@ async function sendAIMessage() {
 }
 
 function askAIAbout(promptText) {
-  const input = document.getElementById("aiInput");
-  input.value = promptText;
-  input.focus();
-  if (settings.apiKey) {
-    sendAIMessage();
-  } else {
-    showToast("已填入問題！按「送出」即可開啟 Gemini，或在設定填入 API Key。");
+  openAskModal(promptText);
+}
+
+function openGeminiSingle(promptText) {
+  openAskModal(promptText);
+}
+
+function openAskModal(initialPrompt) {
+  const trip = getCurrentTrip();
+  const presets = [
+    `${initialPrompt}`,
+    `${trip.destination} 這個點最新營業時間、票價與公休日？`,
+    `這附近有什麼順路必吃餐廳、咖啡廳或適合坐下來休息的地方？`,
+    `從飯店出發怎麼搭車／叫 Grab 最順？大約多久？`,
+    `有哪些容易踩雷的注意事項或必帶物品？`
+  ];
+
+  document.getElementById("askModalTitle").textContent = `✨ 向 AI 提問 — ${trip.destination}`;
+  document.getElementById("askModalInput").value = initialPrompt || "";
+
+  const chipsEl = document.getElementById("askPresetChips");
+  chipsEl.innerHTML = "";
+  presets.forEach((p, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "ask-preset-chip";
+    btn.textContent = idx === 0 ? "📌 預設主題問題" : p.replace(trip.destination + " ", "");
+    btn.onclick = () => {
+      const box = document.getElementById("askModalInput");
+      box.value = p;
+      box.focus();
+    };
+    chipsEl.appendChild(btn);
+  });
+
+  openModal("askModal");
+  setTimeout(() => document.getElementById("askModalInput").focus(), 60);
+}
+
+let activeRecognition = null;
+let activeMicBtnId = null;
+let activeMicDefaultLabel = "";
+
+function toggleVoiceInput(textareaId, btnId, defaultLabel) {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) {
+    return showToast("此瀏覽器不支援語音輸入，請使用最新版 Chrome 或 Edge。");
   }
+
+  if (activeRecognition && activeMicBtnId === btnId) {
+    activeRecognition.stop();
+    return;
+  }
+  if (activeRecognition) {
+    activeRecognition.stop();
+  }
+
+  const btn = document.getElementById(btnId);
+  const textarea = document.getElementById(textareaId);
+  const rec = new SpeechRec();
+  rec.lang = "zh-TW";
+  rec.interimResults = true;
+  rec.continuous = false;
+
+  const baseText = textarea.value ? textarea.value.trim() + " " : "";
+  activeRecognition = rec;
+  activeMicBtnId = btnId;
+  activeMicDefaultLabel = defaultLabel;
+
+  btn.classList.add("mic-listening");
+  btn.textContent = "🔴 聆聽中...（點擊停止）";
+
+  rec.onresult = (event) => {
+    let transcript = "";
+    for (let i = 0; i < event.results.length; i++) {
+      transcript += event.results[i][0].transcript;
+    }
+    textarea.value = baseText + transcript;
+  };
+
+  rec.onerror = (e) => {
+    showToast(`語音辨識錯誤：${e.error === "not-allowed" ? "請允許 Chrome 使用麥克風權限" : e.error}`);
+  };
+
+  rec.onend = () => {
+    btn.classList.remove("mic-listening");
+    btn.textContent = activeMicDefaultLabel || defaultLabel;
+    activeRecognition = null;
+    activeMicBtnId = null;
+  };
+
+  rec.start();
 }
 
 function saveAIResponseToNotes(text) {
@@ -1024,10 +1135,6 @@ function mapsUrl(q) {
 
 function chatgptUrl(q) {
   return `https://chatgpt.com/?q=${encodeURIComponent(q || "")}`;
-}
-
-function openGeminiSingle(prompt) {
-  openGeminiWithPrompt(prompt);
 }
 
 function openGeminiWithPrompt(prompt) {
