@@ -276,7 +276,7 @@ function renderTripHero() {
         <div class="meta-box-title">✈️ 航班資訊</div>
         ${flightsHtml || '<div class="meta-line">尚未設定航班</div>'}
       </div>
-      <div class="meta-box">
+      <div class="meta-box meta-box--hotel">
         <div class="meta-box-title">🏨 住宿資訊（點擊開啟地圖）</div>
         ${hotelsHtml || '<div class="meta-line">尚未設定飯店</div>'}
       </div>
@@ -313,37 +313,37 @@ function renderHomeTab(container) {
     </div>
 
     <div class="home-grid">
-      <button class="home-tile" onclick="navigateTo('itinerary', 'all')">
+      <button class="home-tile home-tile--itinerary" onclick="navigateTo('itinerary', 'all')">
         <div class="home-tile-icon">📅</div>
         <div class="home-tile-title">每日行程規劃（${daysCount} 天）</div>
         <div class="home-tile-desc">查看每日時間軸、交通轉乘、備選清單與整日路線導航</div>
       </button>
 
-      <button class="home-tile" onclick="navigateTo('nearby', 'all')">
+      <button class="home-tile home-tile--nearby" onclick="navigateTo('nearby', 'all')">
         <div class="home-tile-icon">🧭</div>
         <div class="home-tile-title">周遭可用資源（複合篩選）</div>
         <div class="home-tile-desc">依 GPS 或地點，複選距離・價格・餐廳・景點・${restSpotCount} 處休息點</div>
       </button>
 
-      <button class="home-tile" onclick="navigateTo('restaurants', 'all')">
+      <button class="home-tile home-tile--restaurants" onclick="navigateTo('restaurants', 'all')">
         <div class="home-tile-icon">🍜</div>
         <div class="home-tile-title">餐廳美食圖鑑（${restCount} 家）</div>
         <div class="home-tile-desc">評分、營業時間、必點招牌菜與一鍵 Google 地圖</div>
       </button>
 
-      <button class="home-tile" onclick="navigateTo('map', 'all')">
+      <button class="home-tile home-tile--map" onclick="navigateTo('map', 'all')">
         <div class="home-tile-icon">🗺️</div>
         <div class="home-tile-title">互動地圖總覽</div>
         <div class="home-tile-desc">綠點景點・橘點美食・藍點住宿，一眼掌握全島/全城位置</div>
       </button>
 
-      <button class="home-tile" onclick="navigateTo('notes', 'all')">
+      <button class="home-tile home-tile--notes" onclick="navigateTo('notes', 'all')">
         <div class="home-tile-icon">🧠</div>
         <div class="home-tile-title">AI 累計知識庫（${notesCount} 筆）</div>
         <div class="home-tile-desc">免簽、換匯、禁忌與所有 AI 查詢累積的旅遊筆記</div>
       </button>
 
-      <button class="home-tile" onclick="document.getElementById('btnImportAny').click()">
+      <button class="home-tile home-tile--import" onclick="document.getElementById('btnImportAny').click()">
         <div class="home-tile-icon">📥</div>
         <div class="home-tile-title">匯入 AI 推薦 / 各種檔案</div>
         <div class="home-tile-desc">旅行中請 AI 推薦新行程後，直接貼上或選檔匯入</div>
@@ -389,7 +389,7 @@ function renderItinerary(container) {
             ${items
               .map(
                 (it) => `
-              <div class="timeline-item">
+              <div class="timeline-item timeline-item--${esc(it.type || "spot")}">
                 <div class="item-time">${esc(it.time || "--:--")}</div>
                 <div>
                   <div class="item-head">
@@ -425,7 +425,7 @@ function renderItinerary(container) {
         ${candidates
           .map(
             (c) => `
-          <div class="info-card">
+          <div class="info-card info-card--${esc(p.kind)}">
             <div>
               <span class="type-tag type-spot">${esc(c.category || "備選")}</span>
               <h3 style="margin-top:6px;">${esc(c.name)}</h3>
@@ -1162,7 +1162,7 @@ function renderNearbyTab(container) {
         <a class="btn btn-sm" href="${liveMapFoodUrl}" target="_blank" rel="noopener">🍽️ 地圖找附近餐廳</a>
       </div>
 
-      <div class="filter-row">
+      <div class="filter-row filter-row--cat">
         <span class="filter-label">種類（複選）</span>
         ${catOptions
           .map(
@@ -1172,7 +1172,7 @@ function renderNearbyTab(container) {
           .join("")}
       </div>
 
-      <div class="filter-row">
+      <div class="filter-row filter-row--dist">
         <span class="filter-label">距離範圍</span>
         ${distOptions
           .map(
@@ -1182,7 +1182,7 @@ function renderNearbyTab(container) {
           .join("")}
       </div>
 
-      <div class="filter-row">
+      <div class="filter-row filter-row--price">
         <span class="filter-label">價格（複選）</span>
         ${priceOptions
           .map(
@@ -1192,7 +1192,7 @@ function renderNearbyTab(container) {
           .join("")}
       </div>
 
-      <div class="filter-row">
+      <div class="filter-row filter-row--tag">
         <span class="filter-label">特色（複選）</span>
         ${tagOptions
           .map(
@@ -1224,7 +1224,7 @@ function renderNearbyTab(container) {
           ? results
               .map(
                 (p) => `
-          <div class="info-card">
+          <div class="info-card info-card--${esc(p.kind)}">
             <div>
               <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
                 <div style="display:flex; gap:5px; align-items:center;">
