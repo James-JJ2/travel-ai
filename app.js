@@ -1228,14 +1228,27 @@ function chatgptUrl(q) {
   return `https://chatgpt.com/?q=${encodeURIComponent(q || "")}`;
 }
 
-function openGeminiWithPrompt(prompt) {
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(prompt).catch(() => {});
+function copyTextFallback(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).catch(() => {});
+    return;
   }
-  showToast("已複製問題與行程資料！即將開啟 Gemini，直接貼上 (Ctrl+V) 即可提問。");
-  setTimeout(() => {
-    window.open("https://gemini.google.com/app", "_blank");
-  }, 450);
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try { document.execCommand("copy"); } catch {}
+  document.body.removeChild(ta);
+}
+
+function openGeminiWithPrompt(prompt) {
+  copyTextFallback(prompt);
+  const aiUrl = `https://www.google.com/search?udm=50&q=${encodeURIComponent(prompt)}`;
+  showToast("已將題目直接帶入 Google AI 模式（同時已複製到剪貼簿）！");
+  window.open(aiUrl, "_blank");
 }
 
 function buildDayRouteUrl(items) {
