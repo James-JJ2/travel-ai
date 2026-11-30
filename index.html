@@ -58,8 +58,8 @@
       <div class="ai-quick-links">
         <div class="ai-quick-links-title">🔗 一鍵帶入目前行程開啟外部 AI（免 API Key）</div>
         <div class="ai-link-row">
-          <button id="openGeminiWeb" class="btn btn-sm btn-primary">開啟 Gemini（自動複製問題）</button>
-          <button id="openChatGPT" class="btn btn-sm">開啟 ChatGPT 問這趟</button>
+          <button id="openGeminiWeb" class="btn btn-sm btn-primary">開啟 Gemini（帶入問題）</button>
+          <button id="openClaude" class="btn btn-sm">🟠 開啟 Claude 問這趟</button>
           <button id="openPerplexity" class="btn btn-sm">Perplexity 查最新情報</button>
         </div>
       </div>
@@ -96,7 +96,7 @@
         </select>
       </div>
       <div style="font-size:12.5px; color:var(--ink-secondary); margin-bottom:14px;">
-        提示：若沒有設定 API Key，仍可使用右側「一鍵開啟 Gemini / ChatGPT / Perplexity」連結，系統會自動幫您帶入行程上下文。
+        提示：若沒有設定 API Key，仍可使用右側「一鍵開啟 Gemini / Claude / Perplexity」連結，系統會自動幫您帶入行程上下文。
       </div>
       <div style="display:flex; justify-content:flex-end; gap:8px;">
         <button class="btn" onclick="closeModal('settingsModal')">取消</button>
@@ -161,7 +161,7 @@
       </div>
       <div class="form-group">
         <label>方式二：直接貼上 AI 推薦的行程 / 餐廳 / 攻略文字</label>
-        <textarea id="importPasteText" rows="5" placeholder="把 ChatGPT / Gemini 推薦給您的行程或餐廳貼在這裡（支援多行文字，會自動整理匯入）..."></textarea>
+        <textarea id="importPasteText" rows="5" placeholder="把 Claude / Gemini 推薦給您的行程或餐廳貼在這裡（支援多行文字，會自動整理匯入）..."></textarea>
       </div>
       <div class="form-group">
         <label>匯入目標位置</label>
@@ -200,7 +200,7 @@
           <button class="btn" type="button" onclick="closeModal('askModal')">取消</button>
           <button id="btnAskSendBuiltin" class="btn btn-primary" type="button">✨ 問內建 AI</button>
           <button id="btnAskSendGemini" class="btn" type="button" style="background:#EDF3FC; border-color:#C3D7F2; color:#1D4B86;">♊ 送出到 Gemini</button>
-          <button id="btnAskSendChatGPT" class="btn" type="button" style="background:#ECF7F0; border-color:#BEE3CD; color:#195E3A;">💬 送出到 ChatGPT</button>
+          <button id="btnAskSendClaude" class="btn" type="button" style="background:#FDF1E7; border-color:#EFC7A9; color:#8F4713;">🟠 送出到 Claude</button>
         </div>
       </div>
     </div>

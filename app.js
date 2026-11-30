@@ -174,10 +174,10 @@ function bindEvents() {
 
   document.getElementById("btnExport").addEventListener("click", exportJSON);
 
-  document.getElementById("openChatGPT").addEventListener("click", () => {
+  document.getElementById("openClaude").addEventListener("click", () => {
     const trip = getCurrentTrip();
     const q = `我正在規劃「${trip.title}」（${trip.dates}）。請幫我根據以下行程提供最新建議與注意事項：\n${summarizeTripForPrompt(trip)}`;
-    window.open(`https://chatgpt.com/?q=${encodeURIComponent(q)}`, "_blank");
+    window.open(claudeUrl(q), "_blank");
   });
 
   document.getElementById("openPerplexity").addEventListener("click", () => {
@@ -227,11 +227,11 @@ function bindEvents() {
     const trip = getCurrentTrip();
     openGeminiWithPrompt(`關於「${trip.title}」：\n${q}`);
   });
-  document.getElementById("btnAskSendChatGPT").addEventListener("click", () => {
+  document.getElementById("btnAskSendClaude").addEventListener("click", () => {
     const q = document.getElementById("askModalInput").value.trim();
     if (!q) return showToast("請先輸入或說出您的問題");
     closeModal("askModal");
-    window.open(chatgptUrl(q), "_blank");
+    window.open(claudeUrl(q), "_blank");
   });
 }
 
@@ -472,7 +472,7 @@ function renderItinerary(container) {
                         <div class="item-actions" style="margin-top:5px;">
                           <a class="btn btn-sm" href="${mapsUrl(it.mapQuery || it.name)}" target="_blank" rel="noopener">📍 地圖</a>
                           <button class="btn btn-sm" onclick="askAIAbout('${escAttr(trip.destination + " " + it.name)} 最新營業資訊、必看/必點推薦與注意事項')">✨ 問 AI</button>
-                          <a class="btn btn-sm" href="${chatgptUrl(trip.destination + "「" + it.name + "」最新評價與攻略")}" target="_blank" rel="noopener">💬 GPT</a>
+                          <a class="btn btn-sm" href="${claudeUrl(trip.destination + "「" + it.name + "」最新評價與攻略")}" target="_blank" rel="noopener">🟠 Claude</a>
                         </div>
                       </div>
                       ${it.transit ? `<div class="slide-transit-pill">${esc(it.transit)}</div>` : "<div></div>"}
@@ -566,9 +566,9 @@ function initDayMiniMaps(filteredDays, trip) {
     }
 
     const m = L.map(el, { zoomControl: true, scrollWheelZoom: false }).setView([pts[0].lat, pts[0].lng], 12);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-      attribution: "&copy; OpenStreetMap &copy; CARTO",
-      subdomains: "abcd",
+    L.tileLayer("https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}&hl=zh-TW", {
+      attribution: "&copy; Google Maps",
+      subdomains: ["0", "1", "2", "3"],
       maxZoom: 19
     }).addTo(m);
 
@@ -640,7 +640,7 @@ function renderRestaurants(container) {
           <div class="item-actions">
             <a class="btn btn-sm btn-amber" href="${mapsUrl(r.mapQuery || r.englishName || r.name)}" target="_blank" rel="noopener">📍 Google 地圖</a>
             <button class="btn btn-sm" onclick="askAIAbout('${escAttr(trip.destination + " 餐廳「" + r.name + "」")} 必點菜單、預約方式與最新評價？')">✨ 問 AI</button>
-            <a class="btn btn-sm" href="${chatgptUrl(trip.destination + "「" + r.name + "」必點菜色、人均消費與排隊攻略？")}" target="_blank" rel="noopener">💬 ChatGPT</a>
+            <a class="btn btn-sm" href="${claudeUrl(trip.destination + "「" + r.name + "」必點菜色、人均消費與排隊攻略？")}" target="_blank" rel="noopener">🟠 Claude</a>
           </div>
         </div>`
         )
@@ -686,9 +686,9 @@ function initLeafletMap(trip) {
   }
 
   leafletMap = L.map("tripMap").setView(trip.center || [13.7367, 100.5331], trip.zoom || 12);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-    attribution: "&copy; OpenStreetMap &copy; CARTO",
-    subdomains: "abcd",
+  L.tileLayer("https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}&hl=zh-TW", {
+    attribution: "&copy; Google Maps",
+    subdomains: ["0", "1", "2", "3"],
     maxZoom: 19
   }).addTo(leafletMap);
 
@@ -712,7 +712,7 @@ function initLeafletMap(trip) {
         <span style="font-size:12px; color:#555;">${esc(sub)}</span><br/>
         <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
           <a href="${mapsUrl(query || title)}" target="_blank" rel="noopener" style="font-size:12px; font-weight:600;">📍 Google 地圖</a>
-          <a href="${chatgptUrl(trip.destination + " " + title + " 旅遊攻略")}" target="_blank" rel="noopener" style="font-size:12px; font-weight:600;">💬 問 ChatGPT</a>
+          <a href="${claudeUrl(trip.destination + " " + title + " 旅遊攻略")}" target="_blank" rel="noopener" style="font-size:12px; font-weight:600;">🟠 問 Claude</a>
         </div>
       </div>
     `);
@@ -779,7 +779,7 @@ function renderWelcomeAI() {
   chatHistory = [
     {
       role: "assistant",
-      text: `已載入「${trip.title}」的完整行程、餐廳與備選資料！\n您可以直接在下方輸入問題（需先於右上角「AI 設定」填入 Gemini API Key），或直接點擊上方「開啟 Gemini / ChatGPT / Perplexity」一鍵帶入行程提問。`
+      text: `已載入「${trip.title}」的完整行程、餐廳與備選資料！\n您可以直接在下方輸入問題（需先於右上角「AI 設定」填入 Gemini API Key），或直接點擊上方「開啟 Gemini / Claude / Perplexity」一鍵帶入行程提問。`
     }
   ];
   renderChatMessages();
@@ -1048,7 +1048,7 @@ function openAddModal(mode) {
   } else {
     document.getElementById("addItemModalTitle").textContent = "🧠 新增 AI 累計知識筆記";
     document.getElementById("addItemNameLabel").textContent = "筆記標題";
-    document.getElementById("addItemSubLabel").textContent = "資料來源（如：Gemini / ChatGPT / YouTube）";
+    document.getElementById("addItemSubLabel").textContent = "資料來源（如：Gemini / Claude / YouTube）";
   }
   openModal("addItemModal");
 }
@@ -1224,8 +1224,8 @@ function mapsUrl(q) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q || "")}`;
 }
 
-function chatgptUrl(q) {
-  return `https://chatgpt.com/?q=${encodeURIComponent(q || "")}`;
+function claudeUrl(q) {
+  return `https://claude.ai/new?q=${encodeURIComponent(q || "")}`;
 }
 
 function copyTextFallback(text) {
@@ -1514,7 +1514,7 @@ function renderNearbyTab(container) {
             <div class="item-actions">
               <a class="btn btn-sm btn-primary" href="${mapsUrl(p.mapQuery)}" target="_blank" rel="noopener">📍 導航前往</a>
               <button class="btn btn-sm" onclick="askAIAbout('${escAttr(trip.destination + " " + p.name)} 目前營業狀態、評價與推薦重點？')">✨ 問 AI</button>
-              <a class="btn btn-sm" href="${chatgptUrl(trip.destination + "「" + p.name + "」評價與攻略")}" target="_blank" rel="noopener">💬 ChatGPT</a>
+              <a class="btn btn-sm" href="${claudeUrl(trip.destination + "「" + p.name + "」評價與攻略")}" target="_blank" rel="noopener">🟠 Claude</a>
             </div>
           </div>`
               )
