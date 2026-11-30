@@ -697,7 +697,7 @@ window.TRAVEL_AI_DEFAULT_DATA = {
           "airline": "中華航空",
           "flightNo": "CI831",
           "route": "台北桃園 (TPE) 10:05 → 曼谷素萬那普 (BKK) 13:05",
-          "duration": "約 3 小時 50 分｜訂位代號：55NKMF"
+          "duration": "約 3 小時 50 分｜訂位代號：已訂位（詳見個人信箱）"
         },
         {
           "direction": "回程",
@@ -713,7 +713,7 @@ window.TRAVEL_AI_DEFAULT_DATA = {
           "name": "艾塔斯倫披尼飯店 (Aetas Lumpini)",
           "nights": "第 1–5 晚（全程住宿基地）",
           "address": "1030/4 Rama IV Rd, Sathon, Bangkok 10120",
-          "notes": "訂位代號 55NKMF，含飯店早餐。MRT 藍線倫披尼站 (Lumphini) 步行約 2 分鐘，對面即是倫披尼公園。",
+          "notes": "訂位代號 已訂位（詳見個人信箱），含飯店早餐。MRT 藍線倫披尼站 (Lumphini) 步行約 2 分鐘，對面即是倫披尼公園。",
           "lat": 13.7253,
           "lng": 100.5471,
           "mapQuery": "Aetas Lumpini Bangkok"
@@ -1442,7 +1442,7 @@ window.TRAVEL_AI_DEFAULT_DATA = {
           "airline": "中華航空",
           "flightNo": "CI831",
           "route": "台北桃園 (TPE) 10:05 → 曼谷素萬那普 (BKK) 13:05",
-          "duration": "約 3 小時 50 分｜訂位代號：55NKMF"
+          "duration": "約 3 小時 50 分｜訂位代號：已訂位（詳見個人信箱）"
         },
         {
           "direction": "回程",
@@ -1458,7 +1458,7 @@ window.TRAVEL_AI_DEFAULT_DATA = {
           "name": "艾塔斯倫披尼飯店 (Aetas Lumpini)",
           "nights": "第 1–5 晚（全程住宿基地）",
           "address": "1030/4 Rama IV Rd, Sathon, Bangkok 10120",
-          "notes": "訂位代號 55NKMF，含飯店早餐。MRT 藍線倫披尼站 (Lumphini) 步行約 2 分鐘，對面即是倫披尼公園。",
+          "notes": "訂位代號 已訂位（詳見個人信箱），含飯店早餐。MRT 藍線倫披尼站 (Lumphini) 步行約 2 分鐘，對面即是倫披尼公園。",
           "lat": 13.7253,
           "lng": 100.5471,
           "mapQuery": "Aetas Lumpini Bangkok"
