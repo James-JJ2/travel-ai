@@ -681,8 +681,8 @@ window.TRAVEL_AI_DEFAULT_DATA = {
     },
     {
       "id": "bangkok-2027",
-      "title": "2027 泰國曼谷六天五夜",
-      "subtitle": "春節自由行・MRT 藍線移動・15 家精選美食圖鑑",
+      "title": "2027 曼谷六天五夜（方案A：經典必訪版）",
+      "subtitle": "春節初三～初八・MRT 藍線移動・含 Ratchada 新喬德夜市與備案",
       "destination": "曼谷 (Bangkok, Thailand)",
       "dates": "2027/02/08 (一) – 2027/02/13 (六)",
       "center": [
@@ -773,29 +773,29 @@ window.TRAVEL_AI_DEFAULT_DATA = {
         },
         {
           "day": 2,
-          "date": "02/09 (二)",
-          "title": "大皇宮、臥佛寺、暹羅天地 (ICONSIAM)、喬德夜市",
+          "date": "02/09 (二｜初四)",
+          "title": "大皇宮、臥佛寺（早鳥避人潮）、ICONSIAM、喬德夜市 Ratchada 新址",
           "items": [
             {
-              "time": "10:00",
+              "time": "08:30",
               "name": "臥佛寺 (Wat Pho)",
               "type": "spot",
-              "transit": "MRT 藍線倫披尼 → 沙南猜站 (Sanam Chai) 步行 5 分",
-              "notes": "注意服裝規定（勿穿無袖、短褲/短裙）。",
+              "transit": "MRT 藍線倫披尼 → 沙南猜站 (14分+步行5分)",
+              "notes": "春節初四團客多，提早 08:30 抵達最涼爽好拍；注意服裝過膝有袖。",
               "lat": 13.7465,
               "lng": 100.4933,
               "mapQuery": "Wat Pho Bangkok",
-              "priceTier": "free",
+              "priceTier": "mid",
               "tags": [
                 "人氣推薦"
               ]
             },
             {
-              "time": "11:15",
+              "time": "10:00",
               "name": "大皇宮 (Grand Palace)",
               "type": "spot",
               "transit": "步行約 10 分",
-              "notes": "曼谷經典地標，建議上午參觀較涼爽。",
+              "notes": "上午參觀後即搭船離開，避開正午高溫與大批人潮。",
               "lat": 13.75,
               "lng": 100.4913,
               "mapQuery": "The Grand Palace Bangkok",
@@ -805,21 +805,31 @@ window.TRAVEL_AI_DEFAULT_DATA = {
               ]
             },
             {
-              "time": "13:30",
-              "name": "暹羅天地 (ICONSIAM) & 鬼門炒河粉 / 龐茶刨冰",
+              "time": "12:15",
+              "name": "暹羅天地 (ICONSIAM)｜鬼門炒河粉 / 龐茶刨冰",
               "type": "food",
-              "transit": "塔天碼頭 Tha Tien 搭河船約 20 分",
-              "notes": "午餐首選 6 樓鬼門炒河粉 (Thipsamai)，甜點必吃 G 樓龐茶 (Pang Cha) 泰奶刨冰，順逛室內水上市場 SOOKSIAM。",
+              "transit": "塔天碼頭搭河船約 20 分",
+              "notes": "春節午餐尖峰！若 6F 鬼門炒河粉排逾 30 分，立即改吃同樓層「吃菜吃魚 ICONSIAM 店」或 G 樓 SOOKSIAM 水上市場美食。",
               "lat": 13.7267,
               "lng": 100.5105,
               "mapQuery": "ICONSIAM Bangkok"
             },
             {
-              "time": "20:20",
+              "time": "17:30",
+              "name": "回 Aetas 飯店放戰利品休息（選配）",
+              "type": "hotel",
+              "transit": "Grab 車程約 22 分",
+              "notes": "避開 18:30–19:30 夜市第一波人潮；若體力夠也可直接從 ICONSIAM 搭 Grab 前往夜市。",
+              "lat": 13.7253,
+              "lng": 100.5471,
+              "mapQuery": "Aetas Lumpini Bangkok"
+            },
+            {
+              "time": "20:00",
               "name": "喬德夜市拉差達新址 (JODD FAIRS Ratchada)",
               "type": "food",
-              "transit": "MRT 藍線至泰國文化中心站步行 3 分",
-              "notes": "Rama 9 舊址已遷至此新址；必吃酸辣火山排骨、烤大頭蝦、香蕉煎餅。",
+              "transit": "MRT 藍線直達泰國文化中心站 4 號出口 (15分)",
+              "notes": "Rama 9 舊址已於 2025/1 永久關閉！新址在 MRT 藍線直達更順路；必吃火山排骨、烤大頭蝦。備案：若夜市座位滿，旁邊 The Street Ratchada 24H 商場有餐廳。",
               "lat": 13.7656,
               "lng": 100.5701,
               "mapQuery": "JODD FAIRS Ratchada"
@@ -1293,6 +1303,13 @@ window.TRAVEL_AI_DEFAULT_DATA = {
       ],
       "aiNotes": [
         {
+          "id": "bkk-cny-2027",
+          "title": "2027 春節初三～初八（2/8–2/13）人潮與訂位備案提醒",
+          "date": "2026-11-30",
+          "source": "2027 萬年曆與行程更新",
+          "content": "2027/2/6 為大年初一，本趟 2/8–2/13 正值初三至初八春節連假，華人與各國觀光客極多：\n1. 必訂位：Day 5 莎內詹 (Saneh Jaan)、Nara、按摩名店請於出發前 2–3 週線上訂位。\n2. 必抽號：Day 5 潔歐媽媽麵 (Jeh O Chula) 用 QueQ App 遠端抽號；若排太久立即轉戰備案（如 Siam Paragon 的 Nara 或 One Bangkok 餐廳）。\n3. JODD FAIRS Rama 9 已關閉，務必前往 MRT 泰國文化中心站旁的 Ratchada 新址。"
+        },
+        {
           "id": "bkk-note-1",
           "title": "2027 春節曼谷自由行注意事項與假期確認",
           "date": "2026-11-12",
@@ -1404,6 +1421,534 @@ window.TRAVEL_AI_DEFAULT_DATA = {
           "lat": 13.7448,
           "lng": 100.5405,
           "mapQuery": "Gaysorn Village Bangkok"
+        }
+      ]
+    },
+    {
+      "id": "bangkok-2027-plan-b",
+      "title": "2027 曼谷六天五夜（方案B：春節避人潮版）",
+      "subtitle": "初三～初八錯峰動線・免久候景觀餐廳・高質感備案全收錄",
+      "destination": "曼谷 (Bangkok, Thailand)",
+      "dates": "2027/02/08 (一｜初三) – 2027/02/13 (六｜初八)",
+      "center": [
+        13.7367,
+        100.5331
+      ],
+      "zoom": 13,
+      "flights": [
+        {
+          "direction": "去程",
+          "date": "2027/02/08 (一)",
+          "airline": "中華航空",
+          "flightNo": "CI831",
+          "route": "台北桃園 (TPE) 10:05 → 曼谷素萬那普 (BKK) 13:05",
+          "duration": "約 3 小時 50 分｜訂位代號：55NKMF"
+        },
+        {
+          "direction": "回程",
+          "date": "2027/02/13 (六)",
+          "airline": "中華航空",
+          "flightNo": "CI832",
+          "route": "曼谷素萬那普 (BKK) 14:05 → 台北桃園 (TPE) 18:40",
+          "duration": "約 3 小時 35 分"
+        }
+      ],
+      "hotels": [
+        {
+          "name": "艾塔斯倫披尼飯店 (Aetas Lumpini)",
+          "nights": "第 1–5 晚（全程住宿基地）",
+          "address": "1030/4 Rama IV Rd, Sathon, Bangkok 10120",
+          "notes": "訂位代號 55NKMF，含飯店早餐。MRT 藍線倫披尼站 (Lumphini) 步行約 2 分鐘，對面即是倫披尼公園。",
+          "lat": 13.7253,
+          "lng": 100.5471,
+          "mapQuery": "Aetas Lumpini Bangkok"
+        }
+      ],
+      "days": [
+        {
+          "day": 1,
+          "date": "02/08 (一｜初三)",
+          "title": "抵達曼谷、One Bangkok 旗艦商場悠閒晚餐、飯店屋頂酒吧",
+          "items": [
+            {
+              "time": "13:05",
+              "name": "素萬那普機場 → 飯店（ARL 轉 MRT 藍線）",
+              "type": "transport",
+              "transit": "機場快線+藍線約 45 分",
+              "notes": "建議提前預訂機場接送或搭 ARL 至 Makkasan 轉 MRT 碧武里至倫披尼站。",
+              "lat": 13.69,
+              "lng": 100.7501,
+              "mapQuery": "Suvarnabhumi Airport"
+            },
+            {
+              "time": "15:00",
+              "name": "艾塔斯倫披尼飯店 (Aetas Lumpini) 入住休息",
+              "type": "hotel",
+              "transit": "倫披尼站步行 2 分",
+              "notes": "初三部分街邊華人老店可能公休，晚上直接逛飯店旁的最新旗艦商場最穩。",
+              "lat": 13.7253,
+              "lng": 100.5471,
+              "mapQuery": "Aetas Lumpini Bangkok"
+            },
+            {
+              "time": "17:00",
+              "name": "倫披尼公園散步 → 曼谷一號 One Bangkok 晚餐",
+              "type": "food",
+              "transit": "步行 5–8 分",
+              "notes": "首選：One Bangkok 內質感泰菜或 5F Mr. Joe；預備方案：商場內多家日料/咖啡廳完全不怕春節公休。",
+              "lat": 13.7277,
+              "lng": 100.5476,
+              "mapQuery": "One Bangkok"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "date": "02/09 (二｜初四)",
+          "title": "避開大皇宮團客！改走鄭王廟對岸景觀＋河畔文青區＋Ratchada 夜市",
+          "items": [
+            {
+              "time": "09:30",
+              "name": "鄭王廟 (Wat Arun) 早鳥參觀",
+              "type": "spot",
+              "transit": "MRT 藍線至 Itsaraphap 站 (16分) 步行 8 分",
+              "notes": "比大皇宮團客少一半！純白佛塔早上順光拍照極美。",
+              "lat": 13.7437,
+              "lng": 100.4889,
+              "mapQuery": "Wat Arun Bangkok",
+              "priceTier": "mid",
+              "tags": [
+                "人氣推薦"
+              ]
+            },
+            {
+              "time": "11:45",
+              "name": "河畔景觀午餐：Supanniga Eating Room（大皇宮河景店）",
+              "type": "food",
+              "transit": "搭渡輪至 Tha Tien 碼頭步行 3 分",
+              "notes": "米其林推薦、正對鄭王廟冷氣河景座（建議先訂位）。預備方案：旁側 Sala Rattanakosin 或搭船去 ICONSIAM 吃「吃菜吃魚」。",
+              "lat": 13.7453,
+              "lng": 100.491,
+              "mapQuery": "Supanniga Eating Room Tha Tien"
+            },
+            {
+              "time": "14:30",
+              "name": "河城古董藝術中心 River City / Talad Noi 文青老街咖啡",
+              "type": "spot",
+              "transit": "搭橘旗交通船或 Grab 約 15 分",
+              "notes": "室內冷氣看展覽＋老城區河岸咖啡廳坐著休息，完全避開百貨尖峰人潮。",
+              "lat": 13.7302,
+              "lng": 100.5136,
+              "mapQuery": "River City Bangkok",
+              "priceTier": "free",
+              "tags": [
+                "有冷氣",
+                "適合休息"
+              ]
+            },
+            {
+              "time": "19:30",
+              "name": "喬德夜市拉差達新址 (JODD FAIRS Ratchada)",
+              "type": "food",
+              "transit": "MRT 藍線至泰國文化中心站 4 號出口",
+              "notes": "逛完可直接搭 MRT 藍線回倫披尼飯店免轉車！預備方案：若夜市人太多，旁側 The Street Ratchada / Esplanade 商場用餐。",
+              "lat": 13.7656,
+              "lng": 100.5701,
+              "mapQuery": "JODD FAIRS Ratchada"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "date": "02/10 (三｜初五)",
+          "title": "新興潮流區 EMSPHERE（避開 Siam 擠人）＋貴婦百貨 SPA",
+          "items": [
+            {
+              "time": "10:30",
+              "name": "EMSPHERE 曼谷最新潮百貨（GM 樓美食市集）",
+              "type": "spot",
+              "transit": "MRT 至 Sukhumvit 轉 BTS 澎蓬站 (Phrom Phong) 空橋直達",
+              "notes": "比 Siam Paragon 更新更好逛、動線寬敞！還有 IKEA 與網紅 Butterbear 甜點。",
+              "lat": 13.7322,
+              "lng": 100.5653,
+              "mapQuery": "EMSPHERE Bangkok",
+              "priceTier": "free",
+              "tags": [
+                "人氣推薦",
+                "有冷氣",
+                "適合休息"
+              ]
+            },
+            {
+              "time": "12:30",
+              "name": "午餐：EMSPHERE / EmQuartier 質感餐廳區",
+              "type": "food",
+              "transit": "空橋相連步行 5 分",
+              "notes": "推薦 Kub Kao' Kub Pla (EmQuartier 店) 或 Roast 早午餐；預備方案：EMSPHERE GM 樓美食市集免訂位直接吃。",
+              "lat": 13.7315,
+              "lng": 100.5697,
+              "mapQuery": "EmQuartier Bangkok"
+            },
+            {
+              "time": "15:30",
+              "name": "澎蓬區精品泰式按摩（Divana / Oasis / Let's Relax）",
+              "type": "spot",
+              "transit": "澎蓬站周邊步行或 Grab 5 分",
+              "notes": "春節務必出發前 2 週預約！若訂不到，改約飯店周邊 Health Land Sathorn。",
+              "lat": 13.7295,
+              "lng": 100.5715,
+              "mapQuery": "Health Land Sathorn Bangkok",
+              "priceTier": "mid",
+              "tags": [
+                "有冷氣",
+                "適合休息"
+              ]
+            },
+            {
+              "time": "18:30",
+              "name": "晚餐：Savoey 上味泰餐館（Terminal 21 Asok 店）",
+              "type": "food",
+              "transit": "BTS 1 站至 Asok 站直通",
+              "notes": "咖哩螃蟹名店、空間大好訂位；預備方案：Terminal 21 5 樓 Pier 21 平價美食街。",
+              "lat": 13.7377,
+              "lng": 100.5603,
+              "mapQuery": "Savoey Terminal 21 Asok"
+            }
+          ]
+        },
+        {
+          "day": 4,
+          "date": "02/11 (四｜初六)",
+          "title": "是隆／沙吞文青咖啡巷弄＋招披耶河夕陽遊船晚餐",
+          "items": [
+            {
+              "time": "10:30",
+              "name": "火箭早午餐咖啡 (Rocket Coffeebar Sathon 12)",
+              "type": "food",
+              "transit": "MRT 藍線至是隆站步行 12 分",
+              "notes": "平日週四早午餐人較少，環境極佳。預備方案：Not Just Another Cup。",
+              "lat": 13.7235,
+              "lng": 100.5262,
+              "mapQuery": "Rocket Coffeebar Sathon Soi 12"
+            },
+            {
+              "time": "12:30",
+              "name": "考山清邁咖哩金麵 (Khao-Sō-i Convent Rd)",
+              "type": "food",
+              "transit": "步行約 8 分",
+              "notes": "Google 4.8★，若排隊改吃同條街的「海記東北烤雞青木瓜沙拉 Hai Som Tam」。",
+              "lat": 13.7263,
+              "lng": 100.5355,
+              "mapQuery": "Khao-So-i Soi Convent Silom"
+            },
+            {
+              "time": "17:30",
+              "name": "ICONSIAM 碼頭搭招披耶河夕陽晚餐遊船（或河岸餐廳）",
+              "type": "food",
+              "transit": "搭 Grab 約 15 分",
+              "notes": "春節直接訂有座位的遊船自助餐（如 Opulence / Meridian）免排隊又看夜景；預備方案：Harmonique 百年老宅泰菜（週四有開）。",
+              "lat": 13.7267,
+              "lng": 100.5105,
+              "mapQuery": "ICONSIAM Pier Bangkok"
+            }
+          ]
+        },
+        {
+          "day": 5,
+          "date": "02/12 (五｜初七)",
+          "title": "倫披尼精品泰菜＋朱拉隆功大學周邊美食（免久候備案）",
+          "items": [
+            {
+              "time": "11:30",
+              "name": "莎內詹米其林宮廷泰菜 (Saneh Jaan) — 需預訂",
+              "type": "food",
+              "transit": "飯店步行約 12 分",
+              "notes": "預備方案（若客滿）：飯店旁 One Bangkok 精緻泰菜或 Gaysorn 內 Paste / Nara。",
+              "lat": 13.7336,
+              "lng": 100.5471,
+              "mapQuery": "Saneh Jaan Bangkok"
+            },
+            {
+              "time": "14:30",
+              "name": "蓋頌貴婦百貨 (Gaysorn) 喝 Karun 金箔泰奶",
+              "type": "spot",
+              "transit": "搭 Grab 約 10 分",
+              "notes": "四面佛旁安靜精品百貨，冷氣舒適適合下午茶休息。",
+              "lat": 13.7448,
+              "lng": 100.5405,
+              "mapQuery": "Gaysorn Village Bangkok",
+              "priceTier": "low",
+              "tags": [
+                "有冷氣",
+                "適合休息"
+              ]
+            },
+            {
+              "time": "18:30",
+              "name": "班塔通美食街 (Banthat Thong) 散步覓食",
+              "type": "food",
+              "transit": "MRT 藍線至華藍蓬站或 Sam Yan 站步行 10 分",
+              "notes": "朱拉潔歐媽媽麵 (Jeh O Chula) 就在這區！若 QueQ 排超過 1 小時，整條街都是必比登/年輕人名店（Nueng Nom Nua 牛奶吐司、Elvis Suki 泰式壽喜燒），完全不怕餓肚子。",
+              "lat": 13.7429,
+              "lng": 100.5226,
+              "mapQuery": "Banthat Thong Road Bangkok"
+            }
+          ]
+        },
+        {
+          "day": 6,
+          "date": "02/13 (六｜初八)",
+          "title": "Samyan Mitrtown 24H 商場最後採買 (MRT 藍線直達) → 機場返台",
+          "items": [
+            {
+              "time": "08:45",
+              "name": "Samyan Mitrtown / Big C 最後伴手禮採買",
+              "type": "spot",
+              "transit": "MRT 藍線倫披尼搭 2 站到 Sam Yan 站直通（比去 Big C Ratchadamri 不塞車）",
+              "notes": "Big C Food Place 與文青伴手禮都在站內直通，10:15 回飯店退房超從容。",
+              "lat": 13.7336,
+              "lng": 100.5285,
+              "mapQuery": "Samyan Mitrtown Bangkok",
+              "priceTier": "free",
+              "tags": [
+                "有冷氣",
+                "適合休息"
+              ]
+            },
+            {
+              "time": "10:30",
+              "name": "飯店退房 → 素萬那普機場 → 14:05 CI832 返台",
+              "type": "transport",
+              "transit": "MRT 至碧武里轉機場快線 ARL 約 40 分",
+              "notes": "11:30 抵達機場報到與退稅，18:40 抵達桃園。",
+              "lat": 13.69,
+              "lng": 100.7501,
+              "mapQuery": "Suvarnabhumi Airport"
+            }
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "name": "Health Land Sathorn（飯店附近大型按摩）",
+          "category": "按摩訂不到備案",
+          "notes": "離飯店車程 8 分，師傅多、空間大，較容易預約。",
+          "mapQuery": "Health Land Sathorn Bangkok"
+        },
+        {
+          "name": "The Street Ratchada (24H 商場)",
+          "category": "夜市人多/下雨備案",
+          "notes": "就在 JODD FAIRS Ratchada 旁，冷氣強且有多家連鎖餐廳。",
+          "mapQuery": "The Street Ratchada Bangkok"
+        }
+      ],
+      "restSpots": [
+        {
+          "name": "倫披尼公園湖畔樹蔭長椅 (Lumphini Park)",
+          "category": "免費公園／散步休息",
+          "priceTier": "free",
+          "hours": "04:30–21:00",
+          "notes": "Aetas 飯店正對面，大樹成蔭、有湖景長椅，早晨與傍晚坐著吹風極舒適。",
+          "tags": [
+            "人氣推薦",
+            "適合休息"
+          ],
+          "lat": 13.7314,
+          "lng": 100.5414,
+          "mapQuery": "Lumphini Park Bangkok"
+        },
+        {
+          "name": "曼谷一號商場 (One Bangkok) 室內空調休憩區",
+          "category": "大型商場／冷氣座位",
+          "priceTier": "free",
+          "hours": "10:00–22:00",
+          "notes": "最新旗艦商場，冷氣強、公共座椅與咖啡廳極多，離飯店步行 8 分鐘。",
+          "tags": [
+            "人氣推薦",
+            "有冷氣",
+            "適合休息"
+          ],
+          "lat": 13.7277,
+          "lng": 100.5476,
+          "mapQuery": "One Bangkok"
+        },
+        {
+          "name": "暹羅百麗宮 (Siam Paragon) G 樓咖啡與美食休憩區",
+          "category": "百貨冷氣／甜點咖啡",
+          "priceTier": "low",
+          "hours": "10:00–22:00",
+          "notes": "逛街走累時進 G 樓吹冷氣吃 After You 或買杯飲料坐著休息。",
+          "tags": [
+            "人氣推薦",
+            "有冷氣",
+            "適合休息"
+          ],
+          "lat": 13.7466,
+          "lng": 100.5347,
+          "mapQuery": "Siam Paragon Bangkok"
+        },
+        {
+          "name": "暹羅商圈 Let's Relax 泰式按摩",
+          "category": "按摩放鬆／冷氣茶點",
+          "priceTier": "mid",
+          "hours": "10:00–24:00",
+          "notes": "Day 3 逛街後最佳休息站，按摩完還有免費芒果糯米飯；建議提前預約。",
+          "tags": [
+            "人氣推薦",
+            "有冷氣",
+            "適合休息",
+            "深夜營業"
+          ],
+          "lat": 13.7458,
+          "lng": 100.5372,
+          "mapQuery": "Let's Relax Spa Siam Square"
+        },
+        {
+          "name": "暹羅天地 (ICONSIAM) G 樓河岸與室內休憩區",
+          "category": "河岸商場／室內冷氣",
+          "priceTier": "free",
+          "hours": "10:00–22:00",
+          "notes": "參觀完大皇宮、臥佛寺搭船過來吹冷氣，河畔區與星巴克景觀極佳。",
+          "tags": [
+            "人氣推薦",
+            "有冷氣",
+            "適合休息"
+          ],
+          "lat": 13.7267,
+          "lng": 100.5105,
+          "mapQuery": "ICONSIAM Bangkok"
+        },
+        {
+          "name": "火箭早午餐咖啡 (Rocket Coffeebar Sathon 12)",
+          "category": "文青咖啡廳",
+          "priceTier": "mid",
+          "hours": "07:00–17:00",
+          "notes": "是隆巷弄質感咖啡館，早午餐與精品咖啡水準高，適合坐著聊天放空。",
+          "tags": [
+            "人氣推薦",
+            "有冷氣",
+            "適合休息"
+          ],
+          "lat": 13.7235,
+          "lng": 100.5262,
+          "mapQuery": "Rocket Coffeebar Sathon Soi 12"
+        },
+        {
+          "name": "蓋頌貴婦百貨 (Gaysorn Village) 休憩座與 Karun 泰奶",
+          "category": "精品百貨／安靜冷氣",
+          "priceTier": "low",
+          "hours": "10:00–20:00",
+          "notes": "比 CentralWorld 人少安靜，冷氣舒適，可買 Karun 泰奶坐著休息。",
+          "tags": [
+            "有冷氣",
+            "適合休息"
+          ],
+          "lat": 13.7448,
+          "lng": 100.5405,
+          "mapQuery": "Gaysorn Village Bangkok"
+        }
+      ],
+      "restaurants": [
+        {
+          "name": "Supanniga Eating Room (Tha Tien 河景店)",
+          "englishName": "Supanniga Eating Room",
+          "day": 2,
+          "rating": "米其林推薦 · 河景第一排",
+          "hours": "11:30–22:00",
+          "location": "Tha Tien 碼頭旁（正對鄭王廟）",
+          "signature": "蟹肉炒飯、泰式烤豬頸肉、蝶豆花調飲",
+          "notes": "春節建議提前線上訂位；備案為 ICONSIAM 內餐廳。",
+          "lat": 13.7453,
+          "lng": 100.491,
+          "mapQuery": "Supanniga Eating Room Tha Tien",
+          "priceTier": "mid",
+          "tags": [
+            "人氣推薦",
+            "米其林",
+            "有冷氣"
+          ]
+        },
+        {
+          "name": "Savoey 上味泰餐館 (Terminal 21 店)",
+          "englishName": "Savoey Restaurant Terminal 21",
+          "day": 3,
+          "rating": "Google 4.6 ★",
+          "hours": "10:00–22:00",
+          "location": "Terminal 21 Asok 4 樓",
+          "signature": "咖哩螃蟹、金錢蝦餅、鳳梨炒飯",
+          "notes": "座位多好訂位，BTS 直達免曬太陽。",
+          "lat": 13.7377,
+          "lng": 100.5603,
+          "mapQuery": "Savoey Terminal 21 Asok",
+          "priceTier": "mid",
+          "tags": [
+            "人氣推薦",
+            "有冷氣"
+          ]
+        },
+        {
+          "name": "吃菜吃魚 (EmQuartier / ICONSIAM 分店)",
+          "englishName": "Kub Kao' Kub Pla",
+          "day": 3,
+          "rating": "高人氣連鎖（分店多免久候）",
+          "hours": "10:00–21:30",
+          "location": "EmQuartier / ICONSIAM / CentralWorld",
+          "signature": "黃咖哩蟹肉蝶豆花米線、炸鱸魚",
+          "notes": "春節訂不到單店名店時最可靠的質感備案。",
+          "lat": 13.7315,
+          "lng": 100.5697,
+          "mapQuery": "Kub Kao Kub Pla EmQuartier",
+          "priceTier": "mid",
+          "tags": [
+            "人氣推薦",
+            "有冷氣"
+          ]
+        },
+        {
+          "name": "Elvis Suki 泰式壽喜燒（班塔通美食街）",
+          "englishName": "Elvis Suki Banthat Thong",
+          "day": 5,
+          "rating": "米其林必比登推薦",
+          "hours": "15:30–24:00",
+          "location": "Banthat Thong Rd（潔歐媽媽麵同區）",
+          "signature": "炭烤干貝、泰式乾炒壽喜燒冬粉",
+          "notes": "若潔歐媽媽麵 QueQ 排太久的最佳必比登備案！",
+          "lat": 13.7435,
+          "lng": 100.5229,
+          "mapQuery": "Elvis Suki Banthat Thong",
+          "priceTier": "low",
+          "tags": [
+            "人氣推薦",
+            "米其林",
+            "深夜營業"
+          ]
+        },
+        {
+          "name": "喬德夜市拉差達新址 (JODD FAIRS Ratchada)",
+          "englishName": "JODD FAIRS Ratchada",
+          "day": 2,
+          "rating": "MRT 藍線直達夜市",
+          "hours": "17:00–01:00",
+          "location": "129 Ratchadaphisek Rd（泰國文化中心站 4 號出口）",
+          "signature": "酸辣火山排骨、現烤大頭蝦、香蕉煎餅",
+          "notes": "Rama 9 舊址已關閉，此為最新整合新址。",
+          "lat": 13.7656,
+          "lng": 100.5701,
+          "mapQuery": "JODD FAIRS Ratchada",
+          "priceTier": "low",
+          "tags": [
+            "人氣推薦",
+            "深夜營業"
+          ]
+        }
+      ],
+      "aiNotes": [
+        {
+          "id": "bkk-b-note-1",
+          "title": "方案B 設計重點：2027 春節初三～初八避人潮與備案策略",
+          "date": "2026-11-30",
+          "source": "旅遊AI 雙方案規劃",
+          "content": "1. 2027/2/8–2/13 為農曆大年初三至初八，大皇宮、Siam Paragon 與單店網紅名店排隊極長。\n2. 方案B Day 2 改走鄭王廟＋河畔精品餐廳；Day 3 改逛較新且寬敞的 EMSPHERE 避開 Siam 人潮；Day 6 改去 MRT 藍線直達的 Samyan Mitrtown 採買免塞車。\n3. 每個正餐皆標註「訂不到餐廳的免排隊備案」，出發前請再確認預約。"
         }
       ]
     }
