@@ -1169,6 +1169,75 @@ a:hover {
   100% { opacity: 1; }
 }
 
+/* 深色模式 (Dark Theme) */
+html[data-theme="dark"] {
+  --bg-canvas: #0E1418;
+  --bg-surface: #172128;
+  --bg-subtle: #1F2C35;
+  --ink-primary: #EDF2F4;
+  --ink-secondary: #B6C3CA;
+  --ink-muted: #8B9CA5;
+  --border-hairline: #2C3C47;
+  --accent-teal: #24A19C;
+  --accent-teal-hover: #1D8580;
+  --accent-teal-soft: #143638;
+  --accent-amber: #F0934D;
+  --accent-amber-soft: #362417;
+  --accent-navy: #6CA0DC;
+}
+
+html[data-theme="dark"] .topbar {
+  background: rgba(23, 33, 40, 0.94);
+}
+
+html[data-theme="dark"] .nav-tab[data-tab="home"] { background: #1F2C35; border-color: #344754; color: #DCE6EB; }
+html[data-theme="dark"] .nav-tab[data-tab="itinerary"] { background: #132C2E; border-color: #1F4A4D; color: #7EE0DC; }
+html[data-theme="dark"] .nav-tab[data-tab="nearby"] { background: #132B1E; border-color: #214B35; color: #7EE0A5; }
+html[data-theme="dark"] .nav-tab[data-tab="restaurants"] { background: #312014; border-color: #543620; color: #F7B17B; }
+html[data-theme="dark"] .nav-tab[data-tab="map"] { background: #142438; border-color: #234066; color: #8AC0FF; }
+html[data-theme="dark"] .nav-tab[data-tab="notes"] { background: #211938; border-color: #3A2C63; color: #C1AFFF; }
+
+html[data-theme="dark"] .home-tile--itinerary { background: #132C2E; border-color: #1F4A4D; }
+html[data-theme="dark"] .home-tile--nearby { background: #132B1E; border-color: #214B35; }
+html[data-theme="dark"] .home-tile--restaurants { background: #312014; border-color: #543620; }
+html[data-theme="dark"] .home-tile--map { background: #142438; border-color: #234066; }
+html[data-theme="dark"] .home-tile--notes { background: #211938; border-color: #3A2C63; }
+html[data-theme="dark"] .home-tile--import { background: #33191D; border-color: #5C2B32; }
+
+html[data-theme="dark"] .meta-box { background: #142438; border-left-color: #5B9BF0; }
+html[data-theme="dark"] .meta-box--hotel { background: #201C36; border-left-color: #9282E8; }
+
+html[data-theme="dark"] .overview-row { background: #172128; }
+html[data-theme="dark"] .overview-row:nth-child(even) { background: #1B2730; }
+html[data-theme="dark"] .rest-pill-btn { background: #2B1E14; border-color: #C86D28; color: #F7B17B; }
+html[data-theme="dark"] .today-food-box { background: #172128; }
+html[data-theme="dark"] .day-mini-map-box { background: #172128; border-color: #2C3C47; }
+html[data-theme="dark"] .day-mini-map-caption { background: #1B2730; color: #B6C3CA; }
+
+html[data-theme="dark"] .timeline-item--spot { background: #13282A; border-color: #1E4447; }
+html[data-theme="dark"] .timeline-item--food { background: #2C1E14; border-color: #4D3320; }
+html[data-theme="dark"] .timeline-item--hotel { background: #162233; border-color: #253A57; }
+html[data-theme="dark"] .timeline-item--transport { background: #1E272D; border-color: #303F48; }
+html[data-theme="dark"] .slide-transit-pill { background: #143638; border-color: #24686B; color: #8DE5E2; }
+
+html[data-theme="dark"] .filter-row--cat { background: #132C2E; }
+html[data-theme="dark"] .filter-row--dist { background: #142438; }
+html[data-theme="dark"] .filter-row--price { background: #312014; }
+html[data-theme="dark"] .filter-row--tag { background: #211938; }
+
+html[data-theme="dark"] .info-card--food { background: #221B16; }
+html[data-theme="dark"] .info-card--spot { background: #152224; }
+html[data-theme="dark"] .info-card--rest { background: #15221B; }
+html[data-theme="dark"] .info-card--hotel { background: #161F2B; }
+html[data-theme="dark"] .note-card { background: #1E192E; }
+
+html[data-theme="dark"] .map-pin-label,
+html[data-theme="dark"] .map-transit-label {
+  background: rgba(23, 33, 40, 0.94);
+  color: #EDF2F4;
+  border-color: #3A4D59;
+}
+
 .home-tile:hover {
   border-color: var(--accent-teal);
   transform: translateY(-2px);

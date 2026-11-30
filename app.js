@@ -1,6 +1,7 @@
 const STORAGE_KEY = "travel_ai_db_v1";
 const SETTINGS_KEY = "travel_ai_settings_v1";
 const LAST_STATE_KEY = "travel_ai_last_state_v1";
+const THEME_KEY = "travel_ai_theme_v1";
 
 let db = loadDB();
 let settings = loadSettings();
@@ -27,11 +28,20 @@ let nearbyState = {
 
 // ---- Init ----
 document.addEventListener("DOMContentLoaded", () => {
+  applyTheme(localStorage.getItem(THEME_KEY) || "light");
   restoreLastState();
   bindEvents();
   renderAll();
   renderWelcomeAI();
 });
+
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+  const btn = document.getElementById("btnThemeToggle");
+  if (btn) btn.textContent = isDark ? "☀️ 淺色" : "🌙 深色";
+  localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+}
 
 function saveLastState() {
   try {
@@ -194,6 +204,10 @@ function bindEvents() {
   document.getElementById("btnSaveAddItem").addEventListener("click", saveAddItem);
 
   document.getElementById("btnExport").addEventListener("click", exportJSON);
+  document.getElementById("btnThemeToggle").addEventListener("click", () => {
+    const cur = document.documentElement.getAttribute("data-theme") || "light";
+    applyTheme(cur === "dark" ? "light" : "dark");
+  });
 
   document.getElementById("openClaude").addEventListener("click", () => {
     const trip = getCurrentTrip();
