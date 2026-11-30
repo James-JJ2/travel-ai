@@ -566,8 +566,10 @@ function initDayMiniMaps(filteredDays, trip) {
     }
 
     const m = L.map(el, { zoomControl: true, scrollWheelZoom: false }).setView([pts[0].lat, pts[0].lng], 12);
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: "&copy; OSM"
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+      attribution: "&copy; OpenStreetMap &copy; CARTO",
+      subdomains: "abcd",
+      maxZoom: 19
     }).addTo(m);
 
     const latlngs = [];
@@ -684,8 +686,10 @@ function initLeafletMap(trip) {
   }
 
   leafletMap = L.map("tripMap").setView(trip.center || [13.7367, 100.5331], trip.zoom || 12);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution: "&copy; OpenStreetMap contributors"
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+    attribution: "&copy; OpenStreetMap &copy; CARTO",
+    subdomains: "abcd",
+    maxZoom: 19
   }).addTo(leafletMap);
 
   const bounds = [];
