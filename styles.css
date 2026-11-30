@@ -373,18 +373,197 @@ a:hover {
 
 .day-body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 330px;
-  gap: 14px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  gap: 16px;
   align-items: start;
 }
 
-.day-mini-map-box {
-  background: var(--bg-canvas);
+/* 參考簡報風格：行程總覽表 */
+.overview-table-card {
+  background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.overview-table-head {
+  background: #0F1B2B;
+  color: #fff;
+  padding: 10px 16px;
+  display: grid;
+  grid-template-columns: 150px 1fr 1.1fr;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.overview-row {
+  display: grid;
+  grid-template-columns: 150px 1fr 1.1fr;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-hairline);
+  align-items: center;
+  background: #fff;
+}
+
+.overview-row:nth-child(even) {
+  background: #F9FAFB;
+}
+
+.overview-day-pill {
+  border: none;
+  border-radius: 8px;
+  padding: 7px 10px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.overview-day-pill--odd { background: #8F2424; }
+.overview-day-pill--even { background: #0F6E6E; }
+
+.rest-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #FFF9F4;
+  border: 1.5px solid #D97724;
+  color: #9A440B;
+  border-radius: 7px;
+  padding: 4px 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  margin: 2px 4px 2px 0;
+}
+
+.rest-pill-btn:hover {
+  background: #FDEBD9;
+  text-decoration: none;
+}
+
+/* 參考簡報風格：左側緊湊時間軸列 + 路程膠囊 + 今日餐廳導航黑框 */
+.slide-timeline-row {
+  display: grid;
+  grid-template-columns: 32px 60px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--border-hairline);
+}
+
+.slide-num-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 12.5px;
+  display: grid;
+  place-items: center;
+}
+
+.slide-transit-pill {
+  border: 1px solid #9EC5C3;
+  background: #F0F9F8;
+  color: #0B5555;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.today-food-box {
+  margin-top: 12px;
+  border: 1.5px solid #D97724;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.today-food-header {
+  background: #0F1B2B;
+  color: #fff;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.today-food-grid {
+  padding: 10px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* 參考簡報風格：右側路線圖深藍框 */
+.day-mini-map-box {
+  background: #fff;
+  border: 1px solid #C3D7F2;
   border-radius: var(--radius-md);
   overflow: hidden;
   position: sticky;
   top: 76px;
+  box-shadow: var(--shadow-sm);
+}
+
+.day-map-header {
+  background: #0F1B2B;
+  color: #fff;
+  padding: 9px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.day-map-route-btn {
+  background: #D97724;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.day-map-route-btn:hover {
+  background: #B85F15;
+  color: #fff;
+  text-decoration: none;
+}
+
+.day-map-chain {
+  background: #1C2B3B;
+  color: #E2E8F0;
+  padding: 6px 12px;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+@media (max-width: 960px) {
+  .overview-table-head,
+  .overview-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .slide-timeline-row {
+    grid-template-columns: 28px 54px 1fr;
+  }
+  .slide-transit-pill {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
 }
 
 .day-mini-map {

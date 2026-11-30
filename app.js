@@ -398,51 +398,117 @@ function renderItinerary(container) {
 
   const filteredDays = days.filter((d) => selectedDay === "all" || String(d.day) === selectedDay);
 
+  // 行程總覽表（僅在顯示全部天數且無搜尋時顯示）
+  const overviewHtml =
+    selectedDay === "all" && !searchQuery
+      ? `
+    <div class="overview-table-card">
+      <div class="overview-table-head">
+        <div>行程日期（點開路線）</div>
+        <div>當日核心景點（中英對照）</div>
+        <div>收錄圖鑑餐廳（點擊直達 Google 地圖）</div>
+      </div>
+      ${days
+        .map((d) => {
+          const dayRests = (trip.restaurants || []).filter((r) => r.day === d.day);
+          const pillCls = d.day % 2 === 1 ? "overview-day-pill--odd" : "overview-day-pill--even";
+          return `
+            <div class="overview-row">
+              <button class="overview-day-pill ${pillCls}" onclick="setDayFilter('${d.day}')">第${d.day}天 ${esc(d.date)}</button>
+              <div style="font-size:13.5px; font-weight:600; color:var(--ink-primary);">${esc(d.title)}</div>
+              <div>
+                ${dayRests.length
+                  ? dayRests
+                      .map(
+                        (r) =>
+                          `<a class="rest-pill-btn" href="${mapsUrl(r.mapQuery || r.englishName || r.name)}" target="_blank" rel="noopener">▸ ${esc(r.name)}</a>`
+                      )
+                      .join("")
+                  : '<span style="font-size:12.5px; color:var(--ink-muted);">自由探索／飯店用餐</span>'}
+              </div>
+            </div>
+          `;
+        })
+        .join("")}
+    </div>
+  `
+      : "";
+
   const daysHtml = filteredDays
     .map((d) => {
       const items = (d.items || []).filter((it) => matchesSearch(it.name, it.notes, it.transit));
       if (searchQuery && items.length === 0) return "";
       const routeUrl = buildDayRouteUrl(d.items || []);
+      const dayRests = (trip.restaurants || []).filter((r) => r.day === d.day);
+      const pillBg = d.day % 2 === 1 ? "#8F2424" : "#0F6E6E";
+      const routeChain = items.map((it, i) => `${i + 1}. ${it.name}`).join(" → ");
 
       return `
         <div class="day-card">
           <div class="day-header">
-            <h3 class="day-title"><span class="day-badge">DAY ${d.day} · ${esc(d.date)}</span>${esc(d.title)}</h3>
+            <h3 class="day-title">
+              <span class="day-badge" style="background:${pillBg}; color:#fff; padding:5px 12px;">第${d.day}天 ${esc(d.date)}</span>
+              ${esc(d.title)}
+            </h3>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              ${routeUrl ? `<a class="btn btn-sm btn-primary" href="${routeUrl}" target="_blank" rel="noopener">🧭 開啟整日 Google 路線</a>` : ""}
               <button class="btn btn-sm" onclick="askAIAbout('Day ${d.day} (${escAttr(d.title)}) 的時間安排與交通建議')">✨ 問 AI 這天</button>
             </div>
           </div>
           <div class="day-body">
-            <div class="timeline">
-              ${items
-                .map(
-                  (it, idx) => `
-                <div class="timeline-item timeline-item--${esc(it.type || "spot")}">
-                  <div class="item-time"><span style="display:inline-block; background:var(--ink-primary); color:#fff; width:18px; height:18px; border-radius:50%; text-align:center; line-height:18px; font-size:11px; margin-right:4px;">${idx + 1}</span>${esc(it.time || "--:--")}</div>
-                  <div>
-                    <div class="item-head">
-                      <span class="item-name">${esc(it.name)}</span>
-                      <span class="type-tag type-${esc(it.type || "spot")}">${typeLabel(it.type)}</span>
-                    </div>
-                    ${it.transit ? `<div class="item-transit">🚌 ${esc(it.transit)}</div>` : ""}
-                    ${it.notes ? `<div class="item-notes">${esc(it.notes)}</div>` : ""}
-                    <div class="item-actions">
-                      <a class="btn btn-sm" href="${mapsUrl(it.mapQuery || it.name)}" target="_blank" rel="noopener">📍 Google 地圖</a>
-                      <button class="btn btn-sm" onclick="askAIAbout('${escAttr(trip.destination + " " + it.name)} 最新營業資訊、必看/必點推薦與注意事項')">✨ 問內建 AI</button>
-                      <a class="btn btn-sm" href="${chatgptUrl(trip.destination + "「" + it.name + "」最新評價、營業時間與必吃必玩推薦？")}" target="_blank" rel="noopener">💬 ChatGPT</a>
-                      <button class="btn btn-sm" onclick="openGeminiSingle('${escAttr(trip.destination + "「" + it.name + "」最新評價、營業時間與必吃必玩推薦？")}')">♊ Gemini</button>
-                    </div>
+            <div>
+              <div class="timeline">
+                ${items
+                  .map((it, idx) => {
+                    const badgeBg =
+                      it.type === "food" ? "#C86D28" : it.type === "hotel" ? "#8F2424" : it.type === "transport" ? "#4E5E63" : "#0F6E6E";
+                    const badgeTxt = it.type === "food" || it.type === "hotel" ? "飯" : idx + 1;
+                    return `
+                    <div class="slide-timeline-row timeline-item--${esc(it.type || "spot")}">
+                      <div class="slide-num-badge" style="background:${badgeBg};">${badgeTxt}</div>
+                      <div class="item-time" style="padding-top:0;">${esc(it.time || "--:--")}</div>
+                      <div>
+                        <div class="item-name" style="font-size:14.5px;">${esc(it.name)}</div>
+                        ${it.notes ? `<div class="item-notes" style="font-size:12.5px; margin-top:2px;">${esc(it.notes)}</div>` : ""}
+                        <div class="item-actions" style="margin-top:5px;">
+                          <a class="btn btn-sm" href="${mapsUrl(it.mapQuery || it.name)}" target="_blank" rel="noopener">📍 地圖</a>
+                          <button class="btn btn-sm" onclick="askAIAbout('${escAttr(trip.destination + " " + it.name)} 最新營業資訊、必看/必點推薦與注意事項')">✨ 問 AI</button>
+                          <a class="btn btn-sm" href="${chatgptUrl(trip.destination + "「" + it.name + "」最新評價與攻略")}" target="_blank" rel="noopener">💬 GPT</a>
+                        </div>
+                      </div>
+                      ${it.transit ? `<div class="slide-transit-pill">${esc(it.transit)}</div>` : "<div></div>"}
+                    </div>`;
+                  })
+                  .join("")}
+              </div>
+
+              ${
+                dayRests.length
+                  ? `
+                <div class="today-food-box">
+                  <div class="today-food-header">▸ 今日餐廳快速導航（點擊開啟 Google 地圖）</div>
+                  <div class="today-food-grid">
+                    ${dayRests
+                      .map(
+                        (r) =>
+                          `<a class="rest-pill-btn" href="${mapsUrl(r.mapQuery || r.englishName || r.name)}" target="_blank" rel="noopener">▸ ${esc(r.name)}</a>`
+                      )
+                      .join("")}
                   </div>
                 </div>`
-                )
-                .join("")}
+                  : ""
+              }
             </div>
+
             <div class="day-mini-map-box">
+              <div class="day-map-header">
+                <span>✦ 第${d.day}天 ${esc(d.date)} 路線與路程圖</span>
+                ${routeUrl ? `<a class="day-map-route-btn" href="${routeUrl}" target="_blank" rel="noopener">▸ 開啟整日路線導航</a>` : ""}
+              </div>
+              <div class="day-map-chain">【第${d.day}天 路程總覽】${esc(routeChain)}</div>
               <div id="dayMap-${d.day}" class="day-mini-map"></div>
               <div class="day-mini-map-caption">
-                <span>🗺️ Day ${d.day} 動線圖（1 → ${items.length}）</span>
-                ${routeUrl ? `<a href="${routeUrl}" target="_blank" rel="noopener" style="font-weight:700;">導航全線 ↗</a>` : ""}
+                <span>🟢 景點 ・ 🟠 美食 ・ 🔵 飯店 ・ --- 動線</span>
+                <span>點擊編號看詳情</span>
               </div>
             </div>
           </div>
@@ -479,7 +545,7 @@ function renderItinerary(container) {
     </div>
   `;
 
-  container.innerHTML = filterHtml + (daysHtml || '<div class="day-card">找不到符合搜尋條件的行程。</div>') + candidatesHtml;
+  container.innerHTML = filterHtml + overviewHtml + (daysHtml || '<div class="day-card">找不到符合搜尋條件的行程。</div>') + candidatesHtml;
   setTimeout(() => initDayMiniMaps(filteredDays, trip), 30);
 }
 
