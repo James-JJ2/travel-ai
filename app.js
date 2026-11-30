@@ -425,7 +425,7 @@ function renderItinerary(container) {
         ${candidates
           .map(
             (c) => `
-          <div class="info-card info-card--${esc(p.kind)}">
+          <div class="info-card info-card--spot">
             <div>
               <span class="type-tag type-spot">${esc(c.category || "備選")}</span>
               <h3 style="margin-top:6px;">${esc(c.name)}</h3>
@@ -467,7 +467,7 @@ function renderRestaurants(container) {
       ${restaurants
         .map(
           (r) => `
-        <div class="info-card">
+        <div class="info-card info-card--food">
           <div>
             <div style="display:flex; justify-content:space-between; gap:6px; align-items:center;">
               <span class="type-tag type-food">${r.day ? `Day ${r.day}` : "推薦美食"}</span>
