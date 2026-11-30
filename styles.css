@@ -1238,6 +1238,70 @@ html[data-theme="dark"] .map-transit-label {
   border-color: #3A4D59;
 }
 
+/* 手機版空間優化：頂部可往上捲出畫面、橫向滑動精簡、可收合航班住宿與工具列 */
+.mobile-only-btn {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    position: static;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .mobile-only-btn {
+    display: inline-flex;
+  }
+  .topbar.mobile-collapsed .trip-switcher,
+  .topbar.mobile-collapsed .topbar-actions {
+    display: none;
+  }
+  .trip-switcher {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .trip-pill {
+    white-space: nowrap;
+    padding: 4px 10px;
+    font-size: 12.5px;
+  }
+  .search-box input {
+    width: 145px;
+    font-size: 12.5px;
+    padding: 5px 10px;
+  }
+  .app-layout {
+    padding: 10px 10px 32px;
+    gap: 12px;
+  }
+  .trip-hero {
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .trip-hero h1 {
+    font-size: 18px;
+  }
+  .trip-meta-grid.mobile-hidden {
+    display: none;
+  }
+  .nav-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-tab {
+    white-space: nowrap;
+    padding: 6px 11px;
+    font-size: 13px;
+  }
+}
+
 .home-tile:hover {
   border-color: var(--accent-teal);
   transform: translateY(-2px);

@@ -93,6 +93,13 @@ function goHome() {
   navigateTo("home", "all", currentTripId, true);
 }
 
+function toggleHeroMeta(btn) {
+  const grid = document.getElementById("tripMetaGrid");
+  if (!grid) return;
+  const hidden = grid.classList.toggle("mobile-hidden");
+  btn.textContent = hidden ? "✈️ 展開航班/住宿" : "🔼 收合航班/住宿";
+}
+
 function syncActiveTabUI() {
   document.querySelectorAll(".nav-tab").forEach((b) => {
     b.classList.toggle("active", b.dataset.tab === currentTab);
@@ -170,6 +177,11 @@ function bindEvents() {
 
   document.getElementById("btnBack").addEventListener("click", goBack);
   document.getElementById("btnHome").addEventListener("click", goHome);
+  document.getElementById("btnMobileCollapse").addEventListener("click", () => {
+    const bar = document.querySelector(".topbar");
+    const collapsed = bar.classList.toggle("mobile-collapsed");
+    document.getElementById("btnMobileCollapse").textContent = collapsed ? "🔽 展開選單" : "🔼 收合選單";
+  });
 
   document.getElementById("btnImportAny").addEventListener("click", () => {
     document.getElementById("importAnyFile").value = "";
@@ -330,11 +342,12 @@ function renderTripHero() {
         <p class="trip-subtitle">${esc(trip.destination)} ・ ${esc(trip.dates)} ・ ${esc(trip.subtitle || "")}</p>
       </div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn btn-sm mobile-only-btn" onclick="toggleHeroMeta(this)">✈️ 航班/住宿</button>
         <button class="btn btn-sm" onclick="askAIAbout('${escAttr(trip.title)} 整體行程最新建議與避雷')">✨ AI 健檢行程</button>
         <button class="btn btn-sm" onclick="resetToDefaultData()" title="載入檔案預設資料">🔄 重置同步檔案</button>
       </div>
     </div>
-    <div class="trip-meta-grid">
+    <div id="tripMetaGrid" class="trip-meta-grid mobile-hidden">
       <div class="meta-box">
         <div class="meta-box-title">✈️ 航班資訊</div>
         ${flightsHtml || '<div class="meta-line">尚未設定航班</div>'}
