@@ -798,6 +798,53 @@ a:hover {
   color: #1D6B42;
 }
 
+.nav-history-btns {
+  display: inline-flex;
+  gap: 5px;
+  margin-left: 6px;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.home-tile {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+  box-shadow: var(--shadow-sm);
+}
+
+.home-tile:hover {
+  border-color: var(--accent-teal);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.home-tile-icon {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.home-tile-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-bottom: 4px;
+}
+
+.home-tile-desc {
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
 @media (max-width: 1080px) {
   .app-layout {
     grid-template-columns: 1fr;

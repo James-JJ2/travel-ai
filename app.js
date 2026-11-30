@@ -1,11 +1,13 @@
 const STORAGE_KEY = "travel_ai_db_v1";
 const SETTINGS_KEY = "travel_ai_settings_v1";
+const LAST_STATE_KEY = "travel_ai_last_state_v1";
 
 let db = loadDB();
 let settings = loadSettings();
 let currentTripId = db.trips[0]?.id || "";
-let currentTab = "itinerary";
+let currentTab = "home";
 let selectedDay = "all";
+let navHistory = [];
 let searchQuery = "";
 let leafletMap = null;
 let addModalMode = "note"; // "note" | "candidate"
@@ -24,10 +26,67 @@ let nearbyState = {
 
 // ---- Init ----
 document.addEventListener("DOMContentLoaded", () => {
+  restoreLastState();
   bindEvents();
   renderAll();
   renderWelcomeAI();
 });
+
+function saveLastState() {
+  try {
+    localStorage.setItem(
+      LAST_STATE_KEY,
+      JSON.stringify({ tripId: currentTripId, tab: currentTab, day: selectedDay })
+    );
+  } catch {}
+}
+
+function restoreLastState() {
+  try {
+    const raw = localStorage.getItem(LAST_STATE_KEY);
+    if (!raw) return;
+    const st = JSON.parse(raw);
+    if (st.tripId && db.trips.some((t) => t.id === st.tripId)) currentTripId = st.tripId;
+    if (st.tab) currentTab = st.tab;
+    if (st.day) selectedDay = st.day;
+  } catch {}
+}
+
+function navigateTo(tab, day = selectedDay, tripId = currentTripId, recordHistory = true) {
+  if (recordHistory && (tab !== currentTab || day !== selectedDay || tripId !== currentTripId)) {
+    navHistory.push({ tripId: currentTripId, tab: currentTab, day: selectedDay });
+    if (navHistory.length > 30) navHistory.shift();
+  }
+  currentTripId = tripId;
+  currentTab = tab;
+  selectedDay = day;
+  saveLastState();
+  syncActiveTabUI();
+  renderAll();
+}
+
+function goBack() {
+  if (navHistory.length === 0) {
+    return showToast("已經在最早的頁面了，可點「🏠 首頁」返回首頁");
+  }
+  const prev = navHistory.pop();
+  currentTripId = prev.tripId;
+  currentTab = prev.tab;
+  selectedDay = prev.day;
+  saveLastState();
+  syncActiveTabUI();
+  renderAll();
+}
+
+function goHome() {
+  navigateTo("home", "all", currentTripId, true);
+}
+
+function syncActiveTabUI() {
+  document.querySelectorAll(".nav-tab").forEach((b) => {
+    b.classList.toggle("active", b.dataset.tab === currentTab);
+  });
+}
 
 function loadDB() {
   const fallback = window.TRAVEL_AI_DEFAULT_DATA || { version: "1.0.0", trips: [] };
@@ -79,12 +138,20 @@ function bindEvents() {
 
   document.querySelectorAll(".nav-tab").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".nav-tab").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      currentTab = btn.dataset.tab;
-      renderTabContent();
+      navigateTo(btn.dataset.tab, selectedDay, currentTripId, true);
     });
   });
+
+  document.getElementById("btnBack").addEventListener("click", goBack);
+  document.getElementById("btnHome").addEventListener("click", goHome);
+
+  document.getElementById("btnImportAny").addEventListener("click", () => {
+    document.getElementById("importAnyFile").value = "";
+    document.getElementById("importPasteText").value = "";
+    openModal("importModal");
+  });
+  document.getElementById("btnConfirmImport").addEventListener("click", handleImportConfirm);
+  document.getElementById("importAnyFile").addEventListener("change", handleAnyFileSelect);
 
   document.getElementById("btnSettings").addEventListener("click", () => {
     document.getElementById("geminiKeyInput").value = settings.apiKey || "";
@@ -105,7 +172,6 @@ function bindEvents() {
   document.getElementById("btnSaveAddItem").addEventListener("click", saveAddItem);
 
   document.getElementById("btnExport").addEventListener("click", exportJSON);
-  document.getElementById("importFile").addEventListener("change", importJSON);
 
   document.getElementById("openChatGPT").addEventListener("click", () => {
     const trip = getCurrentTrip();
@@ -143,6 +209,7 @@ function bindEvents() {
 
 // ---- Render ----
 function renderAll() {
+  syncActiveTabUI();
   renderTripSwitcher();
   renderTripHero();
   renderTabContent();
@@ -157,9 +224,7 @@ function renderTripSwitcher() {
     btn.className = `trip-pill ${trip.id === currentTripId ? "active" : ""}`;
     btn.textContent = trip.title;
     btn.onclick = () => {
-      currentTripId = trip.id;
-      selectedDay = "all";
-      renderAll();
+      navigateTo(currentTab, "all", trip.id, true);
       renderWelcomeAI();
     };
     container.appendChild(btn);
@@ -221,11 +286,70 @@ function renderTripHero() {
 
 function renderTabContent() {
   const container = document.getElementById("tabContent");
-  if (currentTab === "itinerary") renderItinerary(container);
+  if (currentTab === "home") renderHomeTab(container);
+  else if (currentTab === "itinerary") renderItinerary(container);
   else if (currentTab === "nearby") renderNearbyTab(container);
   else if (currentTab === "restaurants") renderRestaurants(container);
   else if (currentTab === "map") renderMapTab(container);
   else if (currentTab === "notes") renderNotesTab(container);
+}
+
+function renderHomeTab(container) {
+  const trip = getCurrentTrip();
+  const daysCount = (trip.days || []).length;
+  const restCount = (trip.restaurants || []).length;
+  const restSpotCount = (trip.restSpots || []).length;
+  const notesCount = (trip.aiNotes || []).length;
+
+  container.innerHTML = `
+    <div class="day-card" style="margin-bottom:14px;">
+      <div class="day-header" style="border-bottom:none; margin-bottom:4px; padding-bottom:0;">
+        <h3 class="day-title">✨ ${esc(trip.title)} — 出國旅遊快速入口</h3>
+        <span style="font-size:12.5px; color:var(--ink-muted);">下次開啟 Chrome 將自動回到您最後瀏覽的頁面</span>
+      </div>
+      <p style="margin:6px 0 0; font-size:13.5px; color:var(--ink-secondary);">
+        潔淨首頁模式：選擇下方功能卡片立即出發，或隨時點上方「⬅️ 上一頁 / 🏠 首頁」切換。
+      </p>
+    </div>
+
+    <div class="home-grid">
+      <button class="home-tile" onclick="navigateTo('itinerary', 'all')">
+        <div class="home-tile-icon">📅</div>
+        <div class="home-tile-title">每日行程規劃（${daysCount} 天）</div>
+        <div class="home-tile-desc">查看每日時間軸、交通轉乘、備選清單與整日路線導航</div>
+      </button>
+
+      <button class="home-tile" onclick="navigateTo('nearby', 'all')">
+        <div class="home-tile-icon">🧭</div>
+        <div class="home-tile-title">周遭可用資源（複合篩選）</div>
+        <div class="home-tile-desc">依 GPS 或地點，複選距離・價格・餐廳・景點・${restSpotCount} 處休息點</div>
+      </button>
+
+      <button class="home-tile" onclick="navigateTo('restaurants', 'all')">
+        <div class="home-tile-icon">🍜</div>
+        <div class="home-tile-title">餐廳美食圖鑑（${restCount} 家）</div>
+        <div class="home-tile-desc">評分、營業時間、必點招牌菜與一鍵 Google 地圖</div>
+      </button>
+
+      <button class="home-tile" onclick="navigateTo('map', 'all')">
+        <div class="home-tile-icon">🗺️</div>
+        <div class="home-tile-title">互動地圖總覽</div>
+        <div class="home-tile-desc">綠點景點・橘點美食・藍點住宿，一眼掌握全島/全城位置</div>
+      </button>
+
+      <button class="home-tile" onclick="navigateTo('notes', 'all')">
+        <div class="home-tile-icon">🧠</div>
+        <div class="home-tile-title">AI 累計知識庫（${notesCount} 筆）</div>
+        <div class="home-tile-desc">免簽、換匯、禁忌與所有 AI 查詢累積的旅遊筆記</div>
+      </button>
+
+      <button class="home-tile" onclick="document.getElementById('btnImportAny').click()">
+        <div class="home-tile-icon">📥</div>
+        <div class="home-tile-title">匯入 AI 推薦 / 各種檔案</div>
+        <div class="home-tile-desc">旅行中請 AI 推薦新行程後，直接貼上或選檔匯入</div>
+      </button>
+    </div>
+  `;
 }
 
 function renderItinerary(container) {
@@ -519,6 +643,13 @@ function renderChatMessages() {
       saveBtn.textContent = "💾 存入知識庫";
       saveBtn.onclick = () => saveAIResponseToNotes(m.text);
       act.appendChild(saveBtn);
+
+      const impBtn = document.createElement("button");
+      impBtn.className = "btn btn-sm btn-primary";
+      impBtn.textContent = "➕ 匯入行程/備選";
+      impBtn.onclick = () => openImportWithText(m.text);
+      act.appendChild(impBtn);
+
       div.appendChild(act);
     }
     box.appendChild(div);
@@ -603,8 +734,7 @@ function saveAIResponseToNotes(text) {
 
 // ---- Modals & CRUD ----
 function setDayFilter(val) {
-  selectedDay = String(val);
-  renderTabContent();
+  navigateTo(currentTab, String(val), currentTripId, true);
 }
 
 function openModal(id) {
@@ -701,6 +831,98 @@ function exportJSON() {
   a.click();
   URL.revokeObjectURL(url);
   showToast("已匯出 trips.json！放入 data/ 資料夾並執行同步即可跨裝置更新。");
+}
+
+function openImportWithText(text) {
+  document.getElementById("importAnyFile").value = "";
+  document.getElementById("importPasteText").value = text || "";
+  openModal("importModal");
+}
+
+function handleAnyFileSelect(e) {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const content = String(reader.result || "");
+    if (file.name.toLowerCase().endsWith(".json")) {
+      try {
+        const parsed = JSON.parse(content);
+        if (parsed && Array.isArray(parsed.trips)) {
+          db = parsed;
+          currentTripId = db.trips[0]?.id || "";
+          saveDB();
+          closeModal("importModal");
+          renderAll();
+          showToast(`已成功從 ${file.name} 匯入完整旅遊資料庫！`);
+          return;
+        }
+      } catch {}
+    }
+    const cleanText = file.name.toLowerCase().match(/\.html?$/)
+      ? content.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
+      : content;
+    document.getElementById("importPasteText").value = `[檔案：${file.name}]\n` + cleanText;
+    showToast(`已讀取 ${file.name}，請選擇匯入目標位置後按確認！`);
+  };
+  reader.readAsText(file, "UTF-8");
+}
+
+function handleImportConfirm() {
+  const raw = document.getElementById("importPasteText").value.trim();
+  const target = document.getElementById("importTarget").value;
+  if (!raw) return showToast("請先選擇檔案或貼上 AI 推薦內容");
+
+  const trip = getCurrentTrip();
+  const lines = raw
+    .split(/\r?\n/)
+    .map((l) => l.replace(/^[-*•\d.\s]+/, "").trim())
+    .filter(Boolean);
+
+  if (target === "note") {
+    if (!trip.aiNotes) trip.aiNotes = [];
+    trip.aiNotes.unshift({
+      id: `note-${Date.now()}`,
+      title: lines[0]?.slice(0, 40) || "匯入的旅遊資料",
+      date: new Date().toISOString().slice(0, 10),
+      source: "檔案 / AI 推薦匯入",
+      content: raw
+    });
+    showToast("已存入「AI 累計知識庫」！");
+  } else if (target === "candidate") {
+    if (!trip.candidates) trip.candidates = [];
+    const items = lines.slice(0, 12);
+    items.forEach((line) => {
+      trip.candidates.push({
+        name: line.slice(0, 60),
+        category: "AI 推薦匯入",
+        notes: line.length > 60 ? line : "旅行中匯入的推薦備選",
+        mapQuery: `${trip.destination} ${line.slice(0, 40)}`
+      });
+    });
+    showToast(`已將 ${items.length} 筆推薦加入「備選清單」！`);
+  } else if (target.startsWith("day")) {
+    const dayNum = Number(target.replace("day", ""));
+    const dayObj = (trip.days || []).find((d) => d.day === dayNum) || trip.days?.[0];
+    if (dayObj) {
+      const items = lines.slice(0, 10);
+      items.forEach((line) => {
+        dayObj.items.push({
+          time: "彈性",
+          name: line.slice(0, 50),
+          type: "spot",
+          transit: "AI 推薦匯入",
+          notes: line,
+          mapQuery: `${trip.destination} ${line.slice(0, 40)}`
+        });
+      });
+      showToast(`已將 ${items.length} 筆行程加入 Day ${dayObj.day}！`);
+    }
+  }
+
+  saveDB();
+  closeModal("importModal");
+  renderTabContent();
 }
 
 function importJSON(e) {

@@ -15,6 +15,10 @@
     <div class="brand">
       <div class="brand-mark">旅</div>
       <span>旅遊AI 跨裝置助理</span>
+      <div class="nav-history-btns">
+        <button id="btnBack" class="btn btn-sm" title="回到上一頁">⬅️ 上一頁</button>
+        <button id="btnHome" class="btn btn-sm" title="回到潔淨首頁">🏠 首頁</button>
+      </div>
     </div>
 
     <div id="tripSwitcher" class="trip-switcher"></div>
@@ -23,12 +27,9 @@
       <div class="search-box">
         <input id="globalSearch" type="search" placeholder="搜尋景點、餐廳、筆記..." />
       </div>
-      <button id="btnExport" class="btn" title="匯出完整資料以同步到 GitHub 或 Google Drive">💾 匯出資料</button>
-      <label class="btn" title="匯入 JSON 備份">
-        📂 匯入
-        <input id="importFile" type="file" accept=".json" hidden />
-      </label>
-      <button id="btnSettings" class="btn btn-primary">⚙️ AI 設定</button>
+      <button id="btnImportAny" class="btn btn-primary" title="匯入各種檔案或 AI 推薦行程">📥 匯入檔案/AI推薦</button>
+      <button id="btnExport" class="btn" title="匯出完整資料以同步到 GitHub 或 Google Drive">💾 匯出</button>
+      <button id="btnSettings" class="btn">⚙️ AI 設定</button>
     </div>
   </header>
 
@@ -37,6 +38,7 @@
       <div id="tripHero" class="trip-hero"></div>
 
       <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab" data-tab="home">🏠 首頁</button>
         <button class="nav-tab active" data-tab="itinerary">📅 行程規劃與備選</button>
         <button class="nav-tab" data-tab="nearby">🧭 周遭可用資源</button>
         <button class="nav-tab" data-tab="restaurants">🍜 餐廳美食圖鑑</button>
@@ -144,6 +146,38 @@
       <div style="display:flex; justify-content:flex-end; gap:8px;">
         <button class="btn" onclick="closeModal('addItemModal')">取消</button>
         <button id="btnSaveAddItem" class="btn btn-primary">儲存並累計</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import Any File / AI Recommendation Modal -->
+  <div id="importModal" class="modal-backdrop">
+    <div class="modal" style="max-width:560px;">
+      <h3>📥 匯入各種檔案 或 AI 推薦行程</h3>
+      <div class="form-group">
+        <label>方式一：選擇本機檔案（支援 .json / .txt / .md / .csv / .html）</label>
+        <input id="importAnyFile" type="file" accept=".json,.txt,.md,.csv,.html,.htm" />
+      </div>
+      <div class="form-group">
+        <label>方式二：直接貼上 AI 推薦的行程 / 餐廳 / 攻略文字</label>
+        <textarea id="importPasteText" rows="5" placeholder="把 ChatGPT / Gemini 推薦給您的行程或餐廳貼在這裡（支援多行文字，會自動整理匯入）..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>匯入目標位置</label>
+        <select id="importTarget">
+          <option value="candidate">📌 加入「可能去的備選清單」</option>
+          <option value="day1">📅 加入 Day 1 行程</option>
+          <option value="day2">📅 加入 Day 2 行程</option>
+          <option value="day3">📅 加入 Day 3 行程</option>
+          <option value="day4">📅 加入 Day 4 行程</option>
+          <option value="day5">📅 加入 Day 5 行程</option>
+          <option value="day6">📅 加入 Day 6 行程</option>
+          <option value="note">🧠 存入「AI 累計知識庫」</option>
+        </select>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn" onclick="closeModal('importModal')">取消</button>
+        <button id="btnConfirmImport" class="btn btn-primary">確認匯入目前行程</button>
       </div>
     </div>
   </div>
