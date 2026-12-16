@@ -1704,3 +1704,246 @@ html[data-theme="dark"] .info-hotel-name {
     max-width: 100%;
   }
 }
+
+/* ===== 手機大字版（6 吋左右手機，字放大、按鈕好點） ===== */
+@media (max-width: 768px) {
+  body {
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  /* 頂部 */
+  .topbar {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    font-size: 19px;
+  }
+  .btn,
+  .btn-sm {
+    font-size: 16px;
+    padding: 8px 10px;
+    min-height: 42px;
+  }
+  .trip-pill {
+    font-size: 16.5px;
+    padding: 9px 14px;
+  }
+  .search-box input {
+    padding: 10px 14px;
+  }
+
+  /* 行程標題區 */
+  .trip-hero {
+    padding: 16px;
+  }
+  .trip-hero h1 {
+    font-size: 24px;
+  }
+  .trip-subtitle {
+    font-size: 16.5px;
+    line-height: 1.6;
+  }
+  .info-seg {
+    font-size: 17px;
+    min-height: 54px;
+    padding: 8px 2px;
+  }
+  .info-item {
+    padding: 14px;
+  }
+  .info-item-head {
+    font-size: 18.5px;
+  }
+  .info-tag {
+    font-size: 14.5px;
+    padding: 3px 10px;
+  }
+  .info-line {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink-primary);
+  }
+  .info-muted,
+  .info-hint,
+  .info-empty {
+    font-size: 15px;
+  }
+  .info-hotel-name {
+    font-size: 18px;
+  }
+  .info-hotel summary::after {
+    font-size: 15px;
+  }
+  .info-day-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .info-day-chip {
+    font-size: 17.5px;
+    padding: 10px 4px;
+  }
+  .info-day-chip small {
+    font-size: 14.5px;
+  }
+
+  /* 分頁與日期 */
+  .nav-tab {
+    font-size: 17px;
+    padding: 10px 14px;
+  }
+  .day-chip {
+    font-size: 17px;
+    padding: 9px 14px;
+  }
+
+  /* 首頁功能卡：改成一張一列，字放大 */
+  .home-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .home-tile {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: center;
+    text-align: left;
+    padding: 14px;
+  }
+  .home-tile-icon {
+    grid-row: span 2;
+    font-size: 31.5px;
+    margin: 0;
+  }
+  .home-tile-title {
+    font-size: 19px;
+  }
+  .home-tile-desc {
+    font-size: 16px;
+  }
+
+  /* 行程內容 */
+  .day-title {
+    font-size: 19.5px;
+    line-height: 1.45;
+  }
+  .day-badge,
+  .overview-day-pill {
+    font-size: 17px !important;
+  }
+  .overview-table-head {
+    font-size: 16.5px;
+  }
+  .overview-row > div {
+    font-size: 17.5px !important;
+  }
+  .rest-pill-btn {
+    font-size: 16.5px;
+    padding: 8px 12px;
+  }
+  .slide-timeline-row {
+    grid-template-columns: 32px minmax(0, 1fr);
+    row-gap: 4px;
+  }
+  .slide-num-badge {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+  }
+  .slide-timeline-row .item-time {
+    font-size: 18px !important;
+    font-weight: 700;
+    align-self: center;
+  }
+  .slide-timeline-row > div:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+  .item-name {
+    font-size: 19px !important;
+    line-height: 1.45;
+  }
+  .item-notes {
+    font-size: 16.5px !important;
+    line-height: 1.6;
+    color: var(--ink-primary);
+  }
+  .slide-transit-pill {
+    font-size: 16px;
+  }
+  .today-food-header,
+  .day-map-header,
+  .day-map-chain {
+    font-size: 16.5px;
+  }
+  .day-mini-map {
+    height: 280px;
+  }
+
+  /* 其他分頁內嵌的小字，一律至少 15px */
+  #tabContent [style*="font-size"] {
+    font-size: max(16px, 1em) !important;
+  }
+  .info-card h3 {
+    font-size: 19px;
+  }
+  .info-meta,
+  .type-tag {
+    font-size: 16px;
+  }
+
+  /* AI 面板 */
+  .ai-panel h2 {
+    font-size: 20px;
+  }
+  .prompt-chip {
+    font-size: 16px;
+    padding: 8px 12px;
+  }
+  .ai-input-area textarea {
+    font-size: 17px;
+  }
+}
+
+/* ===== 淺色色塊：不同資訊用不同底色（淺色模式） ===== */
+html:not([data-theme="dark"]) .info-seg--flights { background: #EAF2FC; border-color: #C3D7F2; color: #1D4B86; }
+html:not([data-theme="dark"]) .info-seg--hotels  { background: #F3EFFB; border-color: #D6C9F2; color: #4B3291; }
+html:not([data-theme="dark"]) .info-seg--dates   { background: #EAF6EF; border-color: #BCE2CC; color: #1D6B42; }
+html:not([data-theme="dark"]) .info-seg--flights.active { background: #24599A; border-color: #24599A; color: #fff; }
+html:not([data-theme="dark"]) .info-seg--hotels.active  { background: #5B3EA6; border-color: #5B3EA6; color: #fff; }
+html:not([data-theme="dark"]) .info-seg--dates.active   { background: #1D6B42; border-color: #1D6B42; color: #fff; }
+
+html:not([data-theme="dark"]) .info-flight { background: #F2F7FD; border-color: #C3D7F2; border-left: 5px solid #24599A; }
+html:not([data-theme="dark"]) .info-flight .info-tag { background: #DCE8F8; color: #1D4B86; }
+html:not([data-theme="dark"]) .info-flight .info-tag--return { background: #FDE9D7; color: #8F4713; }
+
+html:not([data-theme="dark"]) .info-hotel { background: #F7F4FD; border-color: #D6C9F2; border-left: 5px solid #5B3EA6; }
+html:not([data-theme="dark"]) .info-hotel summary::after { color: #5B3EA6; }
+
+html:not([data-theme="dark"]) .info-day-chip { background: #F2FAF5; border-color: #BCE2CC; }
+html:not([data-theme="dark"]) .info-day-chip.active { background: #1D6B42; border-color: #1D6B42; color: #fff; }
+html:not([data-theme="dark"]) .info-day-detail { background: #F2FAF5; border-color: #BCE2CC; border-left: 5px solid #1D6B42; }
+
+.btn-weather { background: #FFF4CC; border-color: #F0D47A; color: #7A5500; font-weight: 600; }
+.btn-weather:hover { background: #FFEBA8; }
+html[data-theme="dark"] .btn-weather { background: #3A3112; border-color: #6B5A1E; color: #F5D77A; }
+
+/* 行程總覽：單數天淺紅、雙數天淺綠 */
+html:not([data-theme="dark"]) .overview-row:has(.overview-day-pill--odd)  { background: #FBF1F1; }
+html:not([data-theme="dark"]) .overview-row:has(.overview-day-pill--even) { background: #EEF7F6; }
+
+/* 每日標題列淺色底 */
+html:not([data-theme="dark"]) .day-card > .day-header {
+  background: #F6F4EE;
+  margin: -4px -4px 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+}
+
+/* 行程標題區的小標籤 */
+html:not([data-theme="dark"]) .trip-hero { background: linear-gradient(180deg, #F3FAF9 0%, #FFFFFF 70%); }

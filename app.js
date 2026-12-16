@@ -349,7 +349,7 @@ function setTripInfoDay(dayNum) {
 
 function renderTripInfoSection(trip) {
   const seg = (key, label) =>
-    `<button class="info-seg ${tripInfoTab === key ? "active" : ""}" onclick="setTripInfoTab('${key}')" aria-expanded="${tripInfoTab === key}">${label}</button>`;
+    `<button class="info-seg info-seg--${key} ${tripInfoTab === key ? "active" : ""}" onclick="setTripInfoTab('${key}')" aria-expanded="${tripInfoTab === key}">${label}</button>`;
 
   let panel = "";
   if (tripInfoTab === "flights") panel = renderFlightsPanel(trip);
@@ -374,7 +374,7 @@ function renderFlightsPanel(trip) {
   return flights
     .map(
       (f) => `
-      <div class="info-item">
+      <div class="info-item info-flight">
         <div class="info-item-head">
           <span class="info-tag ${f.direction === "回程" ? "info-tag--return" : ""}">${esc(f.direction || "航班")}</span>
           <strong>${esc(f.flightNo || "")}</strong>
@@ -439,7 +439,7 @@ function renderDatesPanel(trip) {
         <div class="info-item-head"><strong>第${chosen.day}天 ・ ${esc(fullDate)}</strong></div>
         <div class="info-line">${esc(chosen.title || "")}</div>
         <div class="info-actions">
-          <a class="btn btn-sm btn-primary" href="${weatherSearchUrl(trip, chosen)}" target="_blank" rel="noopener">🌤️ 查當天天氣</a>
+          <a class="btn btn-sm btn-weather" href="${weatherSearchUrl(trip, chosen)}" target="_blank" rel="noopener">🌤️ 查當天天氣</a>
           <a class="btn btn-sm" href="${weatherForecastUrl(trip)}" target="_blank" rel="noopener">🌦️ 當地 10 天預報</a>
           <button class="btn btn-sm" onclick="navigateTo('itinerary', '${chosen.day}')">📅 看這天行程</button>
         </div>
@@ -627,7 +627,7 @@ function renderItinerary(container) {
               ${esc(d.title)}
             </h3>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <a class="btn btn-sm" href="${weatherSearchUrl(trip, d)}" target="_blank" rel="noopener">🌤️ 當天天氣</a>
+              <a class="btn btn-sm btn-weather" href="${weatherSearchUrl(trip, d)}" target="_blank" rel="noopener">🌤️ 當天天氣</a>
               <button class="btn btn-sm" onclick="askAIAbout('Day ${d.day} (${escAttr(d.title)}) 的時間安排與交通建議')">✨ 問 AI 這天</button>
             </div>
           </div>
