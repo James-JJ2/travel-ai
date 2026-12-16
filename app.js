@@ -299,6 +299,7 @@ function renderTripSwitcher() {
     btn.className = `trip-pill ${trip.id === currentTripId ? "active" : ""}`;
     btn.textContent = trip.title;
     btn.onclick = () => {
+      if (trip.id !== currentTripId) tripInfoDay = null;
       navigateTo(currentTab, "all", trip.id, true);
       renderWelcomeAI();
     };
@@ -317,47 +318,174 @@ function renderTripHero() {
   if (!trip) return;
   const hero = document.getElementById("tripHero");
 
-  const flightsHtml = (trip.flights || [])
-    .map(
-      (f) =>
-        `<div class="meta-line"><strong>${esc(f.direction)}</strong> ${esc(f.airline)} ${esc(f.flightNo)}｜${esc(f.route)}</div>`
-    )
-    .join("");
-
-  const hotelsHtml = (trip.hotels || [])
-    .map(
-      (h) =>
-        `<div class="meta-line">
-          <strong>${esc(h.nights || "住宿")}</strong>：
-          <a href="${mapsUrl(h.mapQuery || h.name)}" target="_blank" rel="noopener">${esc(h.name)}</a>
-          <span style="color:var(--ink-muted)">(${esc(h.notes || "")})</span>
-        </div>`
-    )
-    .join("");
-
   hero.innerHTML = `
     <div class="trip-hero-top">
       <div>
         <h1>${esc(trip.title)}</h1>
         <p class="trip-subtitle">${esc(trip.destination)} ・ ${esc(trip.dates)} ・ ${esc(trip.subtitle || "")}</p>
       </div>
-      <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button class="btn btn-sm mobile-only-btn" onclick="toggleHeroMeta(this)">✈️ 航班/住宿</button>
+      <div class="trip-hero-actions">
         <button class="btn btn-sm" onclick="askAIAbout('${escAttr(trip.title)} 整體行程最新建議與避雷')">✨ AI 健檢行程</button>
         <button class="btn btn-sm" onclick="resetToDefaultData()" title="載入檔案預設資料">🔄 重置同步檔案</button>
       </div>
     </div>
-    <div id="tripMetaGrid" class="trip-meta-grid mobile-hidden">
-      <div class="meta-box">
-        <div class="meta-box-title">✈️ 航班資訊</div>
-        ${flightsHtml || '<div class="meta-line">尚未設定航班</div>'}
+    ${renderTripInfoSection(trip)}
+  `;
+}
+
+// ---- 行程資訊：班機／飯店／日期（含當日天氣連結） ----
+let tripInfoTab = null; // null | "flights" | "hotels" | "dates"
+let tripInfoDay = null; // 已選的第幾天（數字）
+
+function setTripInfoTab(tab) {
+  tripInfoTab = tripInfoTab === tab ? null : tab;
+  renderTripHero();
+}
+
+function setTripInfoDay(dayNum) {
+  tripInfoDay = Number(dayNum);
+  renderTripHero();
+}
+
+function renderTripInfoSection(trip) {
+  const seg = (key, label) =>
+    `<button class="info-seg ${tripInfoTab === key ? "active" : ""}" onclick="setTripInfoTab('${key}')" aria-expanded="${tripInfoTab === key}">${label}</button>`;
+
+  let panel = "";
+  if (tripInfoTab === "flights") panel = renderFlightsPanel(trip);
+  else if (tripInfoTab === "hotels") panel = renderHotelsPanel(trip);
+  else if (tripInfoTab === "dates") panel = renderDatesPanel(trip);
+
+  return `
+    <div class="trip-info">
+      <div class="trip-info-tabs" role="tablist">
+        ${seg("flights", "✈️ 班機資訊")}
+        ${seg("hotels", "🏨 飯店資訊")}
+        ${seg("dates", "📅 日期資訊")}
       </div>
-      <div class="meta-box meta-box--hotel">
-        <div class="meta-box-title">🏨 住宿資訊（點擊開啟地圖）</div>
-        ${hotelsHtml || '<div class="meta-line">尚未設定飯店</div>'}
-      </div>
+      ${panel ? `<div class="trip-info-panel">${panel}</div>` : ""}
     </div>
   `;
+}
+
+function renderFlightsPanel(trip) {
+  const flights = trip.flights || [];
+  if (!flights.length) return '<div class="info-empty">這個行程尚未設定班機。</div>';
+  return flights
+    .map(
+      (f) => `
+      <div class="info-item">
+        <div class="info-item-head">
+          <span class="info-tag ${f.direction === "回程" ? "info-tag--return" : ""}">${esc(f.direction || "航班")}</span>
+          <strong>${esc(f.flightNo || "")}</strong>
+          <span class="info-muted">${esc(f.airline || "")}</span>
+        </div>
+        ${f.date ? `<div class="info-line">📅 ${esc(f.date)}</div>` : ""}
+        ${f.route ? `<div class="info-line">🛫 ${esc(f.route)}</div>` : ""}
+        ${f.duration ? `<div class="info-line">⏱️ ${esc(f.duration)}</div>` : ""}
+        <div class="info-actions">
+          <a class="btn btn-sm" href="${googleSearchUrl((f.flightNo || "") + " 航班動態")}" target="_blank" rel="noopener">🔎 查航班即時動態</a>
+        </div>
+      </div>`
+    )
+    .join("");
+}
+
+function renderHotelsPanel(trip) {
+  const hotels = trip.hotels || [];
+  if (!hotels.length) return '<div class="info-empty">這個行程尚未設定飯店。</div>';
+  return `
+    <div class="info-hint">點飯店名稱展開，可開啟 Google 地圖。</div>
+    ${hotels
+      .map(
+        (h) => `
+      <details class="info-item info-hotel">
+        <summary>
+          <span class="info-hotel-name">🏨 ${esc(h.name)}</span>
+          ${h.nights ? `<span class="info-muted">${esc(h.nights)}</span>` : ""}
+        </summary>
+        ${h.address ? `<div class="info-line">📍 ${esc(h.address)}</div>` : ""}
+        ${h.notes ? `<div class="info-line">📝 ${esc(h.notes)}</div>` : ""}
+        <div class="info-actions">
+          <a class="btn btn-sm btn-primary" href="${mapsUrl(h.mapQuery || h.name)}" target="_blank" rel="noopener">📍 開啟 Google 地圖</a>
+          <a class="btn btn-sm" href="${googleSearchUrl(h.mapQuery || h.name)}" target="_blank" rel="noopener">🔎 Google 搜尋飯店</a>
+        </div>
+      </details>`
+      )
+      .join("")}
+  `;
+}
+
+function renderDatesPanel(trip) {
+  const days = trip.days || [];
+  if (!days.length) return '<div class="info-empty">這個行程尚未設定日期。</div>';
+  const chosen = days.find((d) => d.day === tripInfoDay);
+
+  const chips = days
+    .map(
+      (d) =>
+        `<button class="info-day-chip ${chosen && chosen.day === d.day ? "active" : ""}" onclick="setTripInfoDay(${d.day})">
+          <span>第${d.day}天</span><small>${esc(d.date)}</small>
+        </button>`
+    )
+    .join("");
+
+  let detail = '<div class="info-hint">請先選擇日期，就會出現當天的天氣與行程按鈕。</div>';
+  if (chosen) {
+    const ymd = tripDayYMD(trip, chosen);
+    const fullDate = ymd ? `${ymd.y}/${pad2(ymd.m)}/${pad2(ymd.d)}` : chosen.date;
+    detail = `
+      <div class="info-item info-day-detail">
+        <div class="info-item-head"><strong>第${chosen.day}天 ・ ${esc(fullDate)}</strong></div>
+        <div class="info-line">${esc(chosen.title || "")}</div>
+        <div class="info-actions">
+          <a class="btn btn-sm btn-primary" href="${weatherSearchUrl(trip, chosen)}" target="_blank" rel="noopener">🌤️ 查當天天氣</a>
+          <a class="btn btn-sm" href="${weatherForecastUrl(trip)}" target="_blank" rel="noopener">🌦️ 當地 10 天預報</a>
+          <button class="btn btn-sm" onclick="navigateTo('itinerary', '${chosen.day}')">📅 看這天行程</button>
+        </div>
+        <div class="info-muted info-small">天氣預報通常只能查到約 10 天內；日期還太遠時，會先顯示目前的預報。</div>
+      </div>`;
+  }
+
+  return `<div class="info-day-grid">${chips}</div>${detail}`;
+}
+
+function pad2(n) {
+  return String(n).padStart(2, "0");
+}
+
+// 由行程起始日期推算每一天的年/月/日（可跨年）
+function tripDayYMD(trip, dayObj) {
+  const start = String(trip.dates || "").match(/(\d{4})\s*[\/\-.]\s*(\d{1,2})\s*[\/\-.]\s*(\d{1,2})/);
+  const md = String(dayObj.date || "").match(/(\d{1,2})\s*\/\s*(\d{1,2})/);
+  if (!start || !md) return null;
+  const startY = Number(start[1]);
+  const startM = Number(start[2]);
+  const m = Number(md[1]);
+  const d = Number(md[2]);
+  return { y: m < startM ? startY + 1 : startY, m, d };
+}
+
+function tripPlaceName(trip) {
+  return String(trip.destination || trip.title || "").split(/[（(]/)[0].trim();
+}
+
+function googleSearchUrl(q) {
+  return `https://www.google.com/search?q=${encodeURIComponent(q || "")}`;
+}
+
+function weatherSearchUrl(trip, dayObj) {
+  const ymd = tripDayYMD(trip, dayObj);
+  const when = ymd ? `${ymd.y}年${ymd.m}月${ymd.d}日` : dayObj.date || "";
+  return googleSearchUrl(`${tripPlaceName(trip)} 天氣 ${when}`);
+}
+
+function weatherForecastUrl(trip) {
+  const c = trip.center;
+  if (Array.isArray(c) && c.length === 2) {
+    return `https://weather.com/zh-TW/weather/tenday/l/${Number(c[0]).toFixed(3)},${Number(c[1]).toFixed(3)}`;
+  }
+  return googleSearchUrl(`${tripPlaceName(trip)} 10天天氣預報`);
 }
 
 function renderTabContent() {
@@ -499,6 +627,7 @@ function renderItinerary(container) {
               ${esc(d.title)}
             </h3>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <a class="btn btn-sm" href="${weatherSearchUrl(trip, d)}" target="_blank" rel="noopener">🌤️ 當天天氣</a>
               <button class="btn btn-sm" onclick="askAIAbout('Day ${d.day} (${escAttr(d.title)}) 的時間安排與交通建議')">✨ 問 AI 這天</button>
             </div>
           </div>
