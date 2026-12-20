@@ -1947,3 +1947,73 @@ html:not([data-theme="dark"]) .day-card > .day-header {
 
 /* 行程標題區的小標籤 */
 html:not([data-theme="dark"]) .trip-hero { background: linear-gradient(180deg, #F3FAF9 0%, #FFFFFF 70%); }
+
+/* ===== AI 助理改為浮動按鈕＋抽屜（行程與地圖佔滿寬度） ===== */
+body .app-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+body .ai-panel {
+  position: fixed;
+  top: auto;
+  right: 20px;
+  bottom: 84px;
+  width: min(400px, calc(100vw - 24px));
+  max-height: min(680px, calc(100vh - 120px));
+  z-index: 900;
+  display: none;
+}
+body .ai-panel.open {
+  display: flex;
+}
+.ai-panel .ai-messages {
+  min-height: 160px;
+}
+.ai-panel-close {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  border-radius: 999px;
+  width: 26px;
+  height: 26px;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+.ai-panel-close:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+.ai-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 901;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--accent-teal, #0f766e);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+}
+.ai-fab:hover {
+  filter: brightness(1.08);
+}
+.ai-fab.active {
+  background: var(--ink-primary, #333);
+}
+@media (max-width: 768px) {
+  body .ai-panel {
+    right: 12px;
+    left: 12px;
+    width: auto;
+    bottom: 76px;
+    max-height: calc(100vh - 110px);
+  }
+  .ai-fab {
+    right: 14px;
+    bottom: 14px;
+    padding: 11px 16px;
+  }
+}

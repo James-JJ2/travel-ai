@@ -270,6 +270,15 @@ function bindEvents() {
     });
   });
 
+  // AI 助理改為浮動按鈕：預設收起，點按鈕才展開
+  const aiPanel = document.getElementById("aiPanel");
+  const aiFab = document.getElementById("btnAIFab");
+  aiFab.addEventListener("click", () => setAIPanelOpen(!aiPanel.classList.contains("open")));
+  document.getElementById("btnCloseAIPanel").addEventListener("click", () => setAIPanelOpen(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && aiPanel.classList.contains("open")) setAIPanelOpen(false);
+  });
+
   document.getElementById("btnSendAI").addEventListener("click", sendAIMessage);
   document.getElementById("aiInput").addEventListener("keydown", (e) => {
     if (e.key === "Enter" && !e.shiftKey) {
@@ -1049,10 +1058,25 @@ function renderChatMessages() {
   box.scrollTop = box.scrollHeight;
 }
 
+function setAIPanelOpen(open) {
+  const panel = document.getElementById("aiPanel");
+  const fab = document.getElementById("btnAIFab");
+  if (!panel || !fab) return;
+  panel.classList.toggle("open", open);
+  fab.classList.toggle("active", open);
+  fab.setAttribute("aria-expanded", open ? "true" : "false");
+  fab.textContent = open ? "✕ 收起 AI" : "✨ AI 助理";
+  if (open) {
+    const box = document.getElementById("aiMessages");
+    if (box) box.scrollTop = box.scrollHeight;
+  }
+}
+
 async function sendAIMessage() {
   const input = document.getElementById("aiInput");
   const question = input.value.trim();
   if (!question) return;
+  setAIPanelOpen(true);
 
   const useClaude = settings.provider === "claude";
   const activeKey = useClaude ? settings.claudeKey : settings.apiKey;

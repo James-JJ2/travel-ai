@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="styles.css?v=20261220a" />
+  <link rel="stylesheet" href="styles.css?v=20261220b" />
 </head>
 <body>
   <header class="topbar">
@@ -54,10 +54,13 @@
       <div id="tabContent"></div>
     </section>
 
-    <aside class="ai-panel" aria-label="AI 旅遊助理">
+    <aside id="aiPanel" class="ai-panel" aria-label="AI 旅遊助理">
       <div class="ai-panel-header">
         <h2>✨ AI 旅遊助理</h2>
-        <span id="aiStatusBadge" style="font-size:12px; opacity:0.85;">未設定 Key</span>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="aiStatusBadge" style="font-size:12px; opacity:0.85;">未設定 Key</span>
+          <button id="btnCloseAIPanel" class="ai-panel-close" type="button" title="收起 AI 助理" aria-label="收起 AI 助理">✕</button>
+        </div>
       </div>
 
       <div class="ai-quick-links">
@@ -84,6 +87,8 @@
       </div>
     </aside>
   </main>
+
+  <button id="btnAIFab" class="ai-fab" type="button" title="開啟 AI 旅遊助理" aria-controls="aiPanel" aria-expanded="false">✨ AI 助理</button>
 
   <!-- Settings Modal -->
   <div id="settingsModal" class="modal-backdrop">
@@ -232,7 +237,7 @@
   <div id="toast" class="toast"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="data/trips-data.js?v=20261220a"></script>
-  <script src="app.js?v=20261220a"></script>
+  <script src="data/trips-data.js?v=20261220b"></script>
+  <script src="app.js?v=20261220b"></script>
 </body>
 </html>
