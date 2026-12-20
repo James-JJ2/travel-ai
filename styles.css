@@ -2017,3 +2017,12 @@ body .ai-panel.open {
     padding: 11px 16px;
   }
 }
+
+/* ===== 上方標題列不固定：往下捲時跟著捲走，不擋畫面 ===== */
+body .topbar {
+  position: relative;
+  top: auto;
+}
+body .day-mini-map-box {
+  top: 12px;
+}
