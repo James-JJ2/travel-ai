@@ -106,6 +106,27 @@ function syncActiveTabUI() {
   });
 }
 
+// 專案資料版本更新時：用新版行程取代同 id 的舊行程，保留使用者自己新增的行程與 AI 筆記
+function mergeNewDefaults(saved, fallback) {
+  const merged = structuredClone(fallback);
+  const ids = new Set(merged.trips.map((t) => t.id));
+  merged.trips.forEach((t) => {
+    const old = saved.trips.find((s) => s.id === t.id);
+    if (!old || !Array.isArray(old.aiNotes)) return;
+    const noteIds = new Set((t.aiNotes || []).map((n) => n.id));
+    t.aiNotes = (t.aiNotes || []).concat(old.aiNotes.filter((n) => !noteIds.has(n.id)));
+  });
+  saved.trips.forEach((s) => {
+    if (!ids.has(s.id)) merged.trips.push(s);
+  });
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+  } catch (e) {
+    console.warn("localStorage save failed:", e);
+  }
+  return merged;
+}
+
 function loadDB() {
   const fallback = window.TRAVEL_AI_DEFAULT_DATA || { version: "1.0.0", trips: [] };
   try {
@@ -113,6 +134,9 @@ function loadDB() {
     if (saved) {
       const parsed = JSON.parse(saved);
       if (parsed && Array.isArray(parsed.trips) && parsed.trips.length > 0) {
+        if (fallback.version && parsed.version !== fallback.version) {
+          return mergeNewDefaults(parsed, fallback);
+        }
         return parsed;
       }
     }

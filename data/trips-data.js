@@ -1,11 +1,11 @@
 window.TRAVEL_AI_DEFAULT_DATA = {
-  "version": "1.0.0",
-  "lastUpdated": "2026-11-30T13:55:00+08:00",
+  "version": "1.1.0",
+  "lastUpdated": "2026-12-20T21:00:00+08:00",
   "trips": [
     {
       "id": "phu-quoc-2026",
-      "title": "2026 越南富國島六天五夜",
-      "subtitle": "星宇直飛・野生動物園・奇幻樂園・香島跨海纜車",
+      "title": "2026 越南富國島六天五夜（旅行社團體）",
+      "subtitle": "星宇直飛・野生動物園・奇幻樂園・大世界・香島跨海纜車｜團號 26SVD23JXA",
       "destination": "富國島 (Phu Quoc, Vietnam)",
       "dates": "2026/12/23 (三) – 2026/12/28 (一)",
       "center": [
@@ -19,7 +19,7 @@ window.TRAVEL_AI_DEFAULT_DATA = {
           "date": "2026/12/23 (三)",
           "airline": "星宇航空",
           "flightNo": "JX705",
-          "route": "台北桃園 (TPE) 15:00 → 富國島 (PQC) 18:00",
+          "route": "台北桃園 (TPE) 14:40 → 富國島 (PQC) 17:40",
           "duration": "約 4 小時"
         },
         {
@@ -27,70 +27,56 @@ window.TRAVEL_AI_DEFAULT_DATA = {
           "date": "2026/12/28 (一)",
           "airline": "星宇航空",
           "flightNo": "JX706",
-          "route": "富國島 (PQC) 19:00 → 台北桃園 (TPE) 23:35",
-          "duration": "約 3.5 小時"
+          "route": "富國島 (PQC) 18:40 → 台北桃園 (TPE) 23:20",
+          "duration": "約 3 小時 40 分"
         }
       ],
       "hotels": [
         {
-          "name": "富國島珍珠度假村 (Vinpearl Resort & Spa Phú Quốc)",
-          "nights": "第 1–2 晚（選項 A）",
-          "address": "Bãi Dài, Gành Dầu, Phú Quốc",
-          "notes": "緊鄰動物園與奇幻樂園，5,000 ㎡ 戶外泳池，有接駁車。",
-          "lat": 10.3358,
-          "lng": 103.8542,
-          "mapQuery": "Vinpearl Resort & Spa Phu Quoc"
+          "name": "Wyndham Grand Phu Quoc",
+          "nights": "第 1–3 晚（12/23、24、25）",
+          "address": "Bai Dai Area, Ganh Dau, Phu Quoc",
+          "notes": "北島 Bãi Dài，走路 1–3 分鐘到富國大世界，離珍珠奇幻樂園約 1 公里。電話 +84-297-369-1555。",
+          "lat": 10.3285,
+          "lng": 103.8573,
+          "mapQuery": "Wyndham Grand Phu Quoc"
         },
         {
-          "name": "富國島星灣皇冠假日酒店 (Crowne Plaza Phu Quoc Starbay)",
-          "nights": "第 1–2 晚（選項 B）",
-          "address": "Khu Du Lịch Bãi Dài, Gành Dầu",
-          "notes": "Google 4.8 分，IHG 集團 2021 開幕，海灘餐廳看日落極佳。",
-          "lat": 10.3512,
-          "lng": 103.8495,
-          "mapQuery": "Crowne Plaza Phu Quoc Starbay"
-        },
-        {
-          "name": "富國島諾富特度假酒店 (Novotel Phu Quoc Resort)",
-          "nights": "第 3–5 晚（選項 A）",
-          "address": "Đường Bào, Dương Tơ（長灘 Bãi Trường）",
-          "notes": "距機場約 7 公里，旁邊是 Sonasea 夜市，南下纜車、去機場最方便。",
-          "lat": 10.1419,
-          "lng": 103.9792,
-          "mapQuery": "Novotel Phu Quoc Resort"
-        },
-        {
-          "name": "富國島莫凡彼度假村 (Mövenpick Resort Waverly Phú Quốc)",
-          "nights": "第 3–5 晚（選項 B）",
-          "address": "Ông Lang Beach, Cửa Dương",
-          "notes": "海灘安靜、日落美、下午有巧克力時光，有接駁車往大世界。",
-          "lat": 10.2704,
-          "lng": 103.9277,
-          "mapQuery": "Movenpick Resort Waverly Phu Quoc"
+          "name": "Premier Residences Phu Quoc Emerald Bay",
+          "nights": "第 4–5 晚（12/26、27）",
+          "address": "Kem Beach, An Thoi, Phu Quoc",
+          "notes": "南島 Kem Beach，Accor 雅高管理；無邊際泳池、直通沙灘、多間餐廳。電話 +84-297-392-7777。",
+          "lat": 10.039,
+          "lng": 104.019,
+          "mapQuery": "Premier Residences Phu Quoc Emerald Bay"
         }
       ],
       "days": [
         {
           "day": 1,
           "date": "12/23 (三)",
-          "title": "星宇直飛富國島、陽東海景海鮮晚餐、入住北島度假村",
+          "title": "桃園二航集合、星宇直飛富國島、入住北島 Wyndham Grand",
           "items": [
             {
-              "time": "15:00",
-              "name": "桃園機場搭星宇 JX705 直飛富國島",
+              "time": "12:10",
+              "name": "桃園機場第二航廈 星宇團體櫃台集合",
               "type": "transport",
-              "transit": "飛行約 4 小時",
-              "notes": "持中華民國護照直飛富國島享 30 天免簽（護照效期需 6 個月以上）。",
-              "lat": 10.1698,
-              "lng": 103.9931,
-              "mapQuery": "Phu Quoc International Airport"
+              "transit": "",
+              "notes": "與領隊余遠德（0916-551-612）會合辦理報到。出發前要完成 PAI 入境線上申報。"
             },
             {
-              "time": "18:00",
+              "time": "14:40",
+              "name": "星宇 JX705 直飛富國島",
+              "type": "transport",
+              "transit": "飛行約 4 小時",
+              "notes": "包機形式，遇天候可能延後起飛。"
+            },
+            {
+              "time": "17:40",
               "name": "富國島國際機場 (PQC) 入境",
               "type": "spot",
               "transit": "通關約 30 分",
-              "notes": "出關可用 Grab 或綠色 Xanh SM 電動計程車。",
+              "notes": "當地時間，比台灣慢 1 小時。",
               "lat": 10.1698,
               "lng": 103.9931,
               "mapQuery": "Phu Quoc International Airport",
@@ -100,38 +86,35 @@ window.TRAVEL_AI_DEFAULT_DATA = {
               ]
             },
             {
-              "time": "18:50",
-              "name": "Xin Chào 海鮮餐廳",
+              "time": "晚上",
+              "name": "晚餐：★小卷米粉＋每人一杯飲料",
               "type": "food",
-              "transit": "車程約 20 分",
-              "notes": "陽東海景第一排迎賓晚餐，活海鮮秤重計價先確認價格。",
-              "lat": 10.2117,
-              "lng": 103.9585,
-              "mapQuery": "Xin Chao Seafood Restaurant Phu Quoc"
+              "transit": "團體專車",
+              "notes": "團體餐。"
             },
             {
-              "time": "20:30",
-              "name": "入住北島珍珠度假村 / 皇冠假日",
+              "time": "晚上",
+              "name": "入住 Wyndham Grand Phu Quoc",
               "type": "hotel",
               "transit": "車程約 40 分",
-              "notes": "辦理入住休息。",
-              "lat": 10.3358,
-              "lng": 103.8542,
-              "mapQuery": "Vinpearl Resort & Spa Phu Quoc"
+              "notes": "北島 Bãi Dài，連住 3 晚。",
+              "lat": 10.3285,
+              "lng": 103.8573,
+              "mapQuery": "Wyndham Grand Phu Quoc"
             }
           ]
         },
         {
           "day": 2,
           "date": "12/24 (四)",
-          "title": "珍珠野生動物園、長頸鹿餐廳、珍珠奇幻樂園",
+          "title": "珍珠野生動物園、港式點心、富國大世界貢多拉、竹之傳奇",
           "items": [
             {
-              "time": "09:00",
+              "time": "上午",
               "name": "珍珠野生動物園 (Vinpearl Safari)",
               "type": "spot",
               "transit": "車程約 10 分",
-              "notes": "建議先排遊獵巴士（看犀牛、獅子、老虎），再逛步行區與餵食長頸鹿、大象。",
+              "notes": "含遊園電瓶車與 Safari 遊獵巴士，近看犀牛、獅子、老虎，可餵長頸鹿、大象。",
               "lat": 10.3401,
               "lng": 103.8777,
               "mapQuery": "Vinpearl Safari Phu Quoc",
@@ -141,21 +124,70 @@ window.TRAVEL_AI_DEFAULT_DATA = {
               ]
             },
             {
-              "time": "11:45",
-              "name": "長頸鹿餐廳 (Giraffe Restaurant)",
+              "time": "中午",
+              "name": "午餐：港式點心吃到飽",
               "type": "food",
-              "transit": "園內步行約 5 分",
-              "notes": "11:30 前入座較不擠，可邊用餐邊看長頸鹿走過窗前。",
-              "lat": 10.3415,
-              "lng": 103.8791,
-              "mapQuery": "Giraffe Restaurant Vinpearl Safari Phu Quoc"
+              "transit": "",
+              "notes": "含每人一罐啤酒或飲料。"
             },
             {
-              "time": "13:30",
+              "time": "下午",
+              "name": "富國大世界不夜城 (Grand World)＋貢多拉遊船",
+              "type": "spot",
+              "transit": "車程約 10 分",
+              "notes": "貢多拉約 10–15 分、當代藝術城市公園。水舞聲光秀 8/21–12/30 暫停，看不到。",
+              "lat": 10.3264,
+              "lng": 103.8617,
+              "mapQuery": "Grand World Phu Quoc",
+              "priceTier": "free",
+              "tags": [
+                "人氣推薦"
+              ]
+            },
+            {
+              "time": "下午",
+              "name": "竹之傳奇 (Bamboo Legend)",
+              "type": "spot",
+              "transit": "步行約 5 分",
+              "notes": "全竹造巨型建築，中午進室內拍拱頂光影、躲太陽。",
+              "lat": 10.3272,
+              "lng": 103.8612,
+              "mapQuery": "Bamboo Legend Grand World Phu Quoc",
+              "priceTier": "mid",
+              "tags": [
+                "人氣推薦"
+              ]
+            },
+            {
+              "time": "晚上",
+              "name": "晚餐：中越式風味餐",
+              "type": "food",
+              "transit": "",
+              "notes": "含每人一罐啤酒或飲料；飯店就在大世界旁，飯後可再逛。"
+            },
+            {
+              "time": "晚上",
+              "name": "回 Wyndham Grand Phu Quoc",
+              "type": "hotel",
+              "transit": "步行約 1–3 分",
+              "notes": "",
+              "lat": 10.3285,
+              "lng": 103.8573,
+              "mapQuery": "Wyndham Grand Phu Quoc"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "date": "12/25 (五)",
+          "title": "珍珠奇幻樂園一整天（含龍捲風水上樂園）、海鮮塔晚餐",
+          "items": [
+            {
+              "time": "全天",
               "name": "珍珠奇幻樂園 (VinWonders)",
               "type": "spot",
-              "transit": "車程約 15 分",
-              "notes": "越南版迪士尼：童話城堡、巨型海龜水族館（美人魚表演）、水上樂園。",
+              "transit": "車程約 5 分",
+              "notes": "歐風城堡大街、海龜水族館－海王宮殿、探險世界／魔法世界、龍捲風水上樂園。午餐樂園內享用。",
               "lat": 10.3359,
               "lng": 103.8633,
               "mapQuery": "VinWonders Phu Quoc",
@@ -166,83 +198,65 @@ window.TRAVEL_AI_DEFAULT_DATA = {
               ]
             },
             {
-              "time": "18:00",
-              "name": "琥珀沙灘俱樂部 (Amber Sands Beach Club)",
-              "type": "food",
-              "transit": "車程約 15 分",
-              "notes": "皇冠假日海灘餐廳，17:30 前到可看北島日落（建議先訂位）。",
-              "lat": 10.3512,
-              "lng": 103.8495,
-              "mapQuery": "Amber Sands Beach Club Crowne Plaza Phu Quoc"
-            }
-          ]
-        },
-        {
-          "day": 3,
-          "date": "12/25 (五)",
-          "title": "富國大世界、貢多拉遊船、竹之傳奇、夜市與水舞秀",
-          "items": [
-            {
-              "time": "10:00",
-              "name": "富國大世界不夜城 (Grand World)",
+              "time": "11:00",
+              "name": "海龜水族館 餵魚秀 (11:00–11:15)",
               "type": "spot",
-              "transit": "退房寄放行李，車程約 10 分",
-              "notes": "威尼斯彩色街屋與運河、貢多拉遊船，白天拍照、晚上水舞秀。",
-              "lat": 10.3264,
-              "lng": 103.8617,
-              "mapQuery": "Grand World Phu Quoc",
-              "priceTier": "free",
-              "tags": [
-                "人氣推薦"
-              ]
-            },
-            {
-              "time": "12:00",
-              "name": "建西攪拌米線（大世界店）",
-              "type": "food",
-              "transit": "步行約 5 分",
-              "notes": "先到醬料台調沾醬（糖、鹽、辣椒、金桔），招牌現煮蝦漿米線。",
-              "lat": 10.3257,
-              "lng": 103.8602,
-              "mapQuery": "Bun Quay Kien Xay Grand World Phu Quoc"
+              "transit": "園內",
+              "notes": "",
+              "lat": 10.3359,
+              "lng": 103.8633,
+              "mapQuery": "VinWonders Phu Quoc"
             },
             {
               "time": "14:00",
-              "name": "竹之傳奇 (Bamboo Legend)",
+              "name": "美人魚表演 (14:00–14:20、15:30–15:50)",
               "type": "spot",
-              "transit": "步行約 5 分",
-              "notes": "數萬根竹子搭成的巨型竹建築，中午陽光直射進室內拍拱頂光影最美。",
-              "lat": 10.3272,
-              "lng": 103.8612,
-              "mapQuery": "Bamboo Legend Grand World Phu Quoc",
-              "priceTier": "mid",
-              "tags": [
-                "人氣推薦"
-              ]
+              "transit": "園內",
+              "notes": "下午最熱時進水族館吹冷氣兼休息。帶泳衣、毛巾；水樂園沒有吹風機和沐浴用品。",
+              "lat": 10.3359,
+              "lng": 103.8633,
+              "mapQuery": "VinWonders Phu Quoc"
             },
             {
-              "time": "18:00",
-              "name": "大世界夜市美食街 & 威尼斯水舞秀",
+              "time": "晚上",
+              "name": "晚餐：海鮮塔風味餐",
               "type": "food",
-              "transit": "步行約 8 分",
-              "notes": "烤海鮮、串燒邊走邊吃，晚上觀賞水舞聲光秀；21:00 搭車南下入住長灘飯店。",
-              "lat": 10.3248,
-              "lng": 103.863,
-              "mapQuery": "Grand World Night Market Phu Quoc"
+              "transit": "",
+              "notes": "含每人一罐啤酒或飲料。"
+            },
+            {
+              "time": "晚上",
+              "name": "回 Wyndham Grand Phu Quoc",
+              "type": "hotel",
+              "transit": "",
+              "notes": "",
+              "lat": 10.3285,
+              "lng": 103.8573,
+              "mapQuery": "Wyndham Grand Phu Quoc"
             }
           ]
         },
         {
           "day": 4,
           "date": "12/26 (六)",
-          "title": "香島跨海纜車、香島水上樂園、日落小鎮、親吻之橋",
+          "title": "香島跨海纜車、香島自然公園、地中海日落小鎮、親吻之橋、Sun Bavaria",
           "items": [
             {
-              "time": "09:15",
+              "time": "早上",
+              "name": "退房，大行李隨車南下",
+              "type": "transport",
+              "transit": "",
+              "notes": "隨身包帶泳衣與換洗衣物。",
+              "lat": 10.3285,
+              "lng": 103.8573,
+              "mapQuery": "Wyndham Grand Phu Quoc"
+            },
+            {
+              "time": "上午",
               "name": "香島跨海纜車（安泰站）",
               "type": "spot",
-              "transit": "車程約 30 分",
-              "notes": "金氏世界紀錄最長跨海三索纜車（7,899.9m），單程約 15–20 分鐘。",
+              "transit": "車程約 60 分",
+              "notes": "金氏世界紀錄 7,899 公尺跨海纜車，單程約 15–20 分。",
               "lat": 10.0252,
               "lng": 104.0063,
               "mapQuery": "Hon Thom Cable Car An Thoi Station",
@@ -252,25 +266,25 @@ window.TRAVEL_AI_DEFAULT_DATA = {
               ]
             },
             {
-              "time": "09:45",
-              "name": "香島自然公園 & Aquatopia 水上樂園",
+              "time": "中午",
+              "name": "太陽世界香島自然公園 & Aquatopia 水上樂園",
               "type": "spot",
               "transit": "纜車約 20 分",
-              "notes": "帶泳衣、毛巾、防水袋；15:30 前排隊搭回程纜車。",
+              "notes": "午餐香島自助餐。置物櫃小 30,000／大 60,000 越南盾，毛巾約 50,000；海底漫步等要自費。",
               "lat": 9.9562,
               "lng": 104.0177,
               "mapQuery": "Sun World Hon Thom Nature Park",
-              "priceTier": "free",
+              "priceTier": "mid",
               "tags": [
                 "人氣推薦"
               ]
             },
             {
-              "time": "15:30",
-              "name": "地中海日落小鎮 (Sunset Town)",
+              "time": "傍晚",
+              "name": "地中海日落小鎮（電瓶車導覽）",
               "type": "spot",
-              "transit": "纜車回程 20 分",
-              "notes": "16:00 後陽光柔和適合拍南歐彩色街屋與鐘樓。",
+              "transit": "纜車回程",
+              "notes": "中央村鐘樓、筆塔、龐貝遺跡、龍梯。",
               "lat": 10.0268,
               "lng": 104.0048,
               "mapQuery": "Sunset Town Phu Quoc",
@@ -280,11 +294,11 @@ window.TRAVEL_AI_DEFAULT_DATA = {
               ]
             },
             {
-              "time": "17:00",
+              "time": "傍晚",
               "name": "親吻之橋 (Kiss Bridge)",
               "type": "spot",
-              "transit": "步行約 10 分",
-              "notes": "12 月日落約 17:40，建議 17:00 前卡位看夕陽落於兩橋之間。",
+              "transit": "電瓶車",
+              "notes": "含入園門票；12 月日落約 17:40。",
               "lat": 10.0247,
               "lng": 104.0029,
               "mapQuery": "Kiss Bridge Phu Quoc",
@@ -294,52 +308,96 @@ window.TRAVEL_AI_DEFAULT_DATA = {
               ]
             },
             {
-              "time": "18:30",
-              "name": "Sun Bavaria 德式啤酒餐廳 & 海上表演",
+              "time": "晚上",
+              "name": "晚餐：★Sun Bavaria 歐陸創意料理",
               "type": "food",
               "transit": "步行約 5 分",
-              "notes": "Google 4.7 分；坐戶外區可邊吃豬腳香腸配精釀啤酒，邊看 21:00 海上表演。",
+              "notes": "每人一杯德國精釀啤酒或軟性飲料；飯後逛地中海夜市。",
               "lat": 10.0256,
               "lng": 104.0038,
               "mapQuery": "Sun Bavaria Restaurant Sunset Town Phu Quoc"
+            },
+            {
+              "time": "晚上",
+              "name": "入住 Premier Residences Phu Quoc Emerald Bay",
+              "type": "hotel",
+              "transit": "車程約 10 分",
+              "notes": "南島 Kem Beach，連住 2 晚。",
+              "lat": 10.039,
+              "lng": 104.019,
+              "mapQuery": "Premier Residences Phu Quoc Emerald Bay"
             }
           ]
         },
         {
           "day": 5,
           "date": "12/27 (日)",
-          "title": "魚露廠、Ra Khơi 海鮮、護國禪寺、丁橋石廟夕陽、陽東夜市",
+          "title": "渡假村自由活動（不出海）、飯店自助晚餐",
           "items": [
             {
-              "time": "11:30",
-              "name": "凱旋魚露廠 (Khải Hoàn)",
+              "time": "上午",
+              "name": "飯店早餐，睡到自然醒",
+              "type": "hotel",
+              "transit": "",
+              "notes": "",
+              "lat": 10.039,
+              "lng": 104.019,
+              "mapQuery": "Premier Residences Phu Quoc Emerald Bay"
+            },
+            {
+              "time": "白天",
+              "name": "渡假村自由活動",
               "type": "spot",
-              "transit": "睡到自然醒，車程約 20 分",
-              "notes": "參觀巨大傳統發酵木桶；注意多數航空公司限制魚露上機。",
-              "lat": 10.2194,
-              "lng": 103.9628,
-              "mapQuery": "Khai Hoan Fish Sauce Phu Quoc",
+              "transit": "",
+              "notes": "無邊際泳池、Kem Beach、SPA。選方案二不參加南島出海；外出前先告訴領隊。",
+              "lat": 10.039,
+              "lng": 104.019,
+              "mapQuery": "Premier Residences Phu Quoc Emerald Bay",
               "priceTier": "free",
               "tags": [
-                "人氣推薦"
+                "適合休息"
               ]
             },
             {
-              "time": "12:30",
-              "name": "Ra Khơi 海鮮餐廳",
+              "time": "中午",
+              "name": "午餐自理",
               "type": "food",
-              "transit": "車程約 5 分",
-              "notes": "陽東老字號明碼標價活海鮮；必點生鯡魚沙拉、奶油蒜烤生蠔。",
-              "lat": 10.2113,
-              "lng": 103.9652,
-              "mapQuery": "Ra Khoi Restaurant Phu Quoc"
+              "transit": "",
+              "notes": "飯店餐廳或附近。"
             },
             {
-              "time": "14:30",
-              "name": "護國禪寺 (Hộ Quốc Pagoda)",
+              "time": "晚上",
+              "name": "晚餐：飯店內自助餐",
+              "type": "food",
+              "transit": "",
+              "notes": "原 Sailing Club 火舞晚餐，12/18–12/31 改為飯店自助餐。",
+              "lat": 10.039,
+              "lng": 104.019,
+              "mapQuery": "Premier Residences Phu Quoc Emerald Bay"
+            }
+          ]
+        },
+        {
+          "day": 6,
+          "date": "12/28 (一)",
+          "title": "護國寺、小龍王廟與蛋咖啡、韓式烤肉、星宇返台",
+          "items": [
+            {
+              "time": "上午",
+              "name": "享用飯店設施後退房",
+              "type": "hotel",
+              "transit": "",
+              "notes": "",
+              "lat": 10.039,
+              "lng": 104.019,
+              "mapQuery": "Premier Residences Phu Quoc Emerald Bay"
+            },
+            {
+              "time": "上午",
+              "name": "護國寺 (Hộ Quốc Pagoda)",
               "type": "spot",
-              "transit": "車程約 35 分",
-              "notes": "富國島最大寺院，背山面海；需穿過膝有袖服裝（現場可借披巾）。",
+              "transit": "車程約 30 分",
+              "notes": "富國島最大寺廟，背山面海；穿過膝褲裝、有袖上衣。",
               "lat": 10.1066,
               "lng": 104.0315,
               "mapQuery": "Ho Quoc Pagoda Phu Quoc",
@@ -349,11 +407,11 @@ window.TRAVEL_AI_DEFAULT_DATA = {
               ]
             },
             {
-              "time": "17:00",
-              "name": "丁橋石廟 (Dinh Cậu) 看夕陽",
+              "time": "中午",
+              "name": "小龍王廟（舅舅廟／Dinh Cậu）＋越南蛋咖啡",
               "type": "spot",
-              "transit": "車程約 35 分",
-              "notes": "陽東河口礁岩小廟與燈塔，看夕陽首選。",
+              "transit": "車程約 40 分",
+              "notes": "陽東河口礁岩小廟與燈塔。",
               "lat": 10.2173,
               "lng": 103.9547,
               "mapQuery": "Dinh Cau Rock Temple Phu Quoc",
@@ -363,52 +421,18 @@ window.TRAVEL_AI_DEFAULT_DATA = {
               ]
             },
             {
-              "time": "18:00",
-              "name": "陽東夜市（白藤夜市）",
+              "time": "中午",
+              "name": "午餐：韓式烤肉吃到飽",
               "type": "food",
-              "transit": "步行約 3 分",
-              "notes": "烤海鮮、炒冰淇淋、越式煎餅，順便買腰果、珍珠伴手禮（記得殺價）。",
-              "lat": 10.2156,
-              "lng": 103.9574,
-              "mapQuery": "Phu Quoc Night Market"
-            }
-          ]
-        },
-        {
-          "day": 6,
-          "date": "12/28 (一)",
-          "title": "胡椒園伴手禮、Crab House 午餐、星宇直飛返台",
-          "items": [
-            {
-              "time": "11:00",
-              "name": "富國島胡椒園 (Pepper Farm)",
-              "type": "spot",
-              "transit": "退房，車程約 10 分",
-              "notes": "試吃購買真空包裝黑/白/紅胡椒粒（適合託運）。",
-              "lat": 10.1755,
-              "lng": 103.987,
-              "mapQuery": "Phu Quoc Pepper Farm",
-              "priceTier": "free",
-              "tags": [
-                "人氣推薦"
-              ]
+              "transit": "",
+              "notes": "飲料無限暢飲。"
             },
             {
-              "time": "12:30",
-              "name": "Crab House 螃蟹屋",
-              "type": "food",
-              "transit": "車程約 15 分",
-              "notes": "招牌醬汁螃蟹、龍蝦可頌；吃完到機場約 20 分鐘。",
-              "lat": 10.2145,
-              "lng": 103.9598,
-              "mapQuery": "Si's Crab House Phu Quoc"
-            },
-            {
-              "time": "16:00",
-              "name": "富國島機場報到 → 19:00 JX706 返台",
+              "time": "下午",
+              "name": "富國島機場報到 → 18:40 JX706 返台",
               "type": "transport",
               "transit": "車程約 20 分",
-              "notes": "23:35 抵達桃園機場。",
+              "notes": "23:20 抵達桃園。",
               "lat": 10.1698,
               "lng": 103.9931,
               "mapQuery": "Phu Quoc International Airport"
@@ -418,183 +442,97 @@ window.TRAVEL_AI_DEFAULT_DATA = {
       ],
       "candidates": [
         {
-          "name": "Sonasea 夜市（諾富特旁）",
-          "category": "備選夜市",
-          "notes": "若入住諾富特，步行即可到達的長灘夜市。",
-          "mapQuery": "Sonasea Night Market Phu Quoc"
+          "name": "地中海日落小鎮海景咖啡館",
+          "category": "12/27 自由活動備選",
+          "notes": "離 Premier Residences 不遠，可搭 Grab／Xanh SM 去看夕陽，先告訴領隊。",
+          "mapQuery": "Sunset Town Cafe Phu Quoc"
         },
         {
-          "name": "山步五時 VLOG 推薦搜尋",
-          "category": "AI 參考頻道",
-          "notes": "出發前可搜尋「山步五時 富國島」確認最新餐廳價格與 SPA 體驗。",
-          "mapQuery": "Phu Quoc SPA"
+          "name": "富國大世界夜間散步",
+          "category": "12/23–12/25 晚上",
+          "notes": "Wyndham Grand 走路 1–3 分鐘就到，晚上可自己再逛（水舞秀暫停）。",
+          "mapQuery": "Grand World Phu Quoc"
         }
       ],
       "restaurants": [
         {
-          "name": "Xin Chào 海鮮餐廳",
-          "englishName": "Xin Chao Seafood Restaurant",
-          "day": 1,
-          "rating": "Google 4.2 (5,043 則)",
-          "hours": "11:00–22:30",
-          "location": "66 Trần Hưng Đạo, Dương Đông（陽東市區海邊）",
-          "signature": "海景第一排夕陽座位、活海鮮、越式涼拌",
-          "notes": "活海鮮秤重計價，點餐前先確認價格。",
-          "lat": 10.2117,
-          "lng": 103.9585,
-          "mapQuery": "Xin Chao Seafood Restaurant Phu Quoc",
-          "priceTier": "mid",
-          "tags": [
-            "人氣推薦",
-            "有冷氣"
-          ]
-        },
-        {
-          "name": "長頸鹿餐廳",
-          "englishName": "Giraffe Restaurant · Vinpearl Safari",
-          "day": 2,
-          "rating": "Google 4.3 (1,514 則)",
-          "hours": "配合動物園（約午餐時段）",
-          "location": "珍珠野生動物園園區內",
-          "signature": "套餐、炸物拼盤、窗邊看長頸鹿",
-          "notes": "11:30 前入座較不擠。",
-          "lat": 10.3415,
-          "lng": 103.8791,
-          "mapQuery": "Giraffe Restaurant Vinpearl Safari Phu Quoc",
-          "priceTier": "mid",
-          "tags": [
-            "人氣推薦",
-            "有冷氣"
-          ]
-        },
-        {
-          "name": "琥珀沙灘俱樂部",
-          "englishName": "Amber Sands Beach Club · Crowne Plaza",
-          "day": 2,
-          "rating": "Google 4.5 (176 則)",
-          "hours": "以飯店公告為準（建議訂位）",
-          "location": "Crowne Plaza Phu Quoc Starbay 飯店海灘",
-          "signature": "海灘日落晚餐、主菜、越式料理",
-          "notes": "17:30 前到可以看北島夕陽。",
-          "lat": 10.3512,
-          "lng": 103.8495,
-          "mapQuery": "Amber Sands Beach Club Crowne Plaza Phu Quoc",
-          "priceTier": "mid",
-          "tags": [
-            "人氣推薦",
-            "有冷氣"
-          ]
-        },
-        {
-          "name": "建西攪拌米線（大世界店）",
-          "englishName": "Bún Quậy Kiến Xây · Grand World",
-          "day": 3,
-          "rating": "Google 4.0 (457 則)",
-          "hours": "早上至晚上",
-          "location": "大世界上海街 TH1-15（水舞秀舞台旁）",
-          "signature": "現煮蝦漿魚餅攪拌米線",
-          "notes": "一碗約 5–10 萬越南盾，需自己調沾醬。",
-          "lat": 10.3257,
-          "lng": 103.8602,
-          "mapQuery": "Bun Quay Kien Xay Grand World Phu Quoc",
-          "priceTier": "low",
-          "tags": [
-            "人氣推薦",
-            "有冷氣"
-          ]
-        },
-        {
-          "name": "大世界夜市美食街",
-          "englishName": "Grand World Night Market",
-          "day": 3,
-          "rating": "Google 4.3 (116 則)",
-          "hours": "傍晚至深夜",
-          "location": "大世界 Đông Dương 3 街",
-          "signature": "烤海鮮、串燒、越式小吃",
-          "notes": "海鮮攤先問清楚單價與重量。",
-          "lat": 10.3248,
-          "lng": 103.863,
-          "mapQuery": "Grand World Night Market Phu Quoc",
-          "priceTier": "low",
-          "tags": [
-            "人氣推薦",
-            "深夜營業"
-          ]
-        },
-        {
-          "name": "Sun Bavaria 德式啤酒餐廳",
+          "name": "Sun Bavaria 歐陸創意料理",
           "englishName": "Sun Bavaria Restaurant · Sunset Town",
           "day": 4,
           "rating": "Google 4.7 (5,335 則)",
-          "hours": "午餐至深夜",
-          "location": "日落小鎮 Venice 海濱路",
-          "signature": "德式香腸拼盤、豬腳、自釀精釀啤酒",
-          "notes": "坐戶外區可觀賞 21:00 海上表演。",
+          "hours": "團體晚餐",
+          "location": "日落小鎮",
+          "signature": "玻璃屋主廚料理＋德國精釀啤酒一杯、舞蹈表演",
+          "notes": "本團唯一保留的名店。",
+          "priceTier": "mid",
+          "tags": [
+            "人氣推薦",
+            "有冷氣"
+          ],
           "lat": 10.0256,
           "lng": 104.0038,
-          "mapQuery": "Sun Bavaria Restaurant Sunset Town Phu Quoc",
-          "priceTier": "mid",
-          "tags": [
-            "人氣推薦",
-            "有冷氣",
-            "深夜營業"
-          ]
+          "mapQuery": "Sun Bavaria Restaurant Sunset Town Phu Quoc"
         },
         {
-          "name": "Ra Khơi 海鮮餐廳",
-          "englishName": "Ra Khoi Restaurant",
-          "day": 5,
-          "rating": "Google 3.9 (4,273 則)",
-          "hours": "10:00–22:00",
-          "location": "131 Đường 30 Tháng 4, Dương Đông",
-          "signature": "生鯡魚沙拉 (Gỏi cá trích)、奶油蒜烤生蠔、海鮮火鍋",
-          "notes": "陽東老字號，價目表清楚不怕被坑。",
-          "lat": 10.2113,
-          "lng": 103.9652,
-          "mapQuery": "Ra Khoi Restaurant Phu Quoc",
+          "name": "香島自助餐",
+          "englishName": "Sun World Hon Thom Buffet",
+          "day": 4,
+          "rating": "團體餐",
+          "hours": "午餐",
+          "location": "香島自然公園園區內",
+          "signature": "越式與國際自助餐",
+          "notes": "",
+          "priceTier": "mid",
+          "tags": [
+            "人氣推薦"
+          ],
+          "lat": 9.9562,
+          "lng": 104.0177,
+          "mapQuery": "Sun World Hon Thom Nature Park"
+        },
+        {
+          "name": "珍珠奇幻樂園園內午餐",
+          "englishName": "VinWonders Phu Quoc",
+          "day": 3,
+          "rating": "團體餐",
+          "hours": "午餐",
+          "location": "VinWonders 園區內",
+          "signature": "樂園內享用",
+          "notes": "",
           "priceTier": "mid",
           "tags": [
             "有冷氣"
-          ]
+          ],
+          "lat": 10.3359,
+          "lng": 103.8633,
+          "mapQuery": "VinWonders Phu Quoc"
         },
         {
-          "name": "陽東夜市（白藤夜市）",
-          "englishName": "Phu Quoc Night Market · Bạch Đằng",
+          "name": "飯店內自助晚餐",
+          "englishName": "Premier Residences Emerald Bay",
           "day": 5,
-          "rating": "在地人氣夜市",
-          "hours": "17:00 至深夜",
-          "location": "Bạch Đằng, Dương Đông（丁橋石廟旁）",
-          "signature": "烤海鮮、炒冰淇淋、越式煎餅",
-          "notes": "可順便買腰果、珍珠伴手禮，記得殺價。",
-          "lat": 10.2156,
-          "lng": 103.9574,
-          "mapQuery": "Phu Quoc Night Market",
-          "priceTier": "low",
-          "tags": [
-            "人氣推薦",
-            "深夜營業"
-          ]
-        },
-        {
-          "name": "Crab House 螃蟹屋",
-          "englishName": "Si's Crab House Seafood Restaurant",
-          "day": 6,
-          "rating": "Google 4.3 (1,844 則)",
-          "hours": "11:00–22:00",
-          "location": "26 Nguyễn Trãi, Dương Đông",
-          "signature": "招牌醬汁螃蟹、龍蝦可頌",
-          "notes": "距離機場約 20 分鐘，適合最後一天午餐。",
-          "lat": 10.2145,
-          "lng": 103.9598,
-          "mapQuery": "Si's Crab House Phu Quoc",
+          "rating": "團體餐",
+          "hours": "晚餐",
+          "location": "Premier Residences 飯店內",
+          "signature": "自助餐（原 Sailing Club 火舞晚餐改為此）",
+          "notes": "12/18–12/31 入住期間改為飯店自助餐。",
           "priceTier": "mid",
           "tags": [
-            "人氣推薦",
             "有冷氣"
-          ]
+          ],
+          "lat": 10.039,
+          "lng": 104.019,
+          "mapQuery": "Premier Residences Phu Quoc Emerald Bay"
         }
       ],
       "aiNotes": [
+        {
+          "id": "pq-note-2",
+          "title": "出團版重點（12/15 說明會）",
+          "date": "2026-12-20",
+          "source": "1223出團資料.pdf",
+          "content": "1. 集合：12/23 12:10 桃園二航星宇團體櫃台；領隊余遠德 0916-551-612。\n2. PAI 入境線上申報：起飛前 3 天內（12/20 起）可辦，資料與護照、機票一致。\n3. 護照效期從 12/28 起算超過 6 個月；多本護照進出台越用同一本。\n4. 小費每天 NT$300，6 天共 NT$1,800；單人房差 NT$9,000；行李小費每件 10,000 越南盾、床頭每間每天 20,000 越南盾。\n5. 行李：託運 23kg＋手提 7kg；行動電源最多 2 個、只能隨身、機上不能使用或充電。\n6. 大世界水舞秀 8/21–12/30 暫停；Sailing Club 12/18–12/31 改飯店自助餐。\n7. 緊急：桃園二航送機 0921-809-207（不通改撥 0932-365-795）；地接 F5 VIET NAM TRAVEL 844-4-37617619。\n8. 完整版含照片 PDF：Google 雲端「1.旅遊存檔」富國島六天五夜_完整版_含照片_出團版.pdf"
+        },
         {
           "id": "pq-note-1",
           "title": "富國島行前須知（免簽、換匯、天氣、交通）",
@@ -661,21 +599,6 @@ window.TRAVEL_AI_DEFAULT_DATA = {
           "lat": 10.3364,
           "lng": 103.864,
           "mapQuery": "The Sea Shell VinWonders Phu Quoc"
-        },
-        {
-          "name": "陽東市區越式按摩 / SPA 館",
-          "category": "按摩放鬆",
-          "priceTier": "mid",
-          "hours": "10:00–22:30",
-          "notes": "逛完陽東夜市或吃海鮮前後，可找評分高的足部/全身按摩坐下來放鬆。",
-          "tags": [
-            "適合休息",
-            "有冷氣",
-            "深夜營業"
-          ],
-          "lat": 10.213,
-          "lng": 103.9605,
-          "mapQuery": "Spa Massage Duong Dong Phu Quoc"
         }
       ]
     },
